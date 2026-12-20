@@ -25,4 +25,4 @@
 - 이유: Windows Docker(WSL2) 컨테이너에서는 dmesg를 못 읽는 경우가 많다. 종료 코드, `memory.events`, `cpu.stat`, `ulimit -a`로 대신한다.
 
 ### D-007. 범위를 키우지 않는다
-- 1단계 MVP(시나리오 12개 + 라벨 + 두 분류기 + 비교표)를 끝까지 돌린 뒤 결함 리포트, Streamlit, Docker·CI·Allure를 붙인다.
+- 1단계 MVP(시나리오 13개 + 라벨 + 두 분류기 + 비교표)를 끝까지 돌린 뒤 결함 리포트, Streamlit, Docker·CI·Allure를 붙인다.
