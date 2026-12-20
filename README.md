@@ -53,8 +53,28 @@ flowchart LR
 - LLM 호출이 실패하면 결과를 `llm_error`로 표시하고, 다른 값으로 채우지 않습니다.
 - GPU가 없어도 `mode: mock` 또는 작은 모델로 끝까지 돌아갑니다.
 
+## 실행 방법
+
+### 1) 실패 데이터 만들기 (Docker 필요)
+```bash
+pip install -e ".[dev]"
+python -m harness.run_scenarios                 # 등록된 시나리오 전부
+python -m harness.run_scenarios --only D1,V1    # 일부만
+```
+- 시나리오마다 제약 없는 기준 실행 1회 + 제약을 건 본 실행 N회(기본 5회, 플래키는 10회)를 돌립니다.
+- 결과가 라벨 정의와 맞는지 자동으로 검사하고(`=== 라벨 검증 ===`), 첫 번째 실패한 실행을 `dataset/cases/`에, 정답을 `dataset/labels.jsonl`에 남깁니다.
+- V1의 기준 실행은 외부 DNS(pypi.org)가 되어야 통과합니다.
+
+### 2) 단위 테스트
+```bash
+pytest
+```
+
 ## 진행 단계
 - [ ] **1단계 MVP**: 실패 시나리오 13개 + 정답 라벨 + 규칙 기반 분류기 + LLM 분류기 + 정확도 비교표
+  - [x] 쉬운 시나리오 5개(D1, D2, V1, V2, F1) + 실행 하네스 + 라벨 자동 검증
+  - [ ] 애매한 시나리오 8개
+  - [ ] 규칙 기반 분류기 / LLM 분류기 / 비교표
 - [ ] 2단계: 결함 리포트 초안 생성(제목·재현 스텝·원인 요약), Streamlit UI
 - [ ] 3단계: Docker 패키징, GitHub Actions, Allure Report
 

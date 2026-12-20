@@ -23,7 +23,7 @@
 | V3 | 환경 | 애매 | 정상 작업인데 메모리 제한이 너무 낮음 → OOM | D3와 구분. 사용량이 일정하다가 한 번에 초과 |
 | V4 | 환경 | 애매 | `ulimit -s` 축소 → 정상 재귀가 segfault | D2와 구분. 스택 크기와 재귀 깊이를 봐야 함 |
 | V5 | 환경 | 애매 | `--cpus 0.1` → 타임아웃 | D4와 구분. 진행 로그는 계속 나오는데 느림 |
-| F1 | 플래키 | 쉬움 | sleep 기반 대기 → 가끔 실패, 재실행 통과 기록 | 없음 |
+| F1 | 플래키 | 쉬움 | 고정 sleep 대기 → 가끔 실패 (10회 실행) | 없음 |
 | F2 | 플래키 | 애매 | 공유 카운터 레이스 → AssertionError | D1처럼 보임. 통과율 3/5 |
 | F3 | 플래키 | 애매 | 테스트 순서 의존(pytest-randomly) | 결함처럼 보임. 순서에 따라서만 실패 |
 
@@ -53,14 +53,19 @@
 
 분류기는 `label`, `rationale`, `expected_signals`를 볼 수 없습니다. 평가 단계(`triage/evaluate.py`)에서만 정답과 맞춰 봅니다.
 
-## 4. 시스템 로그 수집
+## 4. 분류기 입력
+분류기는 **실패한 실행 1회분**(junit.xml, console.log, system.log)만 봅니다. N회 재실행 결과(`rerun`)와 docker 제약(`induced_by`)은 라벨을 정하고 검증하는 데만 쓰고 분류기에는 주지 않습니다. 재실행 통계를 주면 플래키는 바로 맞히게 되어 비교 의미가 없어지기 때문입니다.
+
+프로세스가 죽은 경우(segfault 등)에는 junit.xml이 만들어지지 않을 수 있습니다. 실제 CI에서도 생기는 일이라 그대로 둡니다.
+
+## 5. 시스템 로그 수집
 Windows의 Docker(WSL2)에서는 컨테이너가 dmesg를 못 읽는 경우가 많습니다. 그래서 `system.log`에는 다음을 기록합니다.
-- 컨테이너 종료 코드 (137 = SIGKILL, 139 = SIGSEGV)
+- pytest 종료 코드(시그널로 죽었으면 시그널 번호)와 컨테이너 종료 코드 (137 = SIGKILL)
 - cgroup `memory.events`(oom_kill), `memory.peak`, `cpu.stat`(nr_throttled)
 - `ulimit -a`, `df -h`, 네트워크 인터페이스 상태
 - 주기적 RSS 샘플 (메모리 시나리오)
 
-## 5. 폴더 구조
+## 6. 폴더 구조
 
 ```
 test-failure-triage/

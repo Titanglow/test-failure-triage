@@ -10,3 +10,4 @@ dev = ["pytest", "pytest-timeout"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

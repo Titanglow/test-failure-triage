@@ -9,7 +9,7 @@ scenarios:
     label: product_defect
     difficulty: easy
     description: 파서 off-by-one → AssertionError
-    nodeid: null
+    nodeid: scenarios/tests/test_parser.py::test_parse_ranges_inclusive
     docker: []
     expected_signals: [AssertionError]
     rationale: 정상 환경에서 5/5 실패, SUT 파서 로직 오류
@@ -17,7 +17,7 @@ scenarios:
     label: product_defect
     difficulty: easy
     description: ctypes 널 포인터 접근 → segfault
-    nodeid: null
+    nodeid: scenarios/tests/test_checksum.py::test_checksum_empty_payload
     docker: []
     expected_signals: [exit 139, Segmentation fault]
     rationale: 정상 환경에서 5/5 실패, SUT 네이티브 코드 오류
@@ -49,7 +49,7 @@ scenarios:
     label: environment
     difficulty: easy
     description: 네트워크 차단 → 이름 해석 실패
-    nodeid: null
+    nodeid: scenarios/tests/test_resolver.py::test_update_server_resolves
     docker: [--network=none]
     expected_signals: [Temporary failure in name resolution]
     rationale: 정상 네트워크에서는 통과
@@ -57,7 +57,7 @@ scenarios:
     label: environment
     difficulty: easy
     description: 디스크 가득 참 → ENOSPC
-    nodeid: null
+    nodeid: scenarios/tests/test_report_writer.py::test_write_5mb_report
     docker: ["--tmpfs=/work:size=1m"]
     expected_signals: [No space left on device]
     rationale: 정상 디스크에서는 통과
@@ -89,9 +89,10 @@ scenarios:
     label: flaky
     difficulty: easy
     description: sleep 기반 대기 → 가끔 실패
-    nodeid: null
+    nodeid: scenarios/tests/test_async_job.py::test_job_finishes_quickly
     docker: []
-    expected_signals: [재실행 시 통과]
+    expected_signals: [고정 sleep 대기 후 미완료]
+    runs: 10
     rationale: 같은 환경에서 일부만 실패
   - id: F2
     label: flaky
