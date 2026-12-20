@@ -5,3 +5,4 @@ __pycache__/
 *.so
 *.o
 dataset/runs/
+*.egg-info/

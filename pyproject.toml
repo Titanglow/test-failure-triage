@@ -11,3 +11,6 @@ dev = ["pytest", "pytest-timeout"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.setuptools]
+packages = ["sut", "harness", "scenarios"]
