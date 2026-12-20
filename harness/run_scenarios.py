@@ -127,6 +127,16 @@ def merge_labels(existing: list[dict], new: list[dict]) -> list[dict]:
 
 # ---------- Docker 실행 ----------
 
+def check_docker() -> str | None:
+    """Docker를 쓸 수 없으면 이유를 돌려준다."""
+    if shutil.which("docker") is None:
+        return "docker 명령을 찾을 수 없습니다. Docker Desktop을 설치하고 PATH에 있는지 확인하세요."
+    proc = subprocess.run(["docker", "info"], capture_output=True, text=True)
+    if proc.returncode != 0:
+        return "Docker 데몬에 연결할 수 없습니다. Docker Desktop이 실행 중인지 확인하세요."
+    return None
+
+
 def build_image() -> None:
     subprocess.run(["docker", "build", "-t", IMAGE, "-f", str(ROOT / "harness" / "Dockerfile"),
                     str(ROOT)], check=True)
@@ -191,6 +201,10 @@ def main(argv: list[str] | None = None) -> int:
         print("실행할 시나리오가 없습니다 (nodeid가 비어 있는지 확인).")
         return 1
 
+    problem = check_docker()
+    if problem:
+        print(problem)
+        return 1
     if not args.no_build:
         build_image()
 
