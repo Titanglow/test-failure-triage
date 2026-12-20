@@ -151,12 +151,19 @@ def docker_run(scenario: dict, out_dir: Path, constrained: bool, tag: str) -> Ru
     cmd = ["docker", "run", "--rm", "--name", name, "-v", f"{out_dir.resolve()}:/out",
            *flags, IMAGE, scenario["nodeid"], str(scenario["timeout_sec"]),
            *scenario.get("pytest_args", [])]
-    try:
-        proc = subprocess.run(cmd, timeout=scenario["timeout_sec"] + 60)
-        exit_code: int | None = proc.returncode
-    except subprocess.TimeoutExpired:
-        subprocess.run(["docker", "kill", name], capture_output=True)
-        exit_code = None
+    # docker 자체 출력(이미지/마운트 오류 등)은 분류 입력이 아니라 하네스 진단용으로 따로 남긴다.
+    with open(out_dir.parent / f"{tag}.docker.log", "w", encoding="utf-8") as dlog:
+        dlog.write("$ " + " ".join(cmd) + "\n")
+        dlog.flush()
+        try:
+            proc = subprocess.run(cmd, stdout=dlog, stderr=subprocess.STDOUT,
+                                  timeout=scenario["timeout_sec"] + 60)
+            exit_code: int | None = proc.returncode
+        except subprocess.TimeoutExpired:
+            subprocess.run(["docker", "kill", name], capture_output=True)
+            exit_code = None
+            print(f"  ! {tag}: 컨테이너가 시간 안에 끝나지 않았습니다. "
+                  f"Docker 확인 창(폴더 공유 등)이 떠 있는지 보세요. 로그: {dlog.name}")
     with open(out_dir / "system.log", "a", encoding="utf-8") as f:
         f.write(f"[container] exit_code={'killed_by_harness_timeout' if exit_code is None else exit_code}\n")
     return RunResult(tag=tag, out_dir=out_dir, exit_code=exit_code, failed=exit_code != 0)
