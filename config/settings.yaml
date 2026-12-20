@@ -1,0 +1,11 @@
+# mock: GPU 없이 동작 확인용 / ollama: 로컬 모델 호출
+mode: mock
+llm:
+  base_url: http://localhost:11434
+  model: qwen2.5:7b
+  num_ctx: 8192
+  timeout_sec: 120
+  retries: 2
+truncate:
+  max_chars: 12000
+  strategy: head_tail   # 앞부분 + 뒷부분 유지, 가운데 생략 (방식은 결과에 기록)

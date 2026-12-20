@@ -1,0 +1,66 @@
+# test-failure-triage
+
+Linux 테스트 실패 로그를 **실제 결함 / 환경 문제 / 플래키**로 자동 분류하는 QA 에이전트입니다.
+규칙 기반(정규식) 분류기와 로컬 LLM 분류기의 정확도를 같은 데이터로 나란히 비교합니다.
+
+> 개인 포트폴리오 2호. 1호 [srs-qa-agent](https://github.com/Titanglow/srs-qa-agent)(SRS → TC 생성, 테스트 설계 자동화)에 이어, 2호는 **실패 분석 자동화**입니다.
+
+## 무엇을
+- Docker 안에서 **실제로** 실패(OOM, segfault, 타임아웃, 디스크 가득 참, 네트워크 차단, 간헐 실패)를 일으킵니다. 로그는 손으로 만들지 않습니다.
+- 실패를 만들 때 정답 라벨을 함께 기록합니다.
+- 입력은 `pytest --junitxml` 결과 + 콘솔 로그 + 시스템 정보(종료 코드, cgroup, ulimit)입니다.
+- 규칙 기반 분류기와 LLM 분류기의 클래스별 정확도와 혼동행렬을 냅니다.
+
+## 왜
+- 실패 원인을 가르는 일(트리아지)은 QA 시간을 많이 쓰는데, 에러 메시지만으로는 답이 안 나오는 경우가 많습니다. 예를 들어 같은 OOM이라도 코드의 메모리 누수(결함)일 수도, 컨테이너 메모리 제한이 너무 낮은 것(환경)일 수도 있습니다.
+- 그래서 데이터셋에 **쉬운 케이스**(메시지만 봐도 답이 나옴)와 **애매한 케이스**(문맥을 봐야 함)를 섞어, 정규식이 어디까지 되고 LLM이 어디서 차이를 내는지 수치로 보여 줍니다.
+
+## 결과
+아직 없습니다. 1단계 MVP를 끝까지 돌린 뒤 이 자리에 비교표를 넣습니다. 이 저장소의 모든 수치는 코드로 재현되는 것만 씁니다.
+
+| 분류기 | 전체 정확도 | 결함 | 환경 | 플래키 |
+|---|---|---|---|---|
+| 규칙 기반 | - | - | - | - |
+| LLM (모델 미정) | - | - | - | - |
+
+## 실행 흐름
+
+```mermaid
+flowchart LR
+    subgraph GEN["1. 데이터 생성 (집 PC, Docker)"]
+        R[scenarios/registry.yaml<br/>시나리오 + 정답 라벨] --> H[harness/run_scenarios.py]
+        H -->|docker run × N회<br/>메모리·디스크·네트워크·ulimit·CPU 제한| T[scenarios/tests<br/>pytest 실행]
+        T --> A[dataset/cases/&lt;case_id&gt;/<br/>junit.xml · console.log · system.log]
+        H --> L[dataset/labels.jsonl]
+    end
+
+    subgraph TRI["2. 분류"]
+        A --> LD[triage/loader.py<br/>Case 만들기]
+        LD --> TR[triage/truncate.py<br/>긴 로그 자르기 + 방식 기록]
+        TR --> RC[rule_classifier.py<br/>정규식]
+        TR --> LC[llm_classifier.py<br/>Ollama / Mock<br/>재시도·타임아웃·num_ctx]
+    end
+
+    subgraph EV["3. 평가"]
+        RC --> E[triage/evaluate.py]
+        LC --> E
+        L --> E
+        E --> O[reports/results.md<br/>클래스별 정확도 · 혼동행렬]
+    end
+```
+
+- 분류기는 `labels.jsonl`의 정답·근거를 볼 수 없습니다. 평가 단계에서만 정답과 맞춰 봅니다.
+- LLM 호출이 실패하면 결과를 `llm_error`로 표시하고, 다른 값으로 채우지 않습니다.
+- GPU가 없어도 `mode: mock` 또는 작은 모델로 끝까지 돌아갑니다.
+
+## 진행 단계
+- [ ] **1단계 MVP**: 실패 시나리오 12개 + 정답 라벨 + 규칙 기반 분류기 + LLM 분류기 + 정확도 비교표
+- [ ] 2단계: 결함 리포트 초안 생성(제목·재현 스텝·원인 요약), Streamlit UI
+- [ ] 3단계: Docker 패키징, GitHub Actions, Allure Report
+
+## 문서
+- [설계](docs/design.md): 라벨 정의, 실패 시나리오 목록, 라벨 형식, 폴더 구조
+- [결정 기록](docs/decisions.md): 무엇을 왜 그렇게 정했는지
+
+## 기술 스택
+Python, pytest, Docker, Ollama, LangGraph, Streamlit(2단계)

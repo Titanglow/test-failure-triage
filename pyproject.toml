@@ -1,0 +1,12 @@
+[project]
+name = "test-failure-triage"
+version = "0.0.1"
+description = "Classify Linux test failures into product defect / environment / flaky"
+requires-python = ">=3.10"
+dependencies = ["pyyaml", "requests"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-timeout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

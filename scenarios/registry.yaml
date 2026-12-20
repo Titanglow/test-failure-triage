@@ -1,0 +1,111 @@
+# 시나리오 정의 + 정답 라벨 (초안)
+# nodeid는 테스트를 만들면서 채운다. 정상 환경 = 제약 없음(docker 기본값).
+defaults:
+  runs: 5
+  timeout_sec: 60
+
+scenarios:
+  - id: D1
+    label: product_defect
+    difficulty: easy
+    description: 파서 off-by-one → AssertionError
+    nodeid: null
+    docker: []
+    expected_signals: [AssertionError]
+    rationale: 정상 환경에서 5/5 실패, SUT 파서 로직 오류
+  - id: D2
+    label: product_defect
+    difficulty: easy
+    description: ctypes 널 포인터 접근 → segfault
+    nodeid: null
+    docker: []
+    expected_signals: [exit 139, Segmentation fault]
+    rationale: 정상 환경에서 5/5 실패, SUT 네이티브 코드 오류
+  - id: D3
+    label: product_defect
+    difficulty: ambiguous
+    description: 캐시 메모리 누수 → OOM
+    nodeid: null
+    docker: [--memory=256m]
+    expected_signals: [exit 137, RSS 반복마다 증가]
+    rationale: 정상 메모리(2g)에서도 누수로 실패, 제한과 무관
+  - id: D4
+    label: product_defect
+    difficulty: ambiguous
+    description: 락 순서 데드락 → 타임아웃
+    nodeid: null
+    docker: []
+    expected_signals: [Timeout, 스레드 덤프에 두 스레드가 서로의 락 대기]
+    rationale: 정상 환경에서 5/5 재현
+  - id: D5
+    label: product_defect
+    difficulty: ambiguous
+    description: 클라이언트 포트 설정 버그 → ConnectionRefused
+    nodeid: null
+    docker: []
+    expected_signals: [ConnectionRefusedError, DNS 정상]
+    rationale: 네트워크는 정상, SUT가 잘못된 포트로 연결
+  - id: V1
+    label: environment
+    difficulty: easy
+    description: 네트워크 차단 → 이름 해석 실패
+    nodeid: null
+    docker: [--network=none]
+    expected_signals: [Temporary failure in name resolution]
+    rationale: 정상 네트워크에서는 통과
+  - id: V2
+    label: environment
+    difficulty: easy
+    description: 디스크 가득 참 → ENOSPC
+    nodeid: null
+    docker: ["--tmpfs=/work:size=1m"]
+    expected_signals: [No space left on device]
+    rationale: 정상 디스크에서는 통과
+  - id: V3
+    label: environment
+    difficulty: ambiguous
+    description: 정상 작업인데 메모리 제한이 너무 낮음 → OOM
+    nodeid: null
+    docker: [--memory=64m]
+    expected_signals: [exit 137, RSS 일정하다 한 번에 초과]
+    rationale: 정상 메모리에서는 통과, 제한만의 문제
+  - id: V4
+    label: environment
+    difficulty: ambiguous
+    description: 스택 크기 축소 → 정상 재귀가 segfault
+    nodeid: null
+    docker: ["--ulimit=stack=262144:262144"]
+    expected_signals: [exit 139, ulimit -s 작음]
+    rationale: 기본 스택에서는 통과
+  - id: V5
+    label: environment
+    difficulty: ambiguous
+    description: CPU 제한 → 타임아웃
+    nodeid: null
+    docker: [--cpus=0.1]
+    expected_signals: [Timeout, 진행 로그 계속 출력, nr_throttled 큼]
+    rationale: CPU 제한 없이는 통과
+  - id: F1
+    label: flaky
+    difficulty: easy
+    description: sleep 기반 대기 → 가끔 실패
+    nodeid: null
+    docker: []
+    expected_signals: [재실행 시 통과]
+    rationale: 같은 환경에서 일부만 실패
+  - id: F2
+    label: flaky
+    difficulty: ambiguous
+    description: 공유 카운터 레이스 → AssertionError
+    nodeid: null
+    docker: []
+    expected_signals: [AssertionError, 통과율 0~100% 사이]
+    rationale: 같은 환경에서 일부만 실패
+  - id: F3
+    label: flaky
+    difficulty: ambiguous
+    description: 테스트 순서 의존
+    nodeid: null
+    docker: []
+    expected_signals: [실행 순서에 따라 실패]
+    rationale: 같은 환경에서 순서에 따라서만 실패

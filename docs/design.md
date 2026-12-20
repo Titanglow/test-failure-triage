@@ -1,0 +1,89 @@
+# 1단계 MVP 설계
+
+## 1. 분류 기준 (라벨 정의)
+라벨은 사람이 로그를 보고 정하지 않습니다. **실패를 만든 방법**과 **재실행 결과**로 정해집니다.
+
+| 라벨 | 정의 | 고칠 곳 |
+|---|---|---|
+| `product_defect` | 정상 환경에서 N회(기본 5회) 모두 실패 | 테스트 대상(SUT) 코드 |
+| `environment` | 정상 환경에서는 통과, 특정 제약(메모리·디스크·네트워크·ulimit·CPU)을 걸었을 때만 매번 실패 | 인프라 / 설정 |
+| `flaky` | 같은 코드·같은 환경에서 N회 중 일부만 실패 (0% < 통과율 < 100%) | 테스트 코드 / 동기화 |
+
+## 2. 실패 시나리오 (12개)
+
+| ID | 라벨 | 난이도 | 일으키는 방법 | 애매한 이유 |
+|---|---|---|---|---|
+| D1 | 결함 | 쉬움 | 파서 off-by-one → AssertionError | 없음 |
+| D2 | 결함 | 쉬움 | ctypes 널 포인터 접근 → segfault | 없음 |
+| D3 | 결함 | 애매 | 캐시 메모리 누수 → `--memory 256m`에서 OOM(137) | V3와 같은 OOM. RSS가 반복마다 커지는지 봐야 함 |
+| D4 | 결함 | 애매 | 락 순서 데드락 → pytest-timeout | V5와 같은 타임아웃. 스레드 덤프, 5/5 재현을 봐야 함 |
+| D5 | 결함 | 애매 | 클라이언트 포트 설정 버그 → ConnectionRefused | V1처럼 보임. DNS·다른 연결은 정상 |
+| V1 | 환경 | 쉬움 | `--network none` → 이름 해석 실패 | 없음 |
+| V2 | 환경 | 쉬움 | tmpfs `size=1m` → ENOSPC | 없음 |
+| V3 | 환경 | 애매 | 정상 작업인데 메모리 제한이 너무 낮음 → OOM | D3와 구분. 사용량이 일정하다가 한 번에 초과 |
+| V4 | 환경 | 애매 | `ulimit -s` 축소 → 정상 재귀가 segfault | D2와 구분. 스택 크기와 재귀 깊이를 봐야 함 |
+| V5 | 환경 | 애매 | `--cpus 0.1` → 타임아웃 | D4와 구분. 진행 로그는 계속 나오는데 느림 |
+| F1 | 플래키 | 쉬움 | sleep 기반 대기 → 가끔 실패, 재실행 통과 기록 | 없음 |
+| F2 | 플래키 | 애매 | 공유 카운터 레이스 → AssertionError | D1처럼 보임. 통과율 3/5 |
+| F3 | 플래키 | 애매 | 테스트 순서 의존(pytest-randomly) | 결함처럼 보임. 순서에 따라서만 실패 |
+
+- 쉬움 5개, 애매함 8개.
+- 애매한 짝: D3↔V3(OOM), D4↔V5(타임아웃), D2↔V4(segfault), D1↔F2(AssertionError), D5↔V1(연결 실패).
+- 한계: 12개는 표본이 작아 1개 차이가 약 8%p입니다. 결과표에 케이스 수를 함께 적습니다.
+
+## 3. 라벨 형식 (`dataset/labels.jsonl`, 케이스당 한 줄)
+
+```json
+{"case_id": "D3-run01", "scenario": "D3", "label": "product_defect",
+ "difficulty": "ambiguous", "induced_by": {"docker": ["--memory=256m"], "env": {}},
+ "nodeid": "scenarios/tests/test_cache.py::test_bulk_insert",
+ "rerun": {"runs": 5, "failed": 5}, "expected_signals": ["exit 137", "RSS 증가"],
+ "rationale": "정상 메모리(2g)에서도 누수로 실패, 제한과 무관",
+ "artifacts": {"junit": "cases/D3-run01/junit.xml",
+               "console": "cases/D3-run01/console.log",
+               "system": "cases/D3-run01/system.log"},
+ "generated_at": "2026-12-20T00:00:00Z", "git_sha": "..."}
+```
+
+| 필드 | 채우는 곳 |
+|---|---|
+| `label`, `difficulty`, `induced_by`, `expected_signals`, `rationale` | `scenarios/registry.yaml`에서 하네스가 복사 |
+| `rerun` | 하네스가 실제로 N회 돌린 결과 |
+| `artifacts`, `generated_at`, `git_sha` | 하네스가 생성 시 기록 |
+
+분류기는 `label`, `rationale`, `expected_signals`를 볼 수 없습니다. 평가 단계(`triage/evaluate.py`)에서만 정답과 맞춰 봅니다.
+
+## 4. 시스템 로그 수집
+Windows의 Docker(WSL2)에서는 컨테이너가 dmesg를 못 읽는 경우가 많습니다. 그래서 `system.log`에는 다음을 기록합니다.
+- 컨테이너 종료 코드 (137 = SIGKILL, 139 = SIGSEGV)
+- cgroup `memory.events`(oom_kill), `memory.peak`, `cpu.stat`(nr_throttled)
+- `ulimit -a`, `df -h`, 네트워크 인터페이스 상태
+- 주기적 RSS 샘플 (메모리 시나리오)
+
+## 5. 폴더 구조
+
+```
+test-failure-triage/
+├─ README.md
+├─ pyproject.toml
+├─ config/settings.yaml        # mode: mock|ollama, model, num_ctx, timeout, retries
+├─ sut/                        # 테스트 대상 (일부러 버그를 심은 작은 코드)
+│  └─ native/crash.c
+├─ scenarios/
+│  ├─ registry.yaml            # 시나리오 정의 + 정답 라벨
+│  └─ tests/                   # 실패를 일으키는 pytest 테스트
+├─ harness/
+│  ├─ Dockerfile
+│  └─ run_scenarios.py         # docker run × N회 → junit/console/system 로그 수집
+├─ dataset/                    # 집 PC에서 생성한 실제 로그 (커밋함)
+│  ├─ cases/<case_id>/
+│  └─ labels.jsonl
+├─ triage/
+│  ├─ loader.py                # junit + 로그 → Case
+│  ├─ truncate.py              # 긴 로그 자르기 + 방식 기록
+│  ├─ rule_classifier.py
+│  ├─ llm_classifier.py        # Ollama / Mock, 재시도·타임아웃·실패 표시
+│  └─ evaluate.py              # 클래스별 정확도, 혼동행렬
+├─ reports/                    # 비교표 결과 (results.md)
+└─ tests/                      # 핵심 로직 단위 테스트
+```
