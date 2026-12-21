@@ -1,0 +1,48 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_checksum.py::test_checksum_empty_payload -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_checksum.py::test_checksum_empty_payload Fatal Python error: Segmentation fault
+
+Current thread 0x000072a966bbc340 (most recent call first):
+  File "/app/sut/checksum.py", line 16 in packet_checksum
+  File "/app/scenarios/tests/test_checksum.py", line 5 in test_checksum_empty_payload
+  File "/usr/local/lib/python3.12/site-packages/_pytest/python.py", line 159 in pytest_pyfunc_call
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/site-packages/_pytest/python.py", line 1627 in runtest
+  File "/usr/local/lib/python3.12/site-packages/_pytest/runner.py", line 174 in pytest_runtest_call
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/site-packages/_pytest/runner.py", line 242 in <lambda>
+  File "/usr/local/lib/python3.12/site-packages/_pytest/runner.py", line 341 in from_call
+  File "/usr/local/lib/python3.12/site-packages/_pytest/runner.py", line 241 in call_and_report
+  File "/usr/local/lib/python3.12/site-packages/_pytest/runner.py", line 132 in runtestprotocol
+  File "/usr/local/lib/python3.12/site-packages/_pytest/runner.py", line 113 in pytest_runtest_protocol
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 362 in pytest_runtestloop
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 337 in _main
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 283 in wrap_session
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 330 in pytest_cmdline_main
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 175 in main
+  File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 201 in console_main
+  File "/usr/local/lib/python3.12/site-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main

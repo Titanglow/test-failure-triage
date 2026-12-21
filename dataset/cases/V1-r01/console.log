@@ -1,0 +1,52 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_resolver.py::test_update_server_resolves -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_resolver.py::test_update_server_resolves FAILED     [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_update_server_resolves __________________________
+
+    def test_update_server_resolves():
+>       assert resolve_update_server()
+
+scenarios/tests/test_resolver.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/resolver.py:9: in resolve_update_server
+    infos = socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'pypi.org', port = 443, family = 0, type = 0, proto = 6, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+E       socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_resolver.py::test_update_server_resolves - socket...
+============================== 1 failed in 0.03s ===============================

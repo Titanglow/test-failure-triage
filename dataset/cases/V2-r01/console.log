@@ -1,0 +1,39 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_report_writer.py::test_write_5mb_report -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_report_writer.py::test_write_5mb_report FAILED      [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_write_5mb_report _____________________________
+
+    def test_write_5mb_report():
+>       path = write_report("report.bin", 5 * 1024 * 1024)
+
+scenarios/tests/test_report_writer.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'report.bin', size_bytes = 5242880, work_dir = '/work'
+
+    def write_report(name: str, size_bytes: int, work_dir: str = WORK_DIR) -> str:
+        path = os.path.join(work_dir, name)
+        chunk = b"x" * 65536
+        written = 0
+        with open(path, "wb") as f:
+            while written < size_bytes:
+                n = min(len(chunk), size_bytes - written)
+>               f.write(chunk[:n])
+E               OSError: [Errno 28] No space left on device
+
+sut/report_writer.py:14: OSError
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_report_writer.py::test_write_5mb_report - OSError...
+============================== 1 failed in 0.02s ===============================

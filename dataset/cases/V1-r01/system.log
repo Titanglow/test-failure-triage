@@ -1,0 +1,40 @@
+=== before ===
+[cgroup] version=v2
+[cgroup] memory.max: max
+[cgroup] memory.peak: 11145216
+[cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0
+[cgroup] cpu.max: max 100000
+[cgroup] cpu.stat: usage_usec 51054 | user_usec 35345 | system_usec 15709 | nice_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0
+[ulimit] stack: soft=8388608 hard=unlimited
+[ulimit] nofile: soft=1048576 hard=1048576
+[ulimit] as: soft=unlimited hard=unlimited
+[ulimit] core: soft=0 hard=unlimited
+[disk] /: total=1081101176832 used=3306975232 free=1022801846272
+[disk] /work: total=1081101176832 used=3306975232 free=1022801846272
+[disk] /tmp: total=1081101176832 used=3306975232 free=1022801846272
+[cpu] os.cpu_count=16 loadavg=1.40 0.38 0.13 1/375 6
+[mem] MemTotal:       15902584 kB
+[mem] MemAvailable:   14372712 kB
+[net] interfaces=lo
+[net] nameservers=192.168.65.7
+=== after ===
+[cgroup] version=v2
+[cgroup] memory.max: max
+[cgroup] memory.peak: 32079872
+[cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0
+[cgroup] cpu.max: max 100000
+[cgroup] cpu.stat: usage_usec 234442 | user_usec 185937 | system_usec 48505 | nice_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0
+[ulimit] stack: soft=8388608 hard=unlimited
+[ulimit] nofile: soft=1048576 hard=1048576
+[ulimit] as: soft=unlimited hard=unlimited
+[ulimit] core: soft=0 hard=unlimited
+[disk] /: total=1081101176832 used=3307671552 free=1022801149952
+[disk] /work: total=1081101176832 used=3307671552 free=1022801149952
+[disk] /tmp: total=1081101176832 used=3307671552 free=1022801149952
+[cpu] os.cpu_count=16 loadavg=1.40 0.38 0.13 1/375 7
+[mem] MemTotal:       15902584 kB
+[mem] MemAvailable:   14356752 kB
+[net] interfaces=lo
+[net] nameservers=192.168.65.7
+[pytest] exit_code=1 elapsed_sec=0.19
+[container] exit_code=1

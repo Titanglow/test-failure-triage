@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.024" timestamp="2026-12-21T12:02:18.362854+00:00" hostname="9446bd677c6e"><testcase classname="scenarios.tests.test_parser" name="test_parse_ranges_inclusive" time="0.001"><failure message="AssertionError: assert [1, 2, 3, 4, 8] == [1, 2, 3, 4, 5, 8]&#10;  &#10;  At index 4 diff: 8 != 5&#10;  Right contains one more item: 8&#10;  &#10;  Full diff:&#10;    [&#10;        1,...&#10;  &#10;  ...Full output truncated (6 lines hidden), use '-vv' to show">def test_parse_ranges_inclusive():
+&gt;       assert parse_ranges("1-5,8") == [1, 2, 3, 4, 5, 8]
+E       AssertionError: assert [1, 2, 3, 4, 8] == [1, 2, 3, 4, 5, 8]
+E         
+E         At index 4 diff: 8 != 5
+E         Right contains one more item: 8
+E         
+E         Full diff:
+E           [
+E               1,...
+E         
+E         ...Full output truncated (6 lines hidden), use '-vv' to show
+
+scenarios/tests/test_parser.py:5: AssertionError</failure></testcase></testsuite></testsuites>
