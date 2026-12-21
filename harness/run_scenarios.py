@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -28,12 +29,17 @@ IMAGE = "test-failure-triage-sut:latest"
 LABELS = ("product_defect", "environment", "flaky")
 
 
+# docker run 자체가 실패했을 때의 종료 코드 (테스트 결과가 아님)
+DOCKER_RUN_ERRORS = {125, 126, 127}
+
+
 @dataclass
 class RunResult:
     tag: str
     out_dir: Path
     exit_code: int | None  # None = 하네스 타임아웃으로 강제 종료
     failed: bool
+    infra_error: str | None = None  # 테스트가 제대로 돌지 못한 경우 그 이유
 
 
 @dataclass
@@ -45,6 +51,11 @@ class ScenarioOutcome:
     @property
     def failed_count(self) -> int:
         return sum(r.failed for r in self.runs)
+
+    @property
+    def infra_errors(self) -> list[RunResult]:
+        runs = self.runs + ([self.baseline] if self.baseline else [])
+        return [r for r in runs if r.infra_error]
 
 
 # ---------- 순수 로직 (단위 테스트 대상) ----------
@@ -83,6 +94,17 @@ def check_label(label: str, has_constraint: bool, baseline_failed: bool | None,
             return False, f"flaky인데 {failed}/{runs} 실패 (일부만 실패해야 함)"
         return True, f"{failed}/{runs} 실패"
     raise ValueError(label)
+
+
+def classify_run(exit_code: int | None, console_exists: bool) -> tuple[bool, str | None]:
+    """(failed, infra_error). 인프라 문제는 테스트 실패로 세지 않는다."""
+    if exit_code is None:
+        return False, "하네스 타임아웃 (컨테이너가 시작되지 않았거나 멈춤)"
+    if exit_code in DOCKER_RUN_ERRORS:
+        return False, f"docker run 실패 (exit {exit_code})"
+    if not console_exists:
+        return False, f"console.log 없음 (exit {exit_code})"
+    return exit_code != 0, None
 
 
 def first_failed(runs: list[RunResult]) -> RunResult | None:
@@ -148,6 +170,9 @@ def docker_run(scenario: dict, out_dir: Path, constrained: bool, tag: str) -> Ru
     out_dir.mkdir(parents=True)
     name = f"tft-{scenario['id'].lower()}-{tag}-{uuid.uuid4().hex[:6]}"
     flags = list(scenario.get("docker", [])) if constrained else []
+    if hasattr(os, "getuid"):
+        # Linux/macOS 호스트: 결과 파일이 root 소유가 되지 않게 현재 사용자로 실행
+        flags = ["--user", f"{os.getuid()}:{os.getgid()}", *flags]
     cmd = ["docker", "run", "--rm", "--name", name, "-v", f"{out_dir.resolve()}:/out",
            *flags, IMAGE, scenario["nodeid"], str(scenario["timeout_sec"]),
            *scenario.get("pytest_args", [])]
@@ -164,9 +189,11 @@ def docker_run(scenario: dict, out_dir: Path, constrained: bool, tag: str) -> Ru
             exit_code = None
             print(f"  ! {tag}: 컨테이너가 시간 안에 끝나지 않았습니다. "
                   f"Docker 확인 창(폴더 공유 등)이 떠 있는지 보세요. 로그: {dlog.name}")
-    with open(out_dir / "system.log", "a", encoding="utf-8") as f:
-        f.write(f"[container] exit_code={'killed_by_harness_timeout' if exit_code is None else exit_code}\n")
-    return RunResult(tag=tag, out_dir=out_dir, exit_code=exit_code, failed=exit_code != 0)
+    failed, infra = classify_run(exit_code, (out_dir / "console.log").exists())
+    if infra is None:
+        with open(out_dir / "system.log", "a", encoding="utf-8") as f:
+            f.write(f"[container] exit_code={exit_code}\n")
+    return RunResult(tag=tag, out_dir=out_dir, exit_code=exit_code, failed=failed, infra_error=infra)
 
 
 def run_scenario(s: dict, runs: int, runs_root: Path) -> ScenarioOutcome:
@@ -179,7 +206,8 @@ def run_scenario(s: dict, runs: int, runs_root: Path) -> ScenarioOutcome:
     for i in range(1, runs + 1):
         tag = f"r{i:02d}"
         r = docker_run(s, base_dir / tag, constrained=True, tag=tag)
-        print(f"[{s['id']}] {tag}: exit={r.exit_code} failed={r.failed}")
+        note = f" INFRA_ERROR: {r.infra_error}" if r.infra_error else ""
+        print(f"[{s['id']}] {tag}: exit={r.exit_code} failed={r.failed}{note}")
         outcome.runs.append(r)
     return outcome
 
@@ -218,9 +246,19 @@ def main(argv: list[str] | None = None) -> int:
     dataset = ROOT / "dataset"
     sha = git_sha()
     records, summary = [], []
+    removed: set[str] = set()
     for s in scenarios:
         runs = args.runs or s["runs"]
         outcome = run_scenario(s, runs, dataset / "runs")
+        # 이전 결과는 먼저 지운다. 이번에 케이스가 안 나오면 옛 케이스가 남지 않게.
+        for old in (dataset / "cases").glob(f"{s['id']}-*"):
+            shutil.rmtree(old)
+        removed.add(s["id"])
+        if outcome.infra_errors:
+            first = outcome.infra_errors[0]
+            summary.append(f"{s['id']:<4} {s['label']:<15} {'INVALID':<9} "
+                           f"인프라 오류 {len(outcome.infra_errors)}건: {first.infra_error}")
+            continue
         ok, reason = check_label(s["label"], bool(s.get("docker")),
                                  None if outcome.baseline is None else outcome.baseline.failed,
                                  runs, outcome.failed_count)
@@ -229,23 +267,22 @@ def main(argv: list[str] | None = None) -> int:
         if case is None:
             continue
         rec = build_label_record(outcome, case, ok, reason, sha)
-        case_dir = dataset / "cases" / rec["case_id"]
-        for old in (dataset / "cases").glob(f"{s['id']}-*"):
-            shutil.rmtree(old)
-        shutil.copytree(case.out_dir, case_dir)
+        shutil.copytree(case.out_dir, dataset / "cases" / rec["case_id"])
         records.append(rec)
 
     labels_path = dataset / "labels.jsonl"
     existing = []
     if labels_path.exists():
         existing = [json.loads(l) for l in labels_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    existing = [r for r in existing if r["scenario"] not in removed]
     merged = merge_labels(existing, records)
     labels_path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in merged),
                            encoding="utf-8")
 
     print("\n=== 라벨 검증 ===")
     print("\n".join(summary))
-    return 0 if all("MISMATCH" not in line for line in summary) else 2
+    bad = [line for line in summary if "MISMATCH" in line or "INVALID" in line]
+    return 0 if not bad else 2
 
 
 if __name__ == "__main__":

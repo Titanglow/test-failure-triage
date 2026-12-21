@@ -72,3 +72,28 @@ def test_merge_labels_replaces_same_scenario():
     new = [{"scenario": "D1", "case_id": "D1-r03"}]
     merged = merge_labels(old, new)
     assert [r["case_id"] for r in merged] == ["D1-r03", "V1-r01"]
+
+
+@pytest.mark.parametrize("exit_code,console,failed,infra", [
+    (0, True, False, False),
+    (1, True, True, False),
+    (139, True, True, False),          # segfault: 테스트 실패
+    (137, True, True, False),          # OOM kill: 테스트 실패
+    (None, False, False, True),        # 하네스 타임아웃: 인프라 오류
+    (125, False, False, True),         # docker run 오류
+    (1, False, False, True),           # 로그가 없으면 판단 불가
+])
+def test_classify_run(exit_code, console, failed, infra):
+    from harness.run_scenarios import classify_run
+
+    f, err = classify_run(exit_code, console)
+    assert f is failed
+    assert (err is not None) is infra
+
+
+def test_infra_errors_include_baseline():
+    s = {"id": "V1"}
+    base = RunResult(tag="baseline", out_dir=Path("."), exit_code=None, failed=False,
+                     infra_error="timeout")
+    outcome = ScenarioOutcome(scenario=s, baseline=base, runs=[_run("r01", True)])
+    assert outcome.infra_errors == [base]

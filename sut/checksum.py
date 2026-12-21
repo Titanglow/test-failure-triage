@@ -12,6 +12,5 @@ _lib.checksum.restype = ctypes.c_uint
 
 
 def packet_checksum(payload: bytes) -> int:
-    # 버그(D2): 빈 페이로드를 "데이터 없음"으로 보고 NULL을 넘긴다.
     buf = payload if payload else None
     return _lib.checksum(buf, len(payload))

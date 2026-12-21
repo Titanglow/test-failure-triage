@@ -1,4 +1,4 @@
-"""백그라운드 작업. 처리 시간이 실행마다 다르다."""
+"""백그라운드 작업."""
 import random
 import threading
 import time

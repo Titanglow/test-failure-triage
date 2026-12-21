@@ -12,5 +12,5 @@ COPY sut ./sut
 COPY scenarios ./scenarios
 COPY harness ./harness
 COPY --from=build /src/libchecksum.so ./sut/native/libchecksum.so
-RUN mkdir -p /work /out
+RUN mkdir -p /work /out && chmod 1777 /work /out
 ENTRYPOINT ["python", "/app/harness/in_container.py"]

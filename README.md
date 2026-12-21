@@ -63,6 +63,7 @@ python -m harness.run_scenarios --only D1,V1    # 일부만
 ```
 - 시나리오마다 제약 없는 기준 실행 1회 + 제약을 건 본 실행 N회(기본 5회, 플래키는 10회)를 돌립니다.
 - 결과가 라벨 정의와 맞는지 자동으로 검사하고(`=== 라벨 검증 ===`), 첫 번째 실패한 실행을 `dataset/cases/`에, 정답을 `dataset/labels.jsonl`에 남깁니다.
+- 컨테이너가 시작되지 않거나 멈추는 등 인프라 오류는 테스트 실패로 세지 않고 `INVALID`로 표시합니다. Docker 자체 출력은 `dataset/runs/<시나리오>/<회차>.docker.log`에 남습니다.
 - V1의 기준 실행은 외부 DNS(pypi.org)가 되어야 통과합니다.
 
 ### 2) 단위 테스트

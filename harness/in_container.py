@@ -43,6 +43,9 @@ def main() -> int:
     with open(sys_log, "a") as f:
         f.write("=== after ===\n" + collect() + "\n")
         f.write(f"[pytest] exit_code={rc}{signal_note} elapsed_sec={elapsed:.2f}\n")
+    # 시그널로 죽었으면 셸 관례대로 128+시그널(예: SIGSEGV -> 139)을 컨테이너 종료 코드로 쓴다.
+    if rc < 0:
+        return 128 + (-rc)
     return 0 if rc == 0 else 1
 
 
