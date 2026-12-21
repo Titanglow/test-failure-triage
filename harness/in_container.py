@@ -29,7 +29,12 @@ def main() -> int:
     cmd = [
         sys.executable, "-m", "pytest", nodeid, "-v", "-p", "no:cacheprovider",
         f"--junitxml={os.path.join(OUT, 'junit.xml')}",
-        f"--timeout={timeout_sec}", *extra,
+        f"--timeout={timeout_sec}",
+        # -s: 프로세스가 강제 종료(OOM 등)돼도 그때까지의 출력이 남도록 캡처를 끈다.
+        "-s", "-o", "log_level=INFO",
+        # 실행 순서는 매번 무작위, random 모듈 시드는 건드리지 않는다.
+        "--randomly-dont-reset-seed",
+        *extra,
     ]
     started = time.monotonic()
     with open(os.path.join(OUT, "console.log"), "wb") as con:

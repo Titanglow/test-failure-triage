@@ -75,6 +75,7 @@ python -m harness.run_scenarios --only D1,V1    # 일부만
 - 결과가 라벨 정의와 맞는지 자동으로 검사하고(`=== 라벨 검증 ===`), 첫 번째 실패한 실행을 `dataset/cases/`에, 정답을 `dataset/labels.jsonl`에 남깁니다.
 - 컨테이너가 시작되지 않거나 멈추는 등 인프라 오류는 테스트 실패로 세지 않고 `INVALID`로 표시합니다. Docker 자체 출력은 `dataset/runs/<시나리오>/<회차>.docker.log`에 남습니다.
 - V1의 기준 실행은 외부 DNS(pypi.org)가 되어야 통과합니다.
+- 전체 13개는 약 4분 걸립니다. D3의 기준 실행은 메모리 제한 없이 약 1.3GB를 씁니다.
 
 ### 2) 단위 테스트
 ```bash
@@ -85,7 +86,8 @@ pytest
 - [ ] **1단계 MVP**: 실패 시나리오 13개 + 정답 라벨 + 규칙 기반 분류기 + LLM 분류기 + 정확도 비교표
   - [x] 쉬운 시나리오 5개(D1, D2, V1, V2, F1) + 실행 하네스 + 라벨 자동 검증
   - [x] 쉬운 5개 데이터셋 생성 (집 PC, Docker Desktop WSL2 / cgroup v2, 5개 모두 라벨 검증 OK)
-  - [ ] 애매한 시나리오 8개
+  - [x] 애매한 시나리오 8개 (D3~D5, V3~V5, F2, F3) 구현, 클라우드 Docker에서 라벨 검증 13/13 OK
+  - [ ] 집 PC에서 13개 전체 데이터셋 재생성
   - [ ] 규칙 기반 분류기 / LLM 분류기 / 비교표
 - [ ] 2단계: 결함 리포트 초안 생성(제목·재현 스텝·원인 요약), Streamlit UI
 - [ ] 3단계: Docker 패키징, GitHub Actions, Allure Report
