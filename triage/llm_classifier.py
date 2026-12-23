@@ -58,6 +58,8 @@ class LLMConfig:
     timeout_sec: float = 120
     retries: int = 2
     num_predict: int = 512          # 응답 토큰 상한 (끝없이 생성하는 경우 방지)
+    think: bool = False             # 생각(thinking) 모델의 생각 단계를 켤지. 끄면 바로 답한다
+    supports_thinking: bool = False # 실행 전에 /api/show 로 확인해 채운다
     console_max_chars: int = 12000
     system_max_chars: int = 4000
 
@@ -67,7 +69,7 @@ class LLMConfig:
         llm, tr = data.get("llm", {}), data.get("truncate", {})
         cfg = cls(mode=data.get("mode", "mock"),
                   **{k: llm[k] for k in ("base_url", "model", "num_ctx", "temperature",
-                                         "timeout_sec", "retries", "num_predict") if k in llm},
+                                         "timeout_sec", "retries", "num_predict", "think") if k in llm},
                   **{k: tr[k] for k in ("console_max_chars", "system_max_chars") if k in tr})
         for k, v in overrides.items():
             if v is not None:
@@ -131,18 +133,36 @@ ChatFn = Callable[[str, str, LLMConfig], tuple[str, int | None]]
 def ollama_chat(system: str, user: str, cfg: LLMConfig) -> tuple[str, int | None]:
     import requests
 
-    resp = requests.post(
-        f"{cfg.base_url.rstrip('/')}/api/chat",
-        json={"model": cfg.model, "stream": False, "format": RESPONSE_SCHEMA,
-              "messages": [{"role": "system", "content": system},
-                           {"role": "user", "content": user}],
-              "options": {"num_ctx": cfg.num_ctx, "temperature": cfg.temperature,
-                          "num_predict": cfg.num_predict}},
-        timeout=cfg.timeout_sec,
-    )
+    payload = {"model": cfg.model, "stream": False, "format": RESPONSE_SCHEMA,
+               "messages": [{"role": "system", "content": system},
+                            {"role": "user", "content": user}],
+               "options": {"num_ctx": cfg.num_ctx, "temperature": cfg.temperature,
+                           "num_predict": cfg.num_predict}}
+    if cfg.supports_thinking:
+        # 생각 모델은 생각에 토큰을 다 쓰고 빈 답을 낼 수 있다 (D-024)
+        payload["think"] = cfg.think
+    resp = requests.post(f"{cfg.base_url.rstrip('/')}/api/chat", json=payload,
+                         timeout=cfg.timeout_sec)
     resp.raise_for_status()
     body = resp.json()
-    return body["message"]["content"], body.get("prompt_eval_count")
+    msg = body.get("message", {})
+    content = msg.get("content", "")
+    if not content.strip():
+        thinking = len(msg.get("thinking") or "")
+        raise ValueError(f"빈 응답 (done_reason={body.get('done_reason')}, 생각 {thinking}자)")
+    return content, body.get("prompt_eval_count")
+
+
+def model_capabilities(cfg: LLMConfig) -> list[str]:
+    """Ollama /api/show 의 capabilities (예: completion, thinking, tools). 못 읽으면 빈 목록."""
+    import requests
+
+    try:
+        resp = requests.post(f"{cfg.base_url.rstrip('/')}/api/show", json={"model": cfg.model}, timeout=10)
+        resp.raise_for_status()
+        return list(resp.json().get("capabilities") or [])
+    except Exception:
+        return []
 
 
 def check_ollama(cfg: LLMConfig) -> str | None:

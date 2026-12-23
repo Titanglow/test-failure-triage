@@ -139,3 +139,41 @@ def test_system_prompt_has_no_copyable_label_template():
     from triage.llm_classifier import SYSTEM_PROMPT
 
     assert "product_defect|environment|flaky" not in SYSTEM_PROMPT
+
+
+def _capture_post(monkeypatch, body):
+    import requests
+
+    sent = {}
+
+    def fake_post(url, json=None, timeout=None):
+        sent["body"] = json
+        return _Resp(body)
+
+    monkeypatch.setattr(requests, "post", fake_post)
+    return sent
+
+
+def test_think_flag_only_for_thinking_models(monkeypatch):
+    from triage.llm_classifier import ollama_chat
+
+    sent = _capture_post(monkeypatch, {"message": {"content": _ok()}})
+    ollama_chat("s", "u", _cfg())
+    assert "think" not in sent["body"]
+    ollama_chat("s", "u", _cfg(supports_thinking=True))
+    assert sent["body"]["think"] is False
+
+
+def test_empty_content_is_an_error(monkeypatch):
+    from triage.llm_classifier import ollama_chat
+
+    _capture_post(monkeypatch, {"message": {"content": "", "thinking": "x" * 900}, "done_reason": "length"})
+    with pytest.raises(ValueError, match="빈 응답.*length.*900"):
+        ollama_chat("s", "u", _cfg())
+
+
+def test_model_capabilities(monkeypatch):
+    from triage.llm_classifier import model_capabilities
+
+    _capture_post(monkeypatch, {"capabilities": ["completion", "thinking"]})
+    assert "thinking" in model_capabilities(_cfg())
