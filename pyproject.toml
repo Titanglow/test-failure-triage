@@ -13,4 +13,4 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.setuptools]
-packages = ["sut", "harness", "scenarios"]
+packages = ["sut", "harness", "scenarios", "triage"]
