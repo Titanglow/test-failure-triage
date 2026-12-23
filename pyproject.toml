@@ -7,6 +7,7 @@ dependencies = ["pyyaml", "requests", "langgraph>=1.0"]
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-timeout"]
+report = ["allure-pytest"]
 ui = ["streamlit>=1.40"]
 
 [tool.pytest.ini_options]

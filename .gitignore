@@ -8,3 +8,5 @@ dataset/runs/
 *.egg-info/
 reports/llm_mock_results.*
 reports/defect_reports_mock.*
+allure-results/
+allure-report/

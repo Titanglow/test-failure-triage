@@ -43,3 +43,26 @@ jobs:
           done
           docker logs app
           exit 1
+
+  allure:
+    # 케이스별 분류 결과를 Allure 보고서(HTML 파일 하나)로 만든다.
+    # 여기서 "실패"는 분류기가 틀린 케이스라서, pytest가 실패로 끝나도 보고서는 만든다.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: 설치
+        run: pip install -e ".[dev,report]"
+      - name: 케이스별 평가 (틀린 케이스 = 실패)
+        run: python -m pytest evals -q -p no:randomly --alluredir allure-results || true
+      - name: Allure 보고서 생성
+        run: npx -y allure@3.34.1 generate allure-results
+      - uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: allure-report/index.html

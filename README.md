@@ -156,6 +156,16 @@ streamlit run app/streamlit_app.py
 - **케이스 보기**: 케이스마다 로그, 정답, 저장된 예측, 결함 리포트를 한 화면에서 봅니다.
 - **직접 실행**: 케이스를 고르거나 로그 파일을 올려 분류 → 리포트를 돌립니다. GPU가 없으면 규칙 기반 + Mock으로 흐름만 확인합니다.
 
+Allure 보고서 (케이스별 분류 결과):
+```bash
+pip install -e ".[dev,report]"
+python -m pytest evals -p no:randomly --alluredir allure-results
+npx allure generate allure-results      # allure-report/index.html (파일 하나, Node.js 필요)
+```
+- 규칙 기반 13개는 지금 코드로 다시 분류하고, LLM 5종은 GPU가 필요해 `reports/`에 저장된 결과를 읽습니다. 보고서의 "실패"는 분류기가 틀린 케이스이고, 통과 수(41/78)는 위 정확도 표의 합과 같습니다.
+- 각 케이스에는 입력 로그, 예측, 정답 라벨과 만든 방법, 결함 리포트 초안이 첨부됩니다.
+- GitHub Actions의 `CI` 실행마다 `allure-report` 아티팩트로 내려받을 수 있습니다.
+
 ## 진행 단계
 - [x] **1단계 MVP**: 실패 시나리오 13개 + 정답 라벨 + 규칙 기반 분류기 + LLM 분류기 + 정확도 비교표
   - [x] 쉬운 시나리오 5개(D1, D2, V1, V2, F1) + 실행 하네스 + 라벨 자동 검증
@@ -171,11 +181,11 @@ streamlit run app/streamlit_app.py
   - [x] LangGraph 흐름: 분류 → 결함이면 리포트 (D-028)
   - [x] 집 PC에서 Ollama로 리포트 생성 → 수치 (모델 5종)
   - [x] Streamlit 화면: 결과 비교 · 케이스 보기 · 직접 실행(케이스 선택 또는 로그 파일 올리기)
-- [ ] **3단계**: Docker 패키징, GitHub Actions, Allure Report
+- [x] **3단계**: Docker 패키징, GitHub Actions, Allure Report
   - [x] GitHub Actions `CI`: push마다 단위 테스트, 저장된 규칙 기반 수치 재현 확인, 분류 → 리포트 흐름(Mock) (D-030)
   - [x] GitHub Actions `Scenarios`: 실패 시나리오 13개를 GitHub 서버 Docker에서 다시 만들어 라벨 검증
   - [x] Docker 패키징: 이미지 하나로 화면 띄우기, CI에서 이미지 빌드·기동 확인
-  - [ ] Allure Report
+  - [x] Allure Report: 케이스 × 분류기 78개를 테스트 하나씩으로 펼친 보고서 (CI 아티팩트, D-032)
 
 ## 문서
 - [설계](docs/design.md): 라벨 정의, 실패 시나리오 목록, 라벨 형식, 폴더 구조
