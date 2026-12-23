@@ -177,3 +177,11 @@ def test_model_capabilities(monkeypatch):
 
     _capture_post(monkeypatch, {"capabilities": ["completion", "thinking"]})
     assert "thinking" in model_capabilities(_cfg())
+
+
+def test_length_cutoff_is_reported(monkeypatch):
+    from triage.llm_classifier import ollama_chat
+
+    _capture_post(monkeypatch, {"message": {"content": '{"label": "flaky", "reas'}, "done_reason": "length"})
+    with pytest.raises(ValueError, match="num_predict"):
+        ollama_chat("s", "u", _cfg())

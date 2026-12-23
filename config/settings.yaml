@@ -9,7 +9,7 @@ llm:
   timeout_sec: 120     # 요청 1회당
   retries: 2           # 실패 시 추가 시도 횟수 (총 3회)
   think: false         # 생각(thinking) 모델이면 생각 단계를 끈다 (지원 여부는 실행 전에 확인)
-  num_predict: 512     # 응답 토큰 상한. 끝없이 생성하면 잘리고 JSON 오류 → 재시도 → llm_error
+  num_predict: 1024    # 응답 토큰 상한. 넘으면 잘림으로 기록 → 재시도 → llm_error
 truncate:
   strategy: head_tail  # 앞부분 + 뒷부분 유지, 가운데 생략 (방식은 결과에 기록)
   console_max_chars: 12000

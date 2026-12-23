@@ -34,7 +34,7 @@ SYSTEM_PROMPT = """너는 Linux 테스트 실패를 트리아지하는 시니어
 반드시 JSON 객체 하나만 출력한다. 필드는 세 개다.
 - label: product_defect, environment, flaky 중 정확히 하나의 문자열
 - reason: 한두 문장 근거
-- evidence: 로그에서 그대로 인용한 핵심 줄 1~3개의 배열"""
+- evidence: 로그에서 그대로 인용한 핵심 줄 1~3개의 배열 (각 줄은 120자 이내로)"""
 
 # Ollama 구조화 출력: 응답을 이 스키마로 강제한다. 라벨은 세 값 중 하나만 나올 수 있다.
 RESPONSE_SCHEMA = {
@@ -42,7 +42,7 @@ RESPONSE_SCHEMA = {
     "properties": {
         "label": {"type": "string", "enum": list(LABELS)},
         "reason": {"type": "string"},
-        "evidence": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
     },
     "required": ["label", "reason", "evidence"],
 }
@@ -57,7 +57,7 @@ class LLMConfig:
     temperature: float = 0.0
     timeout_sec: float = 120
     retries: int = 2
-    num_predict: int = 512          # 응답 토큰 상한 (끝없이 생성하는 경우 방지)
+    num_predict: int = 1024         # 응답 토큰 상한 (끝없이 생성하는 경우 방지)
     think: bool = False             # 생각(thinking) 모델의 생각 단계를 켤지. 끄면 바로 답한다
     supports_thinking: bool = False # 실행 전에 /api/show 로 확인해 채운다
     console_max_chars: int = 12000
@@ -150,6 +150,8 @@ def ollama_chat(system: str, user: str, cfg: LLMConfig) -> tuple[str, int | None
     if not content.strip():
         thinking = len(msg.get("thinking") or "")
         raise ValueError(f"빈 응답 (done_reason={body.get('done_reason')}, 생각 {thinking}자)")
+    if body.get("done_reason") == "length":
+        raise ValueError(f"응답 상한(num_predict={cfg.num_predict}) 도달로 잘림 ({len(content)}자)")
     return content, body.get("prompt_eval_count")
 
 
