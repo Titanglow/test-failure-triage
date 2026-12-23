@@ -28,6 +28,8 @@ Linux 테스트 실패 로그를 **실제 결함 / 환경 문제 / 플래키**�
 
 13개 모두 집 PC(Docker Desktop WSL2)에서 생성했고, 하네스의 라벨 검증을 통과했습니다.
 
+다른 기계에서도 같은 라벨이 나오는지 GitHub Actions(ubuntu, Docker)에서 13개를 처음부터 다시 일으켜 봤고, 13/13 라벨 검증을 통과했습니다(플래키는 F1 4/10, F2 5/10, F3 6/10 실패, 약 5분). [실행 기록](https://github.com/Titanglow/test-failure-triage/actions/runs/51351869749)
+
 각 케이스의 재실행 결과(예: F1은 10회 중 6회 실패)는 `dataset/labels.jsonl`의 `rerun`에 있습니다.
 
 ### 분류 정확도
