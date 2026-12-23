@@ -1,0 +1,521 @@
+{
+  "summary": {
+    "overall": [
+      5,
+      13
+    ],
+    "per_class": {
+      "product_defect": [
+        0,
+        5
+      ],
+      "environment": [
+        4,
+        5
+      ],
+      "flaky": [
+        1,
+        3
+      ]
+    },
+    "per_difficulty": {
+      "easy": [
+        3,
+        5
+      ],
+      "ambiguous": [
+        2,
+        8
+      ]
+    },
+    "confusion": {
+      "product_defect": {
+        "product_defect": 0,
+        "environment": 2,
+        "flaky": 2,
+        "unknown": 0,
+        "llm_error": 1
+      },
+      "environment": {
+        "product_defect": 0,
+        "environment": 4,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "flaky": {
+        "product_defect": 0,
+        "environment": 2,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "D1-r01",
+      "label": "flaky",
+      "reason": "测试结果在不同的执行顺序下有不同的结果，这表明测试的随机性或环境条件的变化导致了不同的结果。",
+      "evidence": [
+        "scenarios/tests/test_parser.py::test_parse_ranges_inclusive FAILED",
+        "scenarios/tests/test_parser.py:5: AssertionError",
+        "Full diff: [...]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 5.27,
+      "prompt_chars": 4489,
+      "prompt_tokens": 1898,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1590,
+          "kept_chars": 1590,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "flaky",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "D2-r01",
+      "label": "flaky",
+      "reason": "测试结果在不同的执行环境中表现出不同的行为，导致测试结果的不可重复性。",
+      "evidence": [
+        "测试结果在不同的执行环境中表现出不同的行为，导致测试结果的不可重复性。",
+        "测试结果在不同的执行环境中表现出不同的行为，导致测试结果的不可重复性。",
+        "测试结果在不同的执行环境中表现出不同的行为，导致测试结果的不可重复性。"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.44,
+      "prompt_chars": 6451,
+      "prompt_tokens": 2579,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3779,
+          "kept_chars": 3779,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1931,
+          "kept_chars": 1931,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "flaky",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "D3-r01",
+      "label": "llm_error",
+      "reason": "",
+      "evidence": [],
+      "error": "ValueError: 응답 상한(num_predict=1024) 도달로 잘림 (2016자)",
+      "attempts": 3,
+      "latency_sec": 17.59,
+      "prompt_chars": 3503,
+      "prompt_tokens": null,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 819,
+          "kept_chars": 819,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1943,
+          "kept_chars": 1943,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "llm_error",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "D4-r01",
+      "label": "environment",
+      "reason": "메모리 사용량이 초과하여 OOM 오류 발생",
+      "evidence": [
+        "system.log: [mem] MemTotal:       15902588 kB",
+        "system.log: [mem] MemAvailable:   14625136 kB",
+        "system.log: [net] interfaces=lo,eth0"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.58,
+      "prompt_chars": 6332,
+      "prompt_tokens": 2446,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3627,
+          "kept_chars": 3627,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "D5-r01",
+      "label": "environment",
+      "reason": "메모리 오버플로우 (OOM) 발생",
+      "evidence": [
+        "system.log: [net] interfaces=lo,eth0",
+        "system.log: [mem] MemTotal:       15902588 kB",
+        "system.log: [mem] MemAvailable:   14710128 kB"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.41,
+      "prompt_chars": 6304,
+      "prompt_tokens": 2285,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3586,
+          "kept_chars": 3586,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "reason": "The test is failing intermittently, as evidenced by the OOM (Out of Memory) error in the system.log. This suggests that the test is failing due to timing issues or race conditions, which are common causes of flaky tests.",
+      "evidence": [
+        "AssertionError: job not finished after fixed 0.15s sleep",
+        "Assertion False",
+        "The test is failing intermittently, as evidenced by the OOM (Out of Memory) error in the system.log."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.56,
+      "prompt_chars": 4337,
+      "prompt_tokens": 1826,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1520,
+          "kept_chars": 1520,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "F2-r01",
+      "label": "environment",
+      "reason": "메모리 사용량이 초과하여 OOM 오류 발생",
+      "evidence": [
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576",
+        "system.log: [ulimit] as: soft=unlimited hard=unlimited"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.58,
+      "prompt_chars": 4446,
+      "prompt_tokens": 1858,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1675,
+          "kept_chars": 1675,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "F3-r01",
+      "label": "environment",
+      "reason": "테스트 실행 시스템의 메모리 사용량이 초과하여 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "system.log: [net] interfaces=lo,eth0",
+        "system.log: [mem] MemTotal:       15902588 kB",
+        "system.log: [mem] MemAvailable:   14780020 kB"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.56,
+      "prompt_chars": 4374,
+      "prompt_tokens": 1837,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1484,
+          "kept_chars": 1484,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "reason": "메모리 사용량이 초과하여 OOM 오류 발생",
+      "evidence": [
+        "system.log: [net] MemTotal:       15902588 kB",
+        "system.log: [net] MemAvailable:   14650576 kB",
+        "system.log: [net] MemAvailable:   14650576 kB"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.58,
+      "prompt_chars": 5528,
+      "prompt_tokens": 2112,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2797,
+          "kept_chars": 2797,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1895,
+          "kept_chars": 1895,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "V2-r01",
+      "label": "environment",
+      "reason": "메모리 사용량이 부족하여 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "system.log: [net] interfaces=lo,eth0",
+        "system.log: [mem] MemTotal:       15902588 kB",
+        "system.log: [mem] MemAvailable:   14606736 kB"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.39,
+      "prompt_chars": 4533,
+      "prompt_tokens": 1868,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1857,
+          "kept_chars": 1857,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1862,
+          "kept_chars": 1862,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "V3-r01",
+      "label": "environment",
+      "reason": "메모리 사용량이 초과하여 OOM 오류 발생",
+      "evidence": [
+        "system.log: [mem] MemTotal:       15902588 kB",
+        "system.log: [mem] MemAvailable:   14556292 kB",
+        "system.log: [mem] MemAvailable:   14515372 kB"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.48,
+      "prompt_chars": 3501,
+      "prompt_tokens": 1704,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 821,
+          "kept_chars": 821,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1939,
+          "kept_chars": 1939,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "V4-r01",
+      "label": "flaky",
+      "reason": "실행 결과가 달라지는 문제로, 같은 코드와 환경에서도 결과가 변하는 것으로 보입니다.",
+      "evidence": [
+        "Fatal Python error: Segmentation fault",
+        "current thread 0x000071c6eed26340 (most recent call first)",
+        "File \"/app/sut/tree.py\", line 13 in config_tree_depth"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.52,
+      "prompt_chars": 6417,
+      "prompt_tokens": 2588,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3750,
+          "kept_chars": 3750,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "flaky",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "V5-r01",
+      "label": "environment",
+      "reason": "Timeout으로 인해 테스트가 중단되었습니다.",
+      "evidence": [
+        "scenarios/tests/test_digest.py::test_digest_all_blocks [digest] block 1/20 done elapsed=1.6s",
+        "scenarios/tests/test_digest.py::test_digest_all_blocks [digest] block 2/20 done elapsed=3.2s",
+        "scenarios/tests/test_digest.py::test_digest_all_blocks [digest] block 3/20 done elapsed=4.9s"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.5,
+      "prompt_chars": 4882,
+      "prompt_tokens": 2130,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2169,
+          "kept_chars": 2169,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    }
+  ]
+}
