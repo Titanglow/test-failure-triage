@@ -1,0 +1,29 @@
+# push·PR마다: 단위 테스트 + 저장된 규칙 기반 수치 재현 + 분류→리포트 흐름(Mock) 확인.
+# LLM(Ollama) 수치는 GPU가 필요해 여기서 다시 내지 않는다. 저장된 결과 파일만 검사 대상이다.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 설치
+        run: pip install -e ".[dev,ui]"
+      - name: 단위 테스트 (규칙 기반 수치 재현 포함)
+        run: python -m pytest -q
+      - name: 규칙 기반 평가
+        run: python -m triage.evaluate --classifier rule --out ci-reports
+      - name: 분류 → 결함 리포트 흐름 (규칙 기반 + Mock)
+        run: python -m triage.pipeline --classifier rule --mode mock
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rule-results
+          path: ci-reports/

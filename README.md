@@ -1,5 +1,7 @@
 # test-failure-triage
 
+[![CI](https://github.com/Titanglow/test-failure-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/Titanglow/test-failure-triage/actions/workflows/ci.yml) [![Scenarios](https://github.com/Titanglow/test-failure-triage/actions/workflows/scenarios.yml/badge.svg)](https://github.com/Titanglow/test-failure-triage/actions/workflows/scenarios.yml)
+
 Linux 테스트 실패 로그를 **실제 결함 / 환경 문제 / 플래키**로 자동 분류하는 QA 에이전트입니다.
 규칙 기반(정규식) 분류기와 로컬 LLM 분류기의 정확도를 같은 데이터로 나란히 비교합니다.
 
@@ -161,7 +163,11 @@ streamlit run app/streamlit_app.py
   - [x] LangGraph 흐름: 분류 → 결함이면 리포트 (D-028)
   - [x] 집 PC에서 Ollama로 리포트 생성 → 수치 (모델 5종)
   - [x] Streamlit 화면: 결과 비교 · 케이스 보기 · 직접 실행(케이스 선택 또는 로그 파일 올리기)
-- [ ] 3단계: Docker 패키징, GitHub Actions, Allure Report
+- [ ] **3단계**: Docker 패키징, GitHub Actions, Allure Report
+  - [x] GitHub Actions `CI`: push마다 단위 테스트, 저장된 규칙 기반 수치 재현 확인, 분류 → 리포트 흐름(Mock) (D-030)
+  - [x] GitHub Actions `Scenarios`: 실패 시나리오 13개를 GitHub 서버 Docker에서 다시 만들어 라벨 검증
+  - [ ] Docker 패키징: `docker run` 한 줄로 화면 띄우기
+  - [ ] Allure Report
 
 ## 문서
 - [설계](docs/design.md): 라벨 정의, 실패 시나리오 목록, 라벨 형식, 폴더 구조

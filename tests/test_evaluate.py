@@ -24,3 +24,16 @@ def test_summarize_per_class_and_difficulty():
     assert s["per_difficulty"] == {"easy": (1, 1), "ambiguous": (1, 2)}
     assert "| 플래키 | 0 | 0 | 1 | 0 |" not in render_markdown("t", rows, s)  # 행: 정답
     assert "| 플래키 | 1 | 0 | 1 | 0 |" in render_markdown("t", rows, s)
+
+
+def test_committed_rule_results_are_reproducible():
+    """README의 규칙 기반 수치(reports/rule_results.json)가 지금 코드와 데이터셋으로 다시 나오는지."""
+    import json
+
+    from triage.evaluate import run_rule
+    from triage.loader import ROOT
+
+    saved = json.loads((ROOT / "reports" / "rule_results.json").read_text(encoding="utf-8"))
+    rows = run_rule()
+    assert [r["pred"] for r in rows] == [r["pred"] for r in saved["rows"]]
+    assert json.loads(json.dumps(summarize(rows))) == saved["summary"]

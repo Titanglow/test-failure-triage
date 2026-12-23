@@ -1,0 +1,35 @@
+# 실패 시나리오 13개를 GitHub 서버의 Docker에서 다시 만들어, 라벨 검증(OK/MISMATCH/INVALID)이
+# 집 PC와 다른 기계에서도 통과하는지 확인한다. 약 5분. 만든 로그는 커밋하지 않고 아티팩트로만 남긴다.
+name: Scenarios
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "sut/**"
+      - "scenarios/**"
+      - "harness/**"
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 설치
+        run: pip install -e ".[dev]"
+      - name: 시나리오 실행 + 라벨 검증
+        run: python -m harness.run_scenarios | tee harness-summary.txt
+        shell: bash -o pipefail {0}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: scenario-logs
+          path: |
+            harness-summary.txt
+            dataset/labels.jsonl
+            dataset/cases/
+            dataset/runs/
