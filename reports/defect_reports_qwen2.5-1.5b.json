@@ -1,0 +1,153 @@
+{
+  "summary": {
+    "cases": 5,
+    "llm_error": 0,
+    "evidence_total": 14,
+    "evidence_grounded": 5,
+    "location_hit": 4,
+    "location_total": 5,
+    "avg_latency_sec": 3.2
+  },
+  "reports": [
+    {
+      "case_id": "D1-r01",
+      "model": "qwen2.5:1.5b",
+      "title": "AssertionError: parse_ranges('1-5,8') failed",
+      "cause_summary": "The test expected the list [1, 2, 3, 4, 5, 8] but received [1, 2, 3, 4, 8, 5]. The value 8 was not included in the expected result.",
+      "suspected_location": "scenarios/tests/test_parser.py:5",
+      "evidence": [
+        "def test_parse_ranges_inclusive():",
+        "    assert parse_ranges('1-5,8') == [1, 2, 3, 4, 5, 8]",
+        "AssertionError: assert [1, 2, 3, 4, 8] == [1, 2, 3, 4, 5, 8]"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `2935042`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_parser.py::test_parse_ranges_inclusive 60`",
+        "실제 결과: `AssertionError: assert [1, 2, 3, 4, 8] == [1, 2, 3, 4, 5, 8]` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.97,
+      "prompt_tokens": 1813,
+      "evidence_grounded": 2,
+      "location_hit": true
+    },
+    {
+      "case_id": "D2-r01",
+      "model": "qwen2.5:1.5b",
+      "title": "Checksum 패키지에서 비어있는 헤더를 처리하는 과정에서 오류 발생",
+      "cause_summary": "이 프로젝트에서 헤더가 비어있는 경우에 대해 처리하는 로직이 잘못되어おり, 이로 인해 프로그램이 오류를 발생시킵니다.",
+      "suspected_location": "checksum.py:packet_checksum",
+      "evidence": [
+        "packet_checksum() 함수에서 비어있는 헤더를 처리하는 로직이 잘못되어おり, 이로 인해 프로그램이 오류를 발생시킵니다.",
+        "예를 들어, 비어있는 헤더를 처리하는 로직이 다음과 같이 작성되어 있습니다:",
+        "if not header_data:  # 비어있는 헤더를 처리하는 로직"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `2935042`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_checksum.py::test_checksum_empty_payload 60`",
+        "실제 결과: junit.xml 없음 (pytest 프로세스가 결과를 쓰기 전에 종료) (컨테이너 종료 코드 139)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.81,
+      "prompt_tokens": 2494,
+      "evidence_grounded": 0,
+      "location_hit": true
+    },
+    {
+      "case_id": "D3-r01",
+      "model": "qwen2.5:1.5b",
+      "title": "Bulk Load 성능 문제",
+      "cause_summary": "bulk_load() 함수에서 capacity 제한이 설정되어 있지 않아, 요청된 크기를 초과하는 데이터를 처리하는 경우에 성능 문제 발생.",
+      "suspected_location": "bulk_load()",
+      "evidence": [
+        "bulk_load() 함수에서 capacity 제한이 설정되어 있지 않아, 요청된 크기를 초과하는 데이터를 처리하는 경우에 성능 문제 발생.",
+        "bulk_load() 함수에서 capacity 제한이 설정되어 있지 않아, 요청된 크기를 초과하는 데이터를 처리하는 경우에 성능 문제 발생.",
+        "bulk_load() 함수에서 capacity 제한이 설정되어 있지 않아, 요청된 크기를 초과하는 데이터를 처리하는 경우에 성능 문제 발생."
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `2935042`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out --memory=256m --memory-swap=256m test-failure-triage-sut:latest scenarios/tests/test_cache.py::test_bulk_load_respects_capacity 60`",
+        "실제 결과: junit.xml 없음 (pytest 프로세스가 결과를 쓰기 전에 종료) (컨테이너 종료 코드 137)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "제약 없이 실행: 실패",
+        "docker 제약: --memory=256m --memory-swap=256m"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.76,
+      "prompt_tokens": 1627,
+      "evidence_grounded": 0,
+      "location_hit": false
+    },
+    {
+      "case_id": "D4-r01",
+      "model": "qwen2.5:1.5b",
+      "title": "Timeout Error in Transfer Function",
+      "cause_summary": "The test encountered a timeout error while executing the `settle_both_ways` function. The function attempted to join a thread lock, but the timeout was set to 15 seconds, causing the test to fail.",
+      "suspected_location": "sut/transfer.py:26",
+      "evidence": [
+        "def settle_both_ways(a, b, 10):",
+        "    t1.join()"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `2935042`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_transfer.py::test_settle_both_ways_keeps_total 15`",
+        "실제 결과: `Failed: Timeout >15.0s` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.66,
+      "prompt_tokens": 2361,
+      "evidence_grounded": 1,
+      "location_hit": true
+    },
+    {
+      "case_id": "D5-r01",
+      "model": "qwen2.5:1.5b",
+      "title": "Connection Refused Error in Client Status Service",
+      "cause_summary": "The client's attempt to connect to the status service failed due to a connection refused error.",
+      "suspected_location": "sut/client.py:12",
+      "evidence": [
+        "INFO     sut.client:client.py:12 connecting to status service 127.0.0.1:8081",
+        "INFO     status_service:test_client.py:18 status service listening on 127.0.0.1:8080",
+        "INFO     status_service:test_client.py:36 status service listening on 127.0.0.1:8081"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `2935042`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_client.py::test_fetch_status 60`",
+        "실제 결과: `ConnectionRefusedError: [Errno 111] Connection refused` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.7,
+      "prompt_tokens": 2200,
+      "evidence_grounded": 2,
+      "location_hit": true
+    }
+  ]
+}
