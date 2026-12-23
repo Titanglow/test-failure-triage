@@ -137,3 +137,9 @@
 - 여기서 만든 로그는 커밋하지 않고 아티팩트로만 남긴다. 데이터셋은 집 PC 산출물만 쓴다는 원칙(D-010)을 유지한다.
 - LLM 수치는 GPU가 필요해 Actions에서 다시 내지 않는다. 이 사실을 README에 그대로 적는다.
 - 버린 대안: Actions에서 작은 LLM(Ollama CPU)로 정확도 재계산. CPU에서 13케이스 × 모델 여러 개는 오래 걸리고, 집 PC GPU 결과와 숫자가 달라질 수 있어 혼란만 늘어난다.
+
+### D-031. 화면 이미지는 시나리오 이미지와 따로 둔다
+- `harness/Dockerfile`은 실패를 일으키는 대상(SUT + pytest)만 담는다. 여기에 Streamlit·LangGraph를 넣으면 실패 로그의 환경(설치 패키지, 메모리 사용량)이 바뀌어 데이터셋과 어긋날 수 있다.
+- 루트 `Dockerfile`은 화면용이다. 저장된 데이터셋·결과를 담고, 규칙 기반 + Mock은 그대로 돈다. 호스트의 Ollama는 `OLLAMA_BASE_URL` 환경변수로 연결한다(settings.yaml보다 우선).
+- 컨테이너 안에서는 0.0.0.0으로 열고, 밖으로는 `-p 127.0.0.1:8501:8501`로 이 PC에서만 열리게 안내한다(.streamlit/config.toml의 localhost 설정과 같은 취지).
+- 이미지 크기 약 0.9GB(pandas·pyarrow 등 Streamlit 의존성). CI에서 빌드 후 `/_stcore/health` 응답까지 확인한다.

@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -71,6 +72,9 @@ class LLMConfig:
                   **{k: llm[k] for k in ("base_url", "model", "num_ctx", "temperature",
                                          "timeout_sec", "retries", "num_predict", "think") if k in llm},
                   **{k: tr[k] for k in ("console_max_chars", "system_max_chars") if k in tr})
+        # 컨테이너 안에서는 호스트의 Ollama 주소가 다르다 (예: http://host.docker.internal:11434)
+        if os.environ.get("OLLAMA_BASE_URL"):
+            cfg.base_url = os.environ["OLLAMA_BASE_URL"]
         for k, v in overrides.items():
             if v is not None:
                 setattr(cfg, k, v)

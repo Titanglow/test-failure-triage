@@ -137,6 +137,14 @@ python -m triage.pipeline --classifier rule --mode ollama --model gemma4:12b   #
 ```
 - 결과는 `reports/defect_reports_<모델>.md`. 재현 스텝은 하네스 기록으로 만들고, LLM은 제목·원인 요약·의심 위치만 씁니다.
 
+Docker로 화면만 띄우기 (Python 설치 없이):
+```bash
+docker build -t test-failure-triage-app .
+docker run --rm -p 127.0.0.1:8501:8501 test-failure-triage-app
+# 브라우저에서 http://localhost:8501
+# 호스트의 Ollama를 쓰려면: -e OLLAMA_BASE_URL=http://host.docker.internal:11434
+```
+
 화면 (Streamlit):
 ```bash
 pip install -e ".[dev,ui]"
@@ -166,7 +174,7 @@ streamlit run app/streamlit_app.py
 - [ ] **3단계**: Docker 패키징, GitHub Actions, Allure Report
   - [x] GitHub Actions `CI`: push마다 단위 테스트, 저장된 규칙 기반 수치 재현 확인, 분류 → 리포트 흐름(Mock) (D-030)
   - [x] GitHub Actions `Scenarios`: 실패 시나리오 13개를 GitHub 서버 Docker에서 다시 만들어 라벨 검증
-  - [ ] Docker 패키징: `docker run` 한 줄로 화면 띄우기
+  - [x] Docker 패키징: 이미지 하나로 화면 띄우기, CI에서 이미지 빌드·기동 확인
   - [ ] Allure Report
 
 ## 문서

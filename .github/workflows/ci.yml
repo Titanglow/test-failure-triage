@@ -27,3 +27,19 @@ jobs:
         with:
           name: rule-results
           path: ci-reports/
+
+  app-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: 화면 이미지 빌드
+        run: docker build -t test-failure-triage-app .
+      - name: 컨테이너로 화면이 뜨는지 확인
+        run: |
+          docker run -d --name app -p 127.0.0.1:8501:8501 test-failure-triage-app
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8501/_stcore/health && exit 0
+            sleep 2
+          done
+          docker logs app
+          exit 1

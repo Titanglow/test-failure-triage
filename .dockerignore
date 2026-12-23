@@ -1,5 +1,8 @@
 .git
-dataset
-reports
+.github
 **/__pycache__
-**/*.so
+*.egg-info
+dataset/runs
+reports/*mock*
+.venv
+.pytest_cache
