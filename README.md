@@ -111,6 +111,13 @@ python -m triage.evaluate --classifier llm --mode ollama --model qwen2.5:7b
 pytest
 ```
 
+결함 리포트 초안 (2단계, 정답이 결함인 5개 케이스):
+```bash
+python -m triage.report --mode ollama --model gemma4:12b
+python -m triage.pipeline --classifier rule --mode ollama --model gemma4:12b   # 분류 → 결함이면 리포트
+```
+- 결과는 `reports/defect_reports_<모델>.md`. 재현 스텝은 하네스 기록으로 만들고, LLM은 제목·원인 요약·의심 위치만 씁니다.
+
 ## 진행 단계
 - [x] **1단계 MVP**: 실패 시나리오 13개 + 정답 라벨 + 규칙 기반 분류기 + LLM 분류기 + 정확도 비교표
   - [x] 쉬운 시나리오 5개(D1, D2, V1, V2, F1) + 실행 하네스 + 라벨 자동 검증
@@ -120,7 +127,12 @@ pytest
   - [x] 규칙 기반 분류기 + 평가(클래스별·난이도별 정확도, 혼동행렬)
   - [x] LLM 분류기 코드 (Ollama / Mock, 재시도·타임아웃·num_ctx 경고·실패 표시)
   - [x] 집 PC에서 Ollama 실행 → 비교표 (모델 5종)
-- [ ] 2단계: 결함 리포트 초안 생성(제목·재현 스텝·원인 요약), Streamlit UI
+- [ ] **2단계**: 결함 리포트 초안 생성(제목·재현 스텝·원인 요약), Streamlit UI
+  - [x] 리포트 생성기: 재현 스텝은 하네스 기록에서, 제목·원인 요약·의심 위치는 LLM (D-027)
+  - [x] 리포트 품질 측정: 의심 위치 적중, 근거 인용 일치
+  - [x] LangGraph 흐름: 분류 → 결함이면 리포트 (D-028)
+  - [ ] 집 PC에서 Ollama로 리포트 생성 → 수치
+  - [ ] Streamlit 화면
 - [ ] 3단계: Docker 패키징, GitHub Actions, Allure Report
 
 ## 문서

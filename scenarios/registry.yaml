@@ -13,6 +13,7 @@ scenarios:
     docker: []
     expected_signals: [AssertionError]
     rationale: 정상 환경에서 5/5 실패, SUT 파서 로직 오류
+    cause_files: [parser.py]
   - id: D2
     label: product_defect
     difficulty: easy
@@ -21,6 +22,7 @@ scenarios:
     docker: []
     expected_signals: [exit 139, Segmentation fault]
     rationale: 정상 환경에서 5/5 실패, SUT 네이티브 코드 오류
+    cause_files: [checksum.c, checksum.py]
   - id: D3
     label: product_defect
     difficulty: ambiguous
@@ -29,6 +31,7 @@ scenarios:
     docker: [--memory=256m, --memory-swap=256m]
     expected_signals: [exit 137, RSS 반복마다 증가]
     rationale: 메모리 제한이 없어도 용량 초과로 실패(기준 실행), 제한과 무관한 누수
+    cause_files: [cache.py]
   - id: D4
     label: product_defect
     difficulty: ambiguous
@@ -37,6 +40,7 @@ scenarios:
     docker: []
     expected_signals: [Timeout, 스레드 덤프에 두 스레드가 서로의 락 대기]
     rationale: 정상 환경에서 5/5 재현
+    cause_files: [transfer.py]
     timeout_sec: 15
   - id: D5
     label: product_defect
@@ -46,6 +50,7 @@ scenarios:
     docker: []
     expected_signals: [ConnectionRefusedError, 서비스는 8080, 클라이언트는 8081]
     rationale: 네트워크는 정상, SUT가 잘못된 포트로 연결
+    cause_files: [client.py]
   - id: V1
     label: environment
     difficulty: easy

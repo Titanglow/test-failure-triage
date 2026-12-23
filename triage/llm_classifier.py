@@ -130,10 +130,11 @@ def parse_response(content: str) -> tuple[str, str, list[str]]:
 ChatFn = Callable[[str, str, LLMConfig], tuple[str, int | None]]
 
 
-def ollama_chat(system: str, user: str, cfg: LLMConfig) -> tuple[str, int | None]:
+def ollama_chat(system: str, user: str, cfg: LLMConfig,
+                schema: dict = RESPONSE_SCHEMA) -> tuple[str, int | None]:
     import requests
 
-    payload = {"model": cfg.model, "stream": False, "format": RESPONSE_SCHEMA,
+    payload = {"model": cfg.model, "stream": False, "format": schema,
                "messages": [{"role": "system", "content": system},
                             {"role": "user", "content": user}],
                "options": {"num_ctx": cfg.num_ctx, "temperature": cfg.temperature,
