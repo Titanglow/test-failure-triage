@@ -119,3 +119,55 @@ scenarios:
     expected_signals: [앞 테스트가 전역 설정 변경, 순서에 따라 실패]
     rationale: 같은 환경에서 순서에 따라서만 실패
     runs: 10
+  - id: D6
+    label: product_defect
+    difficulty: ambiguous
+    description: 내보내기 경로의 상위 폴더를 만들지 않음 → FileNotFoundError
+    nodeid: scenarios/tests/test_exporter.py::test_export_daily_stats
+    docker: []
+    expected_signals: [FileNotFoundError, /work/exports/2026/12 없음]
+    rationale: 정상 환경에서 5/5 실패, 파일 쓰기 실패처럼 보이지만 코드가 폴더를 안 만듦
+    cause_files: [exporter.py]
+  - id: D7
+    label: product_defect
+    difficulty: easy
+    description: 설정 include 순환 → RecursionError
+    nodeid: scenarios/tests/test_config_loader.py::test_resolve_base_config
+    docker: []
+    expected_signals: [RecursionError]
+    rationale: 정상 환경에서 5/5 실패, include 순환을 막지 않음
+    cause_files: [config_loader.py]
+  - id: V6
+    label: environment
+    difficulty: easy
+    description: 읽기 전용 파일시스템 → EROFS
+    nodeid: scenarios/tests/test_cache_store.py::test_save_cache_entry
+    docker: [--read-only]
+    expected_signals: [Read-only file system]
+    rationale: 쓰기 가능한 환경에서는 통과
+  - id: V7
+    label: environment
+    difficulty: ambiguous
+    description: 컨테이너 프로세스 수 제한 → 스레드 생성 실패
+    nodeid: scenarios/tests/test_worker_pool.py::test_run_32_checks_in_parallel
+    docker: [--pids-limit=16]
+    expected_signals: ["RuntimeError: can't start new thread", pids.max 작음]
+    rationale: 제한 없이는 통과, 코드 버그처럼 보이지만 pids 제한 때문
+  - id: F4
+    label: flaky
+    difficulty: ambiguous
+    description: set 순서에 기대는 비교 → 실행마다 해시 시드가 달라 가끔 실패
+    nodeid: scenarios/tests/test_tags.py::test_normalize_tags_removes_duplicates
+    docker: []
+    expected_signals: [AssertionError 순서만 다름]
+    rationale: 같은 환경에서 일부만 실패 (PYTHONHASHSEED가 프로세스마다 다름)
+    runs: 10
+  - id: F5
+    label: flaky
+    difficulty: ambiguous
+    description: 스레드 완료 순서에 기대는 비교 → 가끔 실패
+    nodeid: scenarios/tests/test_collector.py::test_collect_two_devices
+    docker: []
+    expected_signals: [AssertionError 순서만 다름, 스레드]
+    rationale: 같은 환경에서 일부만 실패
+    runs: 10
