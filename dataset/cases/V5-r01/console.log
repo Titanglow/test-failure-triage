@@ -1,0 +1,51 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_digest.py::test_digest_all_blocks -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=20 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=1873806239
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 20.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_digest.py::test_digest_all_blocks [digest] block 1/20 done elapsed=1.6s
+[digest] block 2/20 done elapsed=3.2s
+[digest] block 3/20 done elapsed=4.9s
+[digest] block 4/20 done elapsed=6.5s
+[digest] block 5/20 done elapsed=8.1s
+[digest] block 6/20 done elapsed=9.7s
+[digest] block 7/20 done elapsed=11.3s
+[digest] block 8/20 done elapsed=12.9s
+[digest] block 9/20 done elapsed=14.5s
+[digest] block 10/20 done elapsed=16.1s
+[digest] block 11/20 done elapsed=17.7s
+[digest] block 12/20 done elapsed=19.2s
+FAILED
+
+=================================== FAILURES ===================================
+____________________________ test_digest_all_blocks ____________________________
+
+    def test_digest_all_blocks():
+>       assert digest_blocks() != 0
+
+scenarios/tests/test_digest.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/digest.py:16: in digest_blocks
+    acc ^= _block_hash(b, rounds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+seed = 12, rounds = 2000000
+
+    def _block_hash(seed: int, rounds: int) -> int:
+        h = seed
+        for i in range(rounds):
+>           h = (h * 1103515245 + i) & 0xFFFFFFFF
+E           Failed: Timeout >20.0s
+
+sut/digest.py:8: Failed
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_digest.py::test_digest_all_blocks - Failed: Timeo...
+============================== 1 failed in 20.21s ==============================

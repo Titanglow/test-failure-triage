@@ -1,0 +1,17 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_frame.py::test_compose_full_frame -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=2802546302
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_frame.py::test_compose_full_frame [frame] tile 1/4 loaded rss_mb=34
+[frame] tile 2/4 loaded rss_mb=34
+[frame] tile 3/4 loaded rss_mb=34
+[frame] tile 4/4 loaded rss_mb=34
+[frame] allocating frame buffer 4096x4096x10 (160 MB)

@@ -1,0 +1,29 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_settings.py -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=1258859156
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 2 items
+
+scenarios/tests/test_settings.py::test_short_timeout_profile PASSED
+scenarios/tests/test_settings.py::test_default_timeout FAILED
+
+=================================== FAILURES ===================================
+_____________________________ test_default_timeout _____________________________
+
+    def test_default_timeout():
+>       assert settings.get("timeout_sec") == 30
+E       AssertionError: assert 5 == 30
+E        +  where 5 = <function get at 0x70fc72139bc0>('timeout_sec')
+E        +    where <function get at 0x70fc72139bc0> = settings.get
+
+scenarios/tests/test_settings.py:10: AssertionError
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_settings.py::test_default_timeout - AssertionErro...
+========================= 1 failed, 1 passed in 0.03s ==========================

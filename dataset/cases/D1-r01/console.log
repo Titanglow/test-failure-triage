@@ -1,15 +1,16 @@
-$ /usr/local/bin/python -m pytest scenarios/tests/test_parser.py::test_parse_ranges_inclusive -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60
+$ /usr/local/bin/python -m pytest scenarios/tests/test_parser.py::test_parse_ranges_inclusive -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=1320177219
 rootdir: /app
 configfile: pyproject.toml
-plugins: timeout-2.3.1
+plugins: timeout-2.3.1, randomly-3.16.0
 timeout: 60.0s
 timeout method: signal
 timeout func_only: False
 collecting ... collected 1 item
 
-scenarios/tests/test_parser.py::test_parse_ranges_inclusive FAILED       [100%]
+scenarios/tests/test_parser.py::test_parse_ranges_inclusive FAILED
 
 =================================== FAILURES ===================================
 _________________________ test_parse_ranges_inclusive __________________________
@@ -31,4 +32,4 @@ scenarios/tests/test_parser.py:5: AssertionError
 ---------------------- generated xml file: /out/junit.xml ----------------------
 =========================== short test summary info ============================
 FAILED scenarios/tests/test_parser.py::test_parse_ranges_inclusive - Assertio...
-============================== 1 failed in 0.02s ===============================
+============================== 1 failed in 0.03s ===============================

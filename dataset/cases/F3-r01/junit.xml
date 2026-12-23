@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.027" timestamp="2026-12-23T10:50:24.219349+00:00" hostname="f3f4c605b6e3"><testcase classname="scenarios.tests.test_settings" name="test_short_timeout_profile" time="0.000" /><testcase classname="scenarios.tests.test_settings" name="test_default_timeout" time="0.000"><failure message="AssertionError: assert 5 == 30&#10; +  where 5 = &lt;function get at 0x70fc72139bc0&gt;('timeout_sec')&#10; +    where &lt;function get at 0x70fc72139bc0&gt; = settings.get">def test_default_timeout():
+&gt;       assert settings.get("timeout_sec") == 30
+E       AssertionError: assert 5 == 30
+E        +  where 5 = &lt;function get at 0x70fc72139bc0&gt;('timeout_sec')
+E        +    where &lt;function get at 0x70fc72139bc0&gt; = settings.get
+
+scenarios/tests/test_settings.py:10: AssertionError</failure></testcase></testsuite></testsuites>

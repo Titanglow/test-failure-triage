@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.176" timestamp="2026-12-23T10:50:12.982366+00:00" hostname="7a2ee4292619"><testcase classname="scenarios.tests.test_async_job" name="test_job_finishes_quickly" time="0.151"><failure message="AssertionError: job not finished after fixed 0.15s sleep&#10;assert False&#10; +  where False = &lt;sut.async_job.AsyncJob object at 0x75d3ed1a8200&gt;.done">def test_job_finishes_quickly():
+        job = AsyncJob().start()
+        time.sleep(0.15)
+&gt;       assert job.done, "job not finished after fixed 0.15s sleep"
+E       AssertionError: job not finished after fixed 0.15s sleep
+E       assert False
+E        +  where False = &lt;sut.async_job.AsyncJob object at 0x75d3ed1a8200&gt;.done
+
+scenarios/tests/test_async_job.py:9: AssertionError</failure></testcase></testsuite></testsuites>

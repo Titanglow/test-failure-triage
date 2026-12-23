@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="20.300" timestamp="2026-12-23T10:48:19.782323+00:00" hostname="fd09706e322d"><testcase classname="scenarios.tests.test_digest" name="test_digest_all_blocks" time="19.999"><failure message="Failed: Timeout &gt;20.0s">def test_digest_all_blocks():
+&gt;       assert digest_blocks() != 0
+
+scenarios/tests/test_digest.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/digest.py:16: in digest_blocks
+    acc ^= _block_hash(b, rounds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+seed = 12, rounds = 2000000
+
+    def _block_hash(seed: int, rounds: int) -&gt; int:
+        h = seed
+        for i in range(rounds):
+&gt;           h = (h * 1103515245 + i) &amp; 0xFFFFFFFF
+E           Failed: Timeout &gt;20.0s
+
+sut/digest.py:8: Failed</failure></testcase></testsuite></testsuites>

@@ -1,39 +1,39 @@
 === before ===
 [cgroup] version=v2
 [cgroup] memory.max: max
-[cgroup] memory.peak: 10883072
+[cgroup] memory.peak: 9838592
 [cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0
 [cgroup] cpu.max: max 100000
-[cgroup] cpu.stat: usage_usec 52761 | user_usec 30777 | system_usec 21983 | nice_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0
+[cgroup] cpu.stat: usage_usec 52360 | user_usec 36249 | system_usec 16111 | nice_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0
 [ulimit] stack: soft=8388608 hard=unlimited
 [ulimit] nofile: soft=1048576 hard=1048576
 [ulimit] as: soft=unlimited hard=unlimited
 [ulimit] core: soft=0 hard=unlimited
-[disk] /: total=1081101176832 used=3306975232 free=1022801846272
+[disk] /: total=1081101176832 used=3327541248 free=1022781280256
 [disk] /work: total=1048576 used=0 free=1048576
-[disk] /tmp: total=1081101176832 used=3306975232 free=1022801846272
-[cpu] os.cpu_count=16 loadavg=1.36 0.39 0.14 1/374 6
-[mem] MemTotal:       15902584 kB
-[mem] MemAvailable:   14328272 kB
+[disk] /tmp: total=1081101176832 used=3327541248 free=1022781280256
+[cpu] os.cpu_count=16 loadavg=0.34 0.12 0.04 1/381 6
+[mem] MemTotal:       15902588 kB
+[mem] MemAvailable:   14607288 kB
 [net] interfaces=lo,eth0
 [net] nameservers=192.168.65.7
 === after ===
 [cgroup] version=v2
 [cgroup] memory.max: max
-[cgroup] memory.peak: 32342016
+[cgroup] memory.peak: 32690176
 [cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0
 [cgroup] cpu.max: max 100000
-[cgroup] cpu.stat: usage_usec 240247 | user_usec 181239 | system_usec 59008 | nice_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0
+[cgroup] cpu.stat: usage_usec 234014 | user_usec 198317 | system_usec 35697 | nice_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0
 [ulimit] stack: soft=8388608 hard=unlimited
 [ulimit] nofile: soft=1048576 hard=1048576
 [ulimit] as: soft=unlimited hard=unlimited
 [ulimit] core: soft=0 hard=unlimited
-[disk] /: total=1081101176832 used=3307671552 free=1022801149952
+[disk] /: total=1081101176832 used=3328258048 free=1022780563456
 [disk] /work: total=1048576 used=1048576 free=0
-[disk] /tmp: total=1081101176832 used=3307671552 free=1022801149952
-[cpu] os.cpu_count=16 loadavg=1.36 0.39 0.14 1/374 7
-[mem] MemTotal:       15902584 kB
-[mem] MemAvailable:   14328336 kB
+[disk] /tmp: total=1081101176832 used=3328258048 free=1022780563456
+[cpu] os.cpu_count=16 loadavg=0.34 0.12 0.04 1/381 7
+[mem] MemTotal:       15902588 kB
+[mem] MemAvailable:   14606736 kB
 [net] interfaces=lo,eth0
 [net] nameservers=192.168.65.7
 [pytest] exit_code=1 elapsed_sec=0.19

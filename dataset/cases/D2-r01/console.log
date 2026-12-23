@@ -1,9 +1,10 @@
-$ /usr/local/bin/python -m pytest scenarios/tests/test_checksum.py::test_checksum_empty_payload -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60
+$ /usr/local/bin/python -m pytest scenarios/tests/test_checksum.py::test_checksum_empty_payload -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=3462603691
 rootdir: /app
 configfile: pyproject.toml
-plugins: timeout-2.3.1
+plugins: timeout-2.3.1, randomly-3.16.0
 timeout: 60.0s
 timeout method: signal
 timeout func_only: False
@@ -11,7 +12,7 @@ collecting ... collected 1 item
 
 scenarios/tests/test_checksum.py::test_checksum_empty_payload Fatal Python error: Segmentation fault
 
-Current thread 0x000072a966bbc340 (most recent call first):
+Current thread 0x0000748daaf2f340 (most recent call first):
   File "/app/sut/checksum.py", line 16 in packet_checksum
   File "/app/scenarios/tests/test_checksum.py", line 5 in test_checksum_empty_payload
   File "/usr/local/lib/python3.12/site-packages/_pytest/python.py", line 159 in pytest_pyfunc_call

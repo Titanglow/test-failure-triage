@@ -1,15 +1,16 @@
-$ /usr/local/bin/python -m pytest scenarios/tests/test_async_job.py::test_job_finishes_quickly -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60
+$ /usr/local/bin/python -m pytest scenarios/tests/test_async_job.py::test_job_finishes_quickly -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=881912627
 rootdir: /app
 configfile: pyproject.toml
-plugins: timeout-2.3.1
+plugins: timeout-2.3.1, randomly-3.16.0
 timeout: 60.0s
 timeout method: signal
 timeout func_only: False
 collecting ... collected 1 item
 
-scenarios/tests/test_async_job.py::test_job_finishes_quickly FAILED      [100%]
+scenarios/tests/test_async_job.py::test_job_finishes_quickly FAILED
 
 =================================== FAILURES ===================================
 __________________________ test_job_finishes_quickly ___________________________
@@ -20,7 +21,7 @@ __________________________ test_job_finishes_quickly ___________________________
 >       assert job.done, "job not finished after fixed 0.15s sleep"
 E       AssertionError: job not finished after fixed 0.15s sleep
 E       assert False
-E        +  where False = <sut.async_job.AsyncJob object at 0x75be614c1b50>.done
+E        +  where False = <sut.async_job.AsyncJob object at 0x75d3ed1a8200>.done
 
 scenarios/tests/test_async_job.py:9: AssertionError
 ---------------------- generated xml file: /out/junit.xml ----------------------

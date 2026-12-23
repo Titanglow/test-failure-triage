@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.031" timestamp="2026-12-21T12:02:25.243217+00:00" hostname="f56640b74678"><testcase classname="scenarios.tests.test_resolver" name="test_update_server_resolves" time="0.001"><failure message="socket.gaierror: [Errno -3] Temporary failure in name resolution">def test_update_server_resolves():
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.033" timestamp="2026-12-23T10:48:01.084408+00:00" hostname="b338c275b034"><testcase classname="scenarios.tests.test_resolver" name="test_update_server_resolves" time="0.001"><failure message="socket.gaierror: [Errno -3] Temporary failure in name resolution">def test_update_server_resolves():
 &gt;       assert resolve_update_server()
 
 scenarios/tests/test_resolver.py:5: 

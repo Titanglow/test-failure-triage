@@ -1,0 +1,38 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_counter.py::test_parallel_hits_are_counted -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=4213122379
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_counter.py::test_parallel_hits_are_counted FAILED
+
+=================================== FAILURES ===================================
+________________________ test_parallel_hits_are_counted ________________________
+
+    def test_parallel_hits_are_counted():
+        counter = HitCounter()
+    
+        def worker():
+            for _ in range(500):
+                counter.hit()
+    
+        threads = [threading.Thread(target=worker) for _ in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+>       assert counter.value == 2000
+E       assert 1500 == 2000
+E        +  where 1500 = <sut.counter.HitCounter object at 0x712d0b2e92b0>.value
+
+scenarios/tests/test_counter.py:18: AssertionError
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_counter.py::test_parallel_hits_are_counted - asse...
+============================== 1 failed in 0.03s ===============================

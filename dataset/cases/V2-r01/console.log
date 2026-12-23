@@ -1,15 +1,16 @@
-$ /usr/local/bin/python -m pytest scenarios/tests/test_report_writer.py::test_write_5mb_report -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60
+$ /usr/local/bin/python -m pytest scenarios/tests/test_report_writer.py::test_write_5mb_report -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=1653806520
 rootdir: /app
 configfile: pyproject.toml
-plugins: timeout-2.3.1
+plugins: timeout-2.3.1, randomly-3.16.0
 timeout: 60.0s
 timeout method: signal
 timeout func_only: False
 collecting ... collected 1 item
 
-scenarios/tests/test_report_writer.py::test_write_5mb_report FAILED      [100%]
+scenarios/tests/test_report_writer.py::test_write_5mb_report FAILED
 
 =================================== FAILURES ===================================
 ____________________________ test_write_5mb_report _____________________________
@@ -36,4 +37,4 @@ sut/report_writer.py:14: OSError
 ---------------------- generated xml file: /out/junit.xml ----------------------
 =========================== short test summary info ============================
 FAILED scenarios/tests/test_report_writer.py::test_write_5mb_report - OSError...
-============================== 1 failed in 0.02s ===============================
+============================== 1 failed in 0.03s ===============================

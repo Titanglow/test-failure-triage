@@ -1,0 +1,15 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_cache.py::test_bulk_load_respects_capacity -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=2841679332
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_cache.py::test_bulk_load_respects_capacity [cache] inserted=1000 size=1000 capacity=1000 rss_mb=95
+[cache] inserted=2000 size=2000 capacity=1000 rss_mb=157
+[cache] inserted=3000 size=3000 capacity=1000 rss_mb=220

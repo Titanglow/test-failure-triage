@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.027" timestamp="2026-12-23T10:50:18.536688+00:00" hostname="9522f28c7308"><testcase classname="scenarios.tests.test_counter" name="test_parallel_hits_are_counted" time="0.002"><failure message="assert 1500 == 2000&#10; +  where 1500 = &lt;sut.counter.HitCounter object at 0x712d0b2e92b0&gt;.value">def test_parallel_hits_are_counted():
+        counter = HitCounter()
+    
+        def worker():
+            for _ in range(500):
+                counter.hit()
+    
+        threads = [threading.Thread(target=worker) for _ in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+&gt;       assert counter.value == 2000
+E       assert 1500 == 2000
+E        +  where 1500 = &lt;sut.counter.HitCounter object at 0x712d0b2e92b0&gt;.value
+
+scenarios/tests/test_counter.py:18: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,15 +1,16 @@
-$ /usr/local/bin/python -m pytest scenarios/tests/test_resolver.py::test_update_server_resolves -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60
+$ /usr/local/bin/python -m pytest scenarios/tests/test_resolver.py::test_update_server_resolves -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=3950275322
 rootdir: /app
 configfile: pyproject.toml
-plugins: timeout-2.3.1
+plugins: timeout-2.3.1, randomly-3.16.0
 timeout: 60.0s
 timeout method: signal
 timeout func_only: False
 collecting ... collected 1 item
 
-scenarios/tests/test_resolver.py::test_update_server_resolves FAILED     [100%]
+scenarios/tests/test_resolver.py::test_update_server_resolves FAILED
 
 =================================== FAILURES ===================================
 _________________________ test_update_server_resolves __________________________
