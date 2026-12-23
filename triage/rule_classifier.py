@@ -77,3 +77,21 @@ def classify(case: Case) -> Prediction:
         if m:
             return Prediction(case.case_id, rule.label, rule.rule_id, m.group(0))
     return Prediction(case.case_id, "unknown", None, None)
+
+
+def classify_with_context(case: Case, facts: dict[str, str | None]) -> Prediction:
+    """재실행 정보가 있을 때 (추가 실험, D-033). 결정적인 정보만 덮어쓰고 나머지는 로그 규칙을 따른다.
+
+    - 같은 조건 재실행이 통과 → flaky
+    - 제한을 푼 환경에서 통과 → environment
+    - 제한을 풀어도 실패인데 로그 규칙이 environment → product_defect
+    마지막 둘은 라벨 정의(docs/design.md 1절)를 그대로 옮긴 것이라 상한선에 가깝다.
+    """
+    base = classify(case)
+    if facts.get("retry") == "passed":
+        return Prediction(case.case_id, "flaky", "CTX_RETRY_PASSED", "같은 조건 재실행 통과")
+    if facts.get("unconstrained") == "passed":
+        return Prediction(case.case_id, "environment", "CTX_PASSES_WITHOUT_LIMITS", "제한을 풀면 통과")
+    if facts.get("unconstrained") == "failed" and base.label == "environment":
+        return Prediction(case.case_id, "product_defect", "CTX_FAILS_WITHOUT_LIMITS", "제한을 풀어도 실패")
+    return base

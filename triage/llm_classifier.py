@@ -97,7 +97,12 @@ class LLMPrediction:
     model: str = ""
 
 
-def build_prompt(case: Case, cfg: LLMConfig) -> tuple[str, list[Truncation]]:
+CONTEXT_NOTE = """
+아래에 "재실행 정보"가 주어지면 로그와 함께 판단 근거로 쓴다.
+같은 조건에서 다시 돌렸을 때 결과가 달라지는지, 제한을 푼 환경에서도 실패하는지는 원인을 가르는 단서다."""
+
+
+def build_prompt(case: Case, cfg: LLMConfig, context: str | None = None) -> tuple[str, list[Truncation]]:
     console, t1 = head_tail(case.console, cfg.console_max_chars, "console.log")
     system, t2 = head_tail(case.system, cfg.system_max_chars, "system.log")
     if case.junit_present:
@@ -109,6 +114,8 @@ def build_prompt(case: Case, cfg: LLMConfig) -> tuple[str, list[Truncation]]:
     user = (f"## junit 요약\n{junit}\n\n"
             f"## console.log\n```\n{console}\n```\n\n"
             f"## system.log\n```\n{system}\n```")
+    if context:
+        user += f"\n\n## 재실행 정보\n{context}"
     return user, [t1, t2]
 
 
@@ -196,19 +203,20 @@ def mock_chat(system: str, user: str, cfg: LLMConfig) -> tuple[str, int | None]:
 
 
 def classify(case: Case, cfg: LLMConfig, chat: ChatFn | None = None,
-             sleep: Callable[[float], None] = time.sleep) -> LLMPrediction:
+             sleep: Callable[[float], None] = time.sleep, context: str | None = None) -> LLMPrediction:
     chat = chat or (mock_chat if cfg.mode == "mock" else ollama_chat)
-    user, truncs = build_prompt(case, cfg)
+    user, truncs = build_prompt(case, cfg, context)
+    system = SYSTEM_PROMPT + (CONTEXT_NOTE if context else "")
     pred = LLMPrediction(case_id=case.case_id, label="llm_error",
                          model="mock" if cfg.mode == "mock" else cfg.model,
-                         prompt_chars=len(SYSTEM_PROMPT) + len(user),
+                         prompt_chars=len(system) + len(user),
                          truncation=[{**asdict(t), "truncated": t.truncated} for t in truncs])
     started = time.monotonic()
     last_error = None
     for attempt in range(1, cfg.retries + 2):
         pred.attempts = attempt
         try:
-            content, tokens = chat(SYSTEM_PROMPT, user, cfg)
+            content, tokens = chat(system, user, cfg)
             pred.prompt_tokens = tokens
             if tokens is not None and tokens >= cfg.num_ctx:
                 pred.warnings.append(

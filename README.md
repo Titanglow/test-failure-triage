@@ -179,6 +179,13 @@ npx allure generate allure-results      # allure-report/index.html (파일 하�
 - 각 케이스에는 입력 로그, 예측, 정답 라벨과 만든 방법, 결함 리포트 초안이 첨부됩니다.
 - GitHub Actions의 `CI` 실행마다 `allure-report` 아티팩트로 내려받을 수 있습니다.
 
+추가 실험: 재실행 정보를 주면 (Docker 필요):
+```bash
+python -m harness.record_retries                       # 시나리오마다 같은 조건 1회 + 제한 푼 환경 1회 → dataset/retries.jsonl
+python -m triage.evaluate --classifier rule --context 1  # 0=로그만, 1=+같은 조건 재실행, 2=+제한 푼 환경
+python -m triage.evaluate --classifier llm --mode ollama --model gemma4:12b --context 2
+```
+
 ## 진행 단계
 - [x] **1단계 MVP**: 실패 시나리오 13개 + 정답 라벨 + 규칙 기반 분류기 + LLM 분류기 + 정확도 비교표
   - [x] 쉬운 시나리오 5개(D1, D2, V1, V2, F1) + 실행 하네스 + 라벨 자동 검증
@@ -194,6 +201,9 @@ npx allure generate allure-results      # allure-report/index.html (파일 하�
   - [x] LangGraph 흐름: 분류 → 결함이면 리포트 (D-028)
   - [x] 집 PC에서 Ollama로 리포트 생성 → 수치 (모델 5종)
   - [x] Streamlit 화면: 결과 비교 · 케이스 보기 · 직접 실행(케이스 선택 또는 로그 파일 올리기)
+- [ ] **추가 실험**: 재실행 정보(같은 조건 1회, 제한 푼 환경 1회)를 주면 정확도가 얼마나 오르나 (D-033)
+  - [x] 재실행 기록 하네스, 분류기 입력 옵션, pytest
+  - [ ] 집 PC에서 재실행 기록 + 분류 → 수치
 - [x] **3단계**: Docker 패키징, GitHub Actions, Allure Report
   - [x] GitHub Actions `CI`: push마다 단위 테스트, 저장된 규칙 기반 수치 재현 확인, 분류 → 리포트 흐름(Mock) (D-030)
   - [x] GitHub Actions `Scenarios`: 실패 시나리오 13개를 GitHub 서버 Docker에서 다시 만들어 라벨 검증

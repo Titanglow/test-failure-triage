@@ -72,35 +72,50 @@ def render_markdown(name: str, rows: list[dict], s: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def run_rule(dataset: Path = DATASET) -> list[dict]:
-    from triage.rule_classifier import classify
+def _facts(labels: dict, case_id: str, level: int, retries: dict) -> dict:
+    from triage.context import facts
+
+    return facts(retries.get(labels[case_id]["scenario"]), level) if level else {}
+
+
+def run_rule(dataset: Path = DATASET, level: int = 0) -> list[dict]:
+    from triage.context import load_retries
+    from triage.rule_classifier import classify, classify_with_context
 
     labels = load_labels(dataset)
+    retries = load_retries(dataset) if level else {}
     rows = []
     for case in load_cases(dataset):
         if case.case_id not in labels:
             continue
-        p = classify(case)
+        f = _facts(labels, case.case_id, level, retries)
+        p = classify_with_context(case, f) if level else classify(case)
         rows.append({**asdict(p), "truth": labels[case.case_id]["label"], "pred": p.label,
-                     "difficulty": labels[case.case_id]["difficulty"]})
+                     "difficulty": labels[case.case_id]["difficulty"], **({"context": f} if level else {})})
     return rows
 
 
-def run_llm(cfg, dataset: Path = DATASET, progress: bool = True) -> list[dict]:
+def run_llm(cfg, dataset: Path = DATASET, progress: bool = True, level: int = 0) -> list[dict]:
+    from triage.context import load_retries, render
     from triage.llm_classifier import classify
 
     labels = load_labels(dataset)
+    retries = load_retries(dataset) if level else {}
     rows = []
     for case in load_cases(dataset):
         if case.case_id not in labels:
             continue
-        p = classify(case, cfg)
+        f = _facts(labels, case.case_id, level, retries)
+        p = classify(case, cfg, context=render(f) if level else None)
         if progress:
             note = f" ERROR {p.error}" if p.error else ""
             print(f"[{case.case_id}] {p.label} ({p.latency_sec}s, 시도 {p.attempts}){note}", flush=True)
         rows.append({**asdict(p), "truth": labels[case.case_id]["label"], "pred": p.label,
-                     "difficulty": labels[case.case_id]["difficulty"]})
+                     "difficulty": labels[case.case_id]["difficulty"], **({"context": f} if level else {})})
     return rows
+
+
+CONTEXT_NAMES = {1: "+ 같은 조건 재실행 1회", 2: "+ 같은 조건 재실행 1회 + 제한 푼 환경 1회"}
 
 
 def llm_notes(rows: list[dict], cfg) -> str:
@@ -140,11 +155,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--model", help="llm: settings.yaml의 model 덮어씀")
     ap.add_argument("--base-url", help="llm: Ollama 주소")
     ap.add_argument("--out", default=str(ROOT / "reports"))
+    ap.add_argument("--context", type=int, choices=[0, 1, 2], default=0,
+                    help="추가 정보: 0=로그만, 1=+같은 조건 재실행, 2=+제한 푼 환경 (dataset/retries.jsonl 필요)")
     args = ap.parse_args(argv)
+    level = args.context
+    if level:
+        from triage.context import load_retries
+        if not load_retries():
+            print("dataset/retries.jsonl 이 없습니다. 먼저 python -m harness.record_retries 를 실행하세요.")
+            return 1
+    suffix = f"_ctx{level}" if level else ""
+    tail = f" [{CONTEXT_NAMES[level]}]" if level else ""
 
     if args.classifier == "rule":
-        rows = run_rule()
-        name, stem, extra = "규칙 기반 분류기", "rule_results", ""
+        rows = run_rule(level=level)
+        name, stem, extra = "규칙 기반 분류기" + tail, "rule_results" + suffix, ""
     else:
         from triage.llm_classifier import LLMConfig
 
@@ -159,11 +184,11 @@ def main(argv: list[str] | None = None) -> int:
             from triage.llm_classifier import model_capabilities
 
             cfg.supports_thinking = "thinking" in model_capabilities(cfg)
-        rows = run_llm(cfg)
+        rows = run_llm(cfg, level=level)
         if cfg.mode == "mock":
-            name, stem = "LLM 분류기 (Mock, 정확도 아님)", "llm_mock_results"
+            name, stem = "LLM 분류기 (Mock, 정확도 아님)" + tail, "llm_mock_results" + suffix
         else:
-            name, stem = f"LLM 분류기 ({cfg.model})", f"llm_{_slug(cfg.model)}_results"
+            name, stem = f"LLM 분류기 ({cfg.model})" + tail, f"llm_{_slug(cfg.model)}_results" + suffix
         extra = llm_notes(rows, cfg)
 
     s = summarize(rows)
