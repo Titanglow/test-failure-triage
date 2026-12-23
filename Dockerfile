@@ -18,4 +18,5 @@ COPY reports ./reports
 COPY .streamlit ./.streamlit
 EXPOSE 8501
 # 컨테이너 안에서는 0.0.0.0으로 열어야 -p 로 연결된다. 밖에서 막는 건 -p 127.0.0.1:... 로 한다.
-CMD ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+# 이미지 안 파일은 바뀌지 않으므로 파일 감시는 끈다 (WSL 감시 안내 메시지도 없어짐)
+CMD ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.fileWatcherType=none"]
