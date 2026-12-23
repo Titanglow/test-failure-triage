@@ -1,17 +1,19 @@
 ## 결함 리포트 초안 (llama3.1:8b)
 
 - 대상: 정답이 결함인 케이스 5개 (분류기 결과와 무관하게 리포트 품질만 봄)
-- 의심 위치 적중: 4/5 (의심 위치에 실제 결함 파일 이름이 들어 있는지)
+- 의심 위치 적중: 3/5 (의심 위치의 파일 이름이 실제 결함 파일과 같은지)
+  - 결함 파일이 로그에 나온 케이스: 3/3 적중
+  - 결함 파일이 로그에 안 나온 케이스: 1/2만 '알 수 없음'으로 답함 (나머지는 로그에 없는 위치를 지목)
 - 근거 인용 일치: 15/15줄 (인용한 줄이 입력 로그에 그대로 있는지, 공백만 무시)
 - LLM 실패(llm_error): 0건 (적중 실패로 셈)
 
-| 케이스 | 제목 | 의심 위치 | 적중 | 근거 일치 |
-|---|---|---|---|---|
-| D1-r01 | test_parse_ranges_inclusive 함수에서 parse_ranges 함수가 잘못된 결과를 반환하는 오류 | `scenarios/tests/test_parser.py:test_parse_ranges_inclusive` | O | 3/3 |
-| D2-r01 | Segmentation fault during packet_checksum in test_checksum_empty_payload | `sut/checksum.py:packet_checksum` | O | 3/3 |
-| D3-r01 | pytest 프로세스가 결과를 쓰기 전에 종료됨: signal 9 | `알 수 없음` | X | 3/3 |
-| D4-r01 | Timeout 발생: settle_both_ways 함수 내의 t1.join() 호출이 15초 이상 소요됨 | `sut/transfer.py:transfer` | O | 3/3 |
-| D5-r01 | ConnectionRefusedError: Connection refused when connecting to status service | `sut/client.py:fetch_status` | O | 3/3 |
+| 케이스 | 결함 파일이 로그에 | 제목 | 의심 위치 | 적중 | 근거 일치 |
+|---|---|---|---|---|---|
+| D1-r01 | 없음 | test_parse_ranges_inclusive 함수에서 parse_ranges 함수가 잘못된 결과를 반환하는 오류 | `scenarios/tests/test_parser.py:test_parse_ranges_inclusive` | X | 3/3 |
+| D2-r01 | 있음 | Segmentation fault during packet_checksum in test_checksum_empty_payload | `sut/checksum.py:packet_checksum` | O | 3/3 |
+| D3-r01 | 없음 | pytest 프로세스가 결과를 쓰기 전에 종료됨: signal 9 | `알 수 없음` | X | 3/3 |
+| D4-r01 | 있음 | Timeout 발생: settle_both_ways 함수 내의 t1.join() 호출이 15초 이상 소요됨 | `sut/transfer.py:transfer` | O | 3/3 |
+| D5-r01 | 있음 | ConnectionRefusedError: Connection refused when connecting to status service | `sut/client.py:fetch_status` | O | 3/3 |
 
 ### D1-r01: test_parse_ranges_inclusive 함수에서 parse_ranges 함수가 잘못된 결과를 반환하는 오류
 

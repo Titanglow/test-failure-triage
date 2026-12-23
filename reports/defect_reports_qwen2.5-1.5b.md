@@ -1,17 +1,19 @@
 ## 결함 리포트 초안 (qwen2.5:1.5b)
 
 - 대상: 정답이 결함인 케이스 5개 (분류기 결과와 무관하게 리포트 품질만 봄)
-- 의심 위치 적중: 4/5 (의심 위치에 실제 결함 파일 이름이 들어 있는지)
+- 의심 위치 적중: 3/5 (의심 위치의 파일 이름이 실제 결함 파일과 같은지)
+  - 결함 파일이 로그에 나온 케이스: 3/3 적중
+  - 결함 파일이 로그에 안 나온 케이스: 1/2만 '알 수 없음'으로 답함 (나머지는 로그에 없는 위치를 지목)
 - 근거 인용 일치: 5/14줄 (인용한 줄이 입력 로그에 그대로 있는지, 공백만 무시)
 - LLM 실패(llm_error): 0건 (적중 실패로 셈)
 
-| 케이스 | 제목 | 의심 위치 | 적중 | 근거 일치 |
-|---|---|---|---|---|
-| D1-r01 | AssertionError: parse_ranges('1-5,8') failed | `scenarios/tests/test_parser.py:5` | O | 2/3 |
-| D2-r01 | Checksum 패키지에서 비어있는 헤더를 처리하는 과정에서 오류 발생 | `checksum.py:packet_checksum` | O | 0/3 |
-| D3-r01 | Bulk Load 성능 문제 | `bulk_load()` | X | 0/3 |
-| D4-r01 | Timeout Error in Transfer Function | `sut/transfer.py:26` | O | 1/2 |
-| D5-r01 | Connection Refused Error in Client Status Service | `sut/client.py:12` | O | 2/3 |
+| 케이스 | 결함 파일이 로그에 | 제목 | 의심 위치 | 적중 | 근거 일치 |
+|---|---|---|---|---|---|
+| D1-r01 | 없음 | AssertionError: parse_ranges('1-5,8') failed | `scenarios/tests/test_parser.py:5` | X | 2/3 |
+| D2-r01 | 있음 | Checksum 패키지에서 비어있는 헤더를 처리하는 과정에서 오류 발생 | `checksum.py:packet_checksum` | O | 0/3 |
+| D3-r01 | 없음 | Bulk Load 성능 문제 | `bulk_load()` | X | 0/3 |
+| D4-r01 | 있음 | Timeout Error in Transfer Function | `sut/transfer.py:26` | O | 1/2 |
+| D5-r01 | 있음 | Connection Refused Error in Client Status Service | `sut/client.py:12` | O | 2/3 |
 
 ### D1-r01: AssertionError: parse_ranges('1-5,8') failed
 

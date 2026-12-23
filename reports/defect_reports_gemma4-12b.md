@@ -1,17 +1,19 @@
 ## 결함 리포트 초안 (gemma4:12b)
 
 - 대상: 정답이 결함인 케이스 5개 (분류기 결과와 무관하게 리포트 품질만 봄)
-- 의심 위치 적중: 4/5 (의심 위치에 실제 결함 파일 이름이 들어 있는지)
+- 의심 위치 적중: 3/5 (의심 위치의 파일 이름이 실제 결함 파일과 같은지)
+  - 결함 파일이 로그에 나온 케이스: 3/3 적중
+  - 결함 파일이 로그에 안 나온 케이스: 1/2만 '알 수 없음'으로 답함 (나머지는 로그에 없는 위치를 지목)
 - 근거 인용 일치: 15/15줄 (인용한 줄이 입력 로그에 그대로 있는지, 공백만 무시)
 - LLM 실패(llm_error): 0건 (적중 실패로 셈)
 
-| 케이스 | 제목 | 의심 위치 | 적중 | 근거 일치 |
-|---|---|---|---|---|
-| D1-r01 | parse_ranges 함수에서 '1-5' 범위 처리 시 5가 누락되는 결함 | `알 수 없음` | X | 3/3 |
-| D2-r01 | test_checksum_empty_payload 실행 중 Segmentation fault 발생 (sut/checksum.py:16) | `sut/checksum.py:packet_checksum` | O | 3/3 |
-| D3-r01 | Bulk load 테스트 중 메모리 제한 초과로 인한 OOM Kill 발생 (test_cache.py) | `scenarios/tests/test_cache.py:test_bulk_load_respects_capacity` | O | 3/3 |
-| D4-r01 | Deadlock during settle_both_ways: Timeout at dst.lock in transfer | `sut/transfer.py:16` | O | 3/3 |
-| D5-r01 | ConnectionRefusedError 발생: 클라이언트가 8081 포트로 연결 시도 중 실패 | `sut/client.py:13` | O | 3/3 |
+| 케이스 | 결함 파일이 로그에 | 제목 | 의심 위치 | 적중 | 근거 일치 |
+|---|---|---|---|---|---|
+| D1-r01 | 없음 | parse_ranges 함수에서 '1-5' 범위 처리 시 5가 누락되는 결함 | `알 수 없음` | X | 3/3 |
+| D2-r01 | 있음 | test_checksum_empty_payload 실행 중 Segmentation fault 발생 (sut/checksum.py:16) | `sut/checksum.py:packet_checksum` | O | 3/3 |
+| D3-r01 | 없음 | Bulk load 테스트 중 메모리 제한 초과로 인한 OOM Kill 발생 (test_cache.py) | `scenarios/tests/test_cache.py:test_bulk_load_respects_capacity` | X | 3/3 |
+| D4-r01 | 있음 | Deadlock during settle_both_ways: Timeout at dst.lock in transfer | `sut/transfer.py:16` | O | 3/3 |
+| D5-r01 | 있음 | ConnectionRefusedError 발생: 클라이언트가 8081 포트로 연결 시도 중 실패 | `sut/client.py:13` | O | 3/3 |
 
 ### D1-r01: parse_ranges 함수에서 '1-5' 범위 처리 시 5가 누락되는 결함
 

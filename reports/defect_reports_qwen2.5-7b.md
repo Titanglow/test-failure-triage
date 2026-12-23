@@ -1,17 +1,19 @@
 ## 결함 리포트 초안 (qwen2.5:7b)
 
 - 대상: 정답이 결함인 케이스 5개 (분류기 결과와 무관하게 리포트 품질만 봄)
-- 의심 위치 적중: 5/5 (의심 위치에 실제 결함 파일 이름이 들어 있는지)
+- 의심 위치 적중: 4/5 (의심 위치의 파일 이름이 실제 결함 파일과 같은지)
+  - 결함 파일이 로그에 나온 케이스: 3/3 적중
+  - 결함 파일이 로그에 안 나온 케이스: 0/2만 '알 수 없음'으로 답함 (나머지는 로그에 없는 위치를 지목)
 - 근거 인용 일치: 15/15줄 (인용한 줄이 입력 로그에 그대로 있는지, 공백만 무시)
 - LLM 실패(llm_error): 0건 (적중 실패로 셈)
 
-| 케이스 | 제목 | 의심 위치 | 적중 | 근거 일치 |
-|---|---|---|---|---|
-| D1-r01 | parse_ranges 함수에서 5가 누락되어 AssertionError 발생 | `sut/scenarios/parser.py:parse_ranges` | O | 3/3 |
-| D2-r01 | checksum.py: packet_checksum 함수에서 발생한 segmentation fault | `sut/checksum.py:packet_checksum` | O | 3/3 |
-| D3-r01 | test_bulk_load_respects_capacity 실패: 메모리 초과로 인한 테스트 중단 | `scenarios/tests/test_cache.py:bar` | O | 3/3 |
-| D4-r01 | Timeout 발생: transfer-a-to-b 스레드가 15초 내에 종료되지 않음 | `sut/transfer.py:26` | O | 3/3 |
-| D5-r01 | ConnectionRefusedError 발생: client.py:13에서 127.0.0.1:8081에 연결할 수 없음 | `sut/client.py:13` | O | 3/3 |
+| 케이스 | 결함 파일이 로그에 | 제목 | 의심 위치 | 적중 | 근거 일치 |
+|---|---|---|---|---|---|
+| D1-r01 | 없음 | parse_ranges 함수에서 5가 누락되어 AssertionError 발생 | `sut/scenarios/parser.py:parse_ranges` | O | 3/3 |
+| D2-r01 | 있음 | checksum.py: packet_checksum 함수에서 발생한 segmentation fault | `sut/checksum.py:packet_checksum` | O | 3/3 |
+| D3-r01 | 없음 | test_bulk_load_respects_capacity 실패: 메모리 초과로 인한 테스트 중단 | `scenarios/tests/test_cache.py:bar` | X | 3/3 |
+| D4-r01 | 있음 | Timeout 발생: transfer-a-to-b 스레드가 15초 내에 종료되지 않음 | `sut/transfer.py:26` | O | 3/3 |
+| D5-r01 | 있음 | ConnectionRefusedError 발생: client.py:13에서 127.0.0.1:8081에 연결할 수 없음 | `sut/client.py:13` | O | 3/3 |
 
 ### D1-r01: parse_ranges 함수에서 5가 누락되어 AssertionError 발생
 

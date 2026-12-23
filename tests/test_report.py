@@ -40,6 +40,8 @@ def test_grounding_ignores_whitespace_but_not_wording():
 
 def test_location_hit():
     assert location_hit("sut/parser.py:parse_ranges", ["parser.py"]) is True
+    # 테스트 파일은 결함 파일이 아니다
+    assert location_hit("scenarios/tests/test_parser.py:5", ["parser.py"]) is False
     assert location_hit("알 수 없음", ["parser.py"]) is False
     assert location_hit("x", None) is None
 
@@ -77,3 +79,11 @@ def test_llm_error_does_not_become_defect_report():
     graph = build_graph(LLMConfig(mode="ollama", retries=0), chat=_chat("not json"))
     r = run_case(graph, DATASET / "cases" / "D1-r01", "llm")
     assert r["prediction"]["label"] == "llm_error" and r["report"] is None
+
+
+def test_cause_in_log_and_unknown():
+    from triage.report import cause_in_log, says_unknown
+
+    assert cause_in_log(_case(), ["parser.py"]) is True
+    assert cause_in_log(_case(), ["cache.py"]) is False
+    assert says_unknown("알 수 없음") and says_unknown("bulk_load()") and not says_unknown("sut/x.py:f")

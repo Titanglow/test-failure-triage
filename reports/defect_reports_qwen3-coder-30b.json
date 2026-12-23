@@ -2,9 +2,13 @@
   "summary": {
     "cases": 5,
     "llm_error": 0,
+    "visible_total": 3,
+    "visible_hit": 3,
+    "hidden_total": 2,
+    "hidden_unknown": 1,
     "evidence_total": 15,
     "evidence_grounded": 15,
-    "location_hit": 4,
+    "location_hit": 3,
     "location_total": 5,
     "avg_latency_sec": 8.9
   },
@@ -35,7 +39,8 @@
       "latency_sec": 22.28,
       "prompt_tokens": 1813,
       "evidence_grounded": 3,
-      "location_hit": true
+      "location_hit": false,
+      "cause_in_log": false
     },
     {
       "case_id": "D2-r01",
@@ -63,7 +68,8 @@
       "latency_sec": 5.55,
       "prompt_tokens": 2494,
       "evidence_grounded": 3,
-      "location_hit": true
+      "location_hit": true,
+      "cause_in_log": true
     },
     {
       "case_id": "D3-r01",
@@ -92,7 +98,8 @@
       "latency_sec": 5.72,
       "prompt_tokens": 1627,
       "evidence_grounded": 3,
-      "location_hit": false
+      "location_hit": false,
+      "cause_in_log": false
     },
     {
       "case_id": "D4-r01",
@@ -120,7 +127,8 @@
       "latency_sec": 5.22,
       "prompt_tokens": 2361,
       "evidence_grounded": 3,
-      "location_hit": true
+      "location_hit": true,
+      "cause_in_log": true
     },
     {
       "case_id": "D5-r01",
@@ -148,7 +156,8 @@
       "latency_sec": 5.64,
       "prompt_tokens": 2200,
       "evidence_grounded": 3,
-      "location_hit": true
+      "location_hit": true,
+      "cause_in_log": true
     }
   ]
 }
