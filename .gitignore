@@ -6,3 +6,4 @@ __pycache__/
 *.o
 dataset/runs/
 *.egg-info/
+reports/llm_mock_results.*

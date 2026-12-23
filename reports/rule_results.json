@@ -33,19 +33,22 @@
         "product_defect": 2,
         "environment": 3,
         "flaky": 0,
-        "unknown": 0
+        "unknown": 0,
+        "llm_error": 0
       },
       "environment": {
         "product_defect": 1,
         "environment": 4,
         "flaky": 0,
-        "unknown": 0
+        "unknown": 0,
+        "llm_error": 0
       },
       "flaky": {
         "product_defect": 2,
         "environment": 0,
         "flaky": 1,
-        "unknown": 0
+        "unknown": 0,
+        "llm_error": 0
       }
     }
   },

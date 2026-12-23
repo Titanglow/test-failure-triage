@@ -89,6 +89,14 @@ python -m harness.run_scenarios --only D1,V1    # 일부만
 python -m triage.evaluate --classifier rule   # reports/rule_results.md, .json 생성
 ```
 
+LLM 분류기 (집 PC, Ollama 필요):
+```bash
+ollama pull qwen2.5:7b
+python -m triage.evaluate --classifier llm --mode ollama --model qwen2.5:7b
+```
+- 결과는 `reports/llm_<모델>_results.md`에 남고, 응답 시간·프롬프트 토큰·로그 자르기 여부·LLM 실패 건수도 함께 기록됩니다.
+- GPU가 없으면 `--mode mock`으로 파이프라인이 끝까지 도는지만 확인할 수 있습니다. Mock 결과는 정확도로 보고하지 않습니다.
+
 ### 3) 단위 테스트
 ```bash
 pytest
@@ -101,7 +109,8 @@ pytest
   - [x] 애매한 시나리오 8개 (D3~D5, V3~V5, F2, F3) 구현, 클라우드 Docker에서 라벨 검증 13/13 OK
   - [x] 집 PC에서 13개 전체 데이터셋 생성 (13/13 라벨 검증 OK)
   - [x] 규칙 기반 분류기 + 평가(클래스별·난이도별 정확도, 혼동행렬)
-  - [ ] LLM 분류기 / 비교표
+  - [x] LLM 분류기 코드 (Ollama / Mock, 재시도·타임아웃·num_ctx 경고·실패 표시)
+  - [ ] 집 PC에서 Ollama 실행 → 비교표
 - [ ] 2단계: 결함 리포트 초안 생성(제목·재현 스텝·원인 요약), Streamlit UI
 - [ ] 3단계: Docker 패키징, GitHub Actions, Allure Report
 

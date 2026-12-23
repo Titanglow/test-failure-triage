@@ -2,6 +2,8 @@
 
 사용 예:
   python -m triage.evaluate --classifier rule
+  python -m triage.evaluate --classifier llm --mode ollama --model qwen2.5:7b
+  python -m triage.evaluate --classifier llm --mode mock      # GPU 없이 파이프라인 확인
 """
 from __future__ import annotations
 
@@ -13,8 +15,9 @@ from pathlib import Path
 from triage.loader import DATASET, ROOT, load_cases, load_labels
 from triage.rule_classifier import LABELS
 
-PRED_COLUMNS = (*LABELS, "unknown")
-SHORT = {"product_defect": "결함", "environment": "환경", "flaky": "플래키", "unknown": "판정 불가"}
+PRED_COLUMNS = (*LABELS, "unknown", "llm_error")
+SHORT = {"product_defect": "결함", "environment": "환경", "flaky": "플래키", "unknown": "판정 불가",
+         "llm_error": "LLM 실패"}
 
 
 def confusion(pairs: list[tuple[str, str]]) -> dict[str, dict[str, int]]:
@@ -59,9 +62,13 @@ def render_markdown(name: str, rows: list[dict], s: dict) -> str:
     lines += ["", "### 케이스별", "", "| 케이스 | 난이도 | 정답 | 예측 | 근거 |", "|---|---|---|---|---|"]
     for r in rows:
         mark = "O" if r["truth"] == r["pred"] else "X"
-        ev = (r.get("evidence") or "").replace("|", "\\|")[:60]
+        ev = r.get("evidence") or ""
+        if isinstance(ev, list):
+            ev = " / ".join(ev)
+        ev = ev.replace("|", "\\|").replace("`", "'").replace("\n", " ")[:80]
+        head = r.get("rule_id") or r.get("error") or ""
         lines.append(f"| {r['case_id']} | {r['difficulty']} | {SHORT[r['truth']]} | "
-                     f"{SHORT.get(r['pred'], r['pred'])} {mark} | {r.get('rule_id') or ''} `{ev}` |")
+                     f"{SHORT.get(r['pred'], r['pred'])} {mark} | {head} `{ev}` |")
     return "\n".join(lines) + "\n"
 
 
@@ -79,19 +86,87 @@ def run_rule(dataset: Path = DATASET) -> list[dict]:
     return rows
 
 
+def run_llm(cfg, dataset: Path = DATASET, progress: bool = True) -> list[dict]:
+    from triage.llm_classifier import classify
+
+    labels = load_labels(dataset)
+    rows = []
+    for case in load_cases(dataset):
+        if case.case_id not in labels:
+            continue
+        p = classify(case, cfg)
+        if progress:
+            note = f" ERROR {p.error}" if p.error else ""
+            print(f"[{case.case_id}] {p.label} ({p.latency_sec}s, 시도 {p.attempts}){note}", flush=True)
+        rows.append({**asdict(p), "truth": labels[case.case_id]["label"], "pred": p.label,
+                     "difficulty": labels[case.case_id]["difficulty"]})
+    return rows
+
+
+def llm_notes(rows: list[dict], cfg) -> str:
+    errors = sum(r["pred"] == "llm_error" for r in rows)
+    truncated = sorted({t["source"] for r in rows for t in r["truncation"] if t["truncated"]})
+    warns = [f"{r['case_id']}: {w}" for r in rows for w in r["warnings"]]
+    tokens = [r["prompt_tokens"] for r in rows if r.get("prompt_tokens")]
+    lat = [r["latency_sec"] for r in rows if r["pred"] != "llm_error"]
+    lines = ["", "### 실행 정보", "",
+             f"- 모드: {cfg.mode}, 모델: {cfg.model if cfg.mode != 'mock' else 'mock'}, "
+             f"num_ctx {cfg.num_ctx}, temperature {cfg.temperature}, "
+             f"타임아웃 {cfg.timeout_sec}초, 재시도 {cfg.retries}회",
+             f"- LLM 실패(llm_error): {errors}건 (오답으로 셈, 다른 값으로 채우지 않음)",
+             f"- 로그 자르기: head_tail, console {cfg.console_max_chars}자 / system {cfg.system_max_chars}자 한도. "
+             + (f"잘린 소스: {', '.join(truncated)}" if truncated else "잘린 케이스 없음")]
+    if tokens:
+        lines.append(f"- 프롬프트 토큰: 최소 {min(tokens)}, 최대 {max(tokens)}")
+    if lat:
+        lines.append(f"- 응답 시간(성공 건): 평균 {sum(lat) / len(lat):.1f}초, 최대 {max(lat):.1f}초")
+    if warns:
+        lines += ["- 경고:"] + [f"  - {w}" for w in warns]
+    if cfg.mode == "mock":
+        lines.append("- **Mock 결과는 파이프라인 확인용이며 LLM 정확도가 아닙니다.**")
+    return "\n".join(lines) + "\n"
+
+
+def _slug(name: str) -> str:
+    return "".join(c if c.isalnum() or c in "._-" else "-" for c in name)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--classifier", choices=["rule"], default="rule")
+    ap.add_argument("--classifier", choices=["rule", "llm"], default="rule")
+    ap.add_argument("--mode", choices=["mock", "ollama"], help="llm: settings.yaml의 mode 덮어씀")
+    ap.add_argument("--model", help="llm: settings.yaml의 model 덮어씀")
+    ap.add_argument("--base-url", help="llm: Ollama 주소")
     ap.add_argument("--out", default=str(ROOT / "reports"))
     args = ap.parse_args(argv)
 
-    rows = run_rule()
+    if args.classifier == "rule":
+        rows = run_rule()
+        name, stem, extra = "규칙 기반 분류기", "rule_results", ""
+    else:
+        from triage.llm_classifier import LLMConfig
+
+        cfg = LLMConfig.load(mode=args.mode, model=args.model, base_url=args.base_url)
+        if cfg.mode == "ollama":
+            from triage.llm_classifier import check_ollama
+
+            problem = check_ollama(cfg)
+            if problem:
+                print(problem)
+                return 1
+        rows = run_llm(cfg)
+        if cfg.mode == "mock":
+            name, stem = "LLM 분류기 (Mock, 정확도 아님)", "llm_mock_results"
+        else:
+            name, stem = f"LLM 분류기 ({cfg.model})", f"llm_{_slug(cfg.model)}_results"
+        extra = llm_notes(rows, cfg)
+
     s = summarize(rows)
-    md = render_markdown("규칙 기반 분류기", rows, s)
+    md = render_markdown(name, rows, s) + extra
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"{args.classifier}_results.md").write_text(md, encoding="utf-8")
-    (out / f"{args.classifier}_results.json").write_text(
+    (out / f"{stem}.md").write_text(md, encoding="utf-8")
+    (out / f"{stem}.json").write_text(
         json.dumps({"summary": s, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(md)
     return 0

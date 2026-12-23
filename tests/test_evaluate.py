@@ -5,7 +5,8 @@ def test_confusion_and_accuracy():
     pairs = [("product_defect", "product_defect"), ("product_defect", "environment"),
              ("flaky", "unknown"), ("environment", "environment")]
     m = confusion(pairs)
-    assert m["product_defect"] == {"product_defect": 1, "environment": 1, "flaky": 0, "unknown": 0}
+    assert m["product_defect"] == {"product_defect": 1, "environment": 1, "flaky": 0, "unknown": 0,
+                                  "llm_error": 0}
     assert m["flaky"]["unknown"] == 1
     assert accuracy(pairs) == (2, 4)
 

@@ -1,11 +1,14 @@
-# mock: GPU 없이 동작 확인용 / ollama: 로컬 모델 호출
+# mock: GPU 없이 파이프라인 확인용 (결과는 LLM 정확도로 보고하지 않음)
+# ollama: 로컬 Ollama 모델 호출
 mode: mock
 llm:
   base_url: http://localhost:11434
   model: qwen2.5:7b
-  num_ctx: 8192
-  timeout_sec: 120
-  retries: 2
+  num_ctx: 8192        # 프롬프트가 이보다 길면 Ollama가 앞부분을 조용히 잘라서, 결과에 경고로 남긴다
+  temperature: 0
+  timeout_sec: 120     # 요청 1회당
+  retries: 2           # 실패 시 추가 시도 횟수 (총 3회)
 truncate:
-  max_chars: 12000
-  strategy: head_tail   # 앞부분 + 뒷부분 유지, 가운데 생략 (방식은 결과에 기록)
+  strategy: head_tail  # 앞부분 + 뒷부분 유지, 가운데 생략 (방식은 결과에 기록)
+  console_max_chars: 12000
+  system_max_chars: 4000
