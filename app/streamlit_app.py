@@ -100,7 +100,7 @@ def tab_results() -> None:
                      "애매함": _frac(s["per_difficulty"]["ambiguous"]),
                      **{NAMES[c]: _frac(s["per_class"][c]) for c in CLASSES},
                      "LLM 실패": str(errors) if name != "규칙 기반" else "-"})
-    st.dataframe(rows, hide_index=True, use_container_width=True)
+    st.dataframe(rows, hide_index=True, width="stretch")
 
     pick = st.selectbox("혼동행렬과 케이스별 결과", list(results))
     d = results[pick]
@@ -114,7 +114,7 @@ def tab_results() -> None:
                    "예측": NAMES.get(r["pred"], r["pred"]), "맞음": "O" if r["pred"] == r["truth"] else "X",
                    "근거": r.get("reason") or r.get("rule_id") or "",
                    "오류": r.get("error") or ""} for r in d["rows"]],
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
 
     reports = load_defect_reports()
     if reports:
@@ -125,7 +125,7 @@ def tab_results() -> None:
                        "근거 인용 일치": f"{s['evidence_grounded']}/{s['evidence_total']}줄",
                        "LLM 실패": s["llm_error"]}
                       for m, s in ((m, d["summary"]) for m, d in reports.items())],
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
 
 
 # ---- 탭 2: 케이스 보기 ----
@@ -156,7 +156,7 @@ def tab_case() -> None:
                           "근거": r.get("reason") or r.get("rule_id") or r.get("error") or ""})
     if preds:
         st.markdown("저장된 예측")
-        st.dataframe(preds, hide_index=True, use_container_width=True)
+        st.dataframe(preds, hide_index=True, width="stretch")
 
     reports = load_defect_reports()
     have = {m: next((r for r in d["reports"] if r["case_id"] == cid), None) for m, d in reports.items()}
