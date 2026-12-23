@@ -1,0 +1,226 @@
+{
+  "summary": {
+    "overall": [
+      11,
+      13
+    ],
+    "per_class": {
+      "product_defect": [
+        5,
+        5
+      ],
+      "environment": [
+        5,
+        5
+      ],
+      "flaky": [
+        1,
+        3
+      ]
+    },
+    "per_difficulty": {
+      "easy": [
+        5,
+        5
+      ],
+      "ambiguous": [
+        6,
+        8
+      ]
+    },
+    "confusion": {
+      "product_defect": {
+        "product_defect": 5,
+        "environment": 0,
+        "flaky": 0,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "environment": {
+        "product_defect": 0,
+        "environment": 5,
+        "flaky": 0,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "flaky": {
+        "product_defect": 0,
+        "environment": 2,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "D1-r01",
+      "label": "product_defect",
+      "rule_id": "DEFECT_ASSERT",
+      "evidence": "AssertionError",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D2-r01",
+      "label": "product_defect",
+      "rule_id": "DEFECT_CRASH",
+      "evidence": "Fatal Python error",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D3-r01",
+      "label": "product_defect",
+      "rule_id": "CTX_FAILS_WITHOUT_LIMITS",
+      "evidence": "제한을 풀어도 실패",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D4-r01",
+      "label": "product_defect",
+      "rule_id": "CTX_FAILS_WITHOUT_LIMITS",
+      "evidence": "제한을 풀어도 실패",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D5-r01",
+      "label": "product_defect",
+      "rule_id": "CTX_FAILS_WITHOUT_LIMITS",
+      "evidence": "제한을 풀어도 실패",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "rule_id": "CTX_RETRY_PASSED",
+      "evidence": "같은 조건 재실행 통과",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "passed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "F2-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "flaky",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "F3-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "flaky",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V2-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V3-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V4-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V5-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    }
+  ]
+}

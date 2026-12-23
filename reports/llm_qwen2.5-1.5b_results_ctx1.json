@@ -1,0 +1,556 @@
+{
+  "summary": {
+    "overall": [
+      6,
+      13
+    ],
+    "per_class": {
+      "product_defect": [
+        0,
+        5
+      ],
+      "environment": [
+        4,
+        5
+      ],
+      "flaky": [
+        2,
+        3
+      ]
+    },
+    "per_difficulty": {
+      "easy": [
+        3,
+        5
+      ],
+      "ambiguous": [
+        3,
+        8
+      ]
+    },
+    "confusion": {
+      "product_defect": {
+        "product_defect": 0,
+        "environment": 3,
+        "flaky": 2,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "environment": {
+        "product_defect": 0,
+        "environment": 4,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "flaky": {
+        "product_defect": 0,
+        "environment": 1,
+        "flaky": 2,
+        "unknown": 0,
+        "llm_error": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "D1-r01",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 같은 조건으로 재실행했을 때 결과가 달라지며, 제한을 풀어도 실패하는 현상이 확인되었습니다.",
+      "evidence": [
+        "scenarios/tests/test_parser.py::test_parse_ranges_inclusive FAILED",
+        "=== before ===",
+        "=== after ==="
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.56,
+      "prompt_chars": 4628,
+      "prompt_tokens": 1995,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1590,
+          "kept_chars": 1590,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D2-r01",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 같은 입력으로도 결과가 달라지는 문제로, 타이밍이나 스레드 경합 등이 원인일 가능성이 높습니다.",
+      "evidence": [
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 실패",
+        "같은 코드와 환경에서 같은 입력으로도 결과가 달라지는 문제로, 타이밍이나 스레드 경합 등이 원인일 가능성이 높습니다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.52,
+      "prompt_chars": 6590,
+      "prompt_tokens": 2676,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3779,
+          "kept_chars": 3779,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1931,
+          "kept_chars": 1931,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D3-r01",
+      "label": "environment",
+      "reason": "실행 환경 설정이 문제로 인해 메모리 사용량이 초과하여 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "system.log에서 메모리 사용량이 100%가 넘는 것으로 확인되었습니다.",
+        "system.log에서 메모리 사용량이 100%가 넘는 것으로 확인되었습니다.",
+        "system.log에서 메모리 사용량이 100%가 넘는 것으로 확인되었습니다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.45,
+      "prompt_chars": 3642,
+      "prompt_tokens": 1809,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 819,
+          "kept_chars": 819,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1943,
+          "kept_chars": 1943,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D4-r01",
+      "label": "environment",
+      "reason": "테스트 실행 시간이 너무 길어 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "timeout = -1",
+        "stack: soft=8388608 hard=unlimited",
+        "cpu.stat: usage_usec 55276 | user_usec 35535 | system_usec 19741 | nice_usec 0 | nr_periods 0 | nr_throttled 0 | throttled_usec 0 | nr_bursts 0 | burst_usec 0"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.64,
+      "prompt_chars": 6471,
+      "prompt_tokens": 2543,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3627,
+          "kept_chars": 3627,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D5-r01",
+      "label": "environment",
+      "reason": "이전에 실패한 경우와 동일한 입력과 환경 조건으로 재실행했지만 실패했습니다.",
+      "evidence": [
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 실패",
+        "console.log에서 'ConnectionRefusedError: [Errno 111] Connection refused'가 표시됩니다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.56,
+      "prompt_chars": 6443,
+      "prompt_tokens": 2382,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3586,
+          "kept_chars": 3586,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 같은 조건을 반복적으로 실패하는 문제",
+      "evidence": [
+        "AssertionError: job not finished after fixed 0.15s sleep",
+        "system.log에서 메모리 사용량이 3327541248에서 3328258048로 증가",
+        "pytest의 exit_code가 1이었고, container의 exit_code도 1이었다"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.58,
+      "prompt_chars": 4476,
+      "prompt_tokens": 1923,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1520,
+          "kept_chars": 1520,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
+      "case_id": "F2-r01",
+      "label": "environment",
+      "reason": "실행 환경 설정 문제로 인해 테스트 결과가 달라진다.",
+      "evidence": [
+        "system.log에서 메모리 사용량이 100%가 넘는 것으로 보아 메모리 제한이 설정되어 있지 않은 것 같음.",
+        "system.log에서 메모리 사용량이 100%가 넘는 것으로 보아 메모리 제한이 설정되어 있지 않은 것 같음."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 13.84,
+      "prompt_chars": 4585,
+      "prompt_tokens": 1955,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1675,
+          "kept_chars": 1675,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F3-r01",
+      "label": "flaky",
+      "reason": "같은 조건에서 같은 테스트를 재실행했을 때 결과가 달라진다.",
+      "evidence": [
+        "scenarios/tests/test_settings.py::test_default_timeout FAILED",
+        "scenarios/tests/test_settings.py::test_default_timeout PASSED"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.66,
+      "prompt_chars": 4513,
+      "prompt_tokens": 1934,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1484,
+          "kept_chars": 1484,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "reason": "이전에 실행된 테스트에서 메모리 사용량이 초과하여 OOM 오류가 발생했습니다. 재실행 시 메모리 제한을 풀어보았지만 실패했습니다.",
+      "evidence": [
+        "system.log에서 메모리 사용량이 초과한 것으로 보이는 메모리 사용량 정보가 있습니다.",
+        "pytest의 -o log_level=INFO 옵션을 사용하여 로그 정보를 출력했지만, 메모리 오류가 발생했습니다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.45,
+      "prompt_chars": 5667,
+      "prompt_tokens": 2209,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2797,
+          "kept_chars": 2797,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1895,
+          "kept_chars": 1895,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V2-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 부족하여 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "system.log: [net] interfaces=lo,eth0",
+        "system.log: [mem] MemTotal:       15902588 kB",
+        "system.log: [mem] MemAvailable:   14606736 kB"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.56,
+      "prompt_chars": 4672,
+      "prompt_tokens": 1965,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1857,
+          "kept_chars": 1857,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1862,
+          "kept_chars": 1862,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V3-r01",
+      "label": "environment",
+      "reason": "실행 환경 설정이 문제로 인해 프레임 브러시가 성공하지 못했습니다.",
+      "evidence": [
+        "system.log에서 [ulimit] stack: soft=8388608 hard=unlimited와 [ulimit] nofile: soft=1048576 hard=1048576가 나타나는데, 이는 프레임 브러시가 성공할 수 있는 범위를 벗어난다.",
+        "system.log에서 [ulimit] stack: soft=8388608 hard=unlimited와 [ulimit] nofile: soft=1048576 hard=1048576가 나타나는데, 이는 프레임 브러시가 성공할 수 있는 범위를 벗어난다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.84,
+      "prompt_chars": 3640,
+      "prompt_tokens": 1801,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 821,
+          "kept_chars": 821,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1939,
+          "kept_chars": 1939,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V4-r01",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 같은 조건에서 실행했을 때마다 결과가 달라지는 실패",
+      "evidence": [
+        "같은 코드와 환경에서 같은 조건에서 실행했을 때마다 결과가 달라지는 실패",
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 실패"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.58,
+      "prompt_chars": 6556,
+      "prompt_tokens": 2685,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3750,
+          "kept_chars": 3750,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V5-r01",
+      "label": "environment",
+      "reason": "테스트 실행 시간이 너무 길어 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "console.log: [pytest] exit_code=1 elapsed_sec=22.00",
+        "system.log: [pytest] exit_code=1"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.66,
+      "prompt_chars": 5021,
+      "prompt_tokens": 2227,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2169,
+          "kept_chars": 2169,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    }
+  ]
+}

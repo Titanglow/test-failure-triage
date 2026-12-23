@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "overall": [
+      7,
+      13
+    ],
+    "per_class": {
+      "product_defect": [
+        2,
+        5
+      ],
+      "environment": [
+        4,
+        5
+      ],
+      "flaky": [
+        1,
+        3
+      ]
+    },
+    "per_difficulty": {
+      "easy": [
+        5,
+        5
+      ],
+      "ambiguous": [
+        2,
+        8
+      ]
+    },
+    "confusion": {
+      "product_defect": {
+        "product_defect": 2,
+        "environment": 3,
+        "flaky": 0,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "environment": {
+        "product_defect": 1,
+        "environment": 4,
+        "flaky": 0,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "flaky": {
+        "product_defect": 2,
+        "environment": 0,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "D1-r01",
+      "label": "product_defect",
+      "rule_id": "DEFECT_ASSERT",
+      "evidence": "AssertionError",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D2-r01",
+      "label": "product_defect",
+      "rule_id": "DEFECT_CRASH",
+      "evidence": "Fatal Python error",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D3-r01",
+      "label": "environment",
+      "rule_id": "ENV_OOM",
+      "evidence": "oom_kill 1",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D4-r01",
+      "label": "environment",
+      "rule_id": "ENV_TIMEOUT",
+      "evidence": "Failed: Timeout >",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D5-r01",
+      "label": "environment",
+      "rule_id": "ENV_CONNECTION",
+      "evidence": "ConnectionRefusedError",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "rule_id": "CTX_RETRY_PASSED",
+      "evidence": "같은 조건 재실행 통과",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
+      "case_id": "F2-r01",
+      "label": "product_defect",
+      "rule_id": "DEFECT_ASSERT",
+      "evidence": "E       assert ",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F3-r01",
+      "label": "product_defect",
+      "rule_id": "DEFECT_ASSERT",
+      "evidence": "AssertionError",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "rule_id": "ENV_NETWORK",
+      "evidence": "Temporary failure in name resolution",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V2-r01",
+      "label": "environment",
+      "rule_id": "ENV_DISK",
+      "evidence": "No space left on device",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V3-r01",
+      "label": "environment",
+      "rule_id": "ENV_OOM",
+      "evidence": "oom_kill 1",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V4-r01",
+      "label": "product_defect",
+      "rule_id": "DEFECT_CRASH",
+      "evidence": "Fatal Python error",
+      "truth": "environment",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V5-r01",
+      "label": "environment",
+      "rule_id": "ENV_TIMEOUT",
+      "evidence": "Failed: Timeout >",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    }
+  ]
+}

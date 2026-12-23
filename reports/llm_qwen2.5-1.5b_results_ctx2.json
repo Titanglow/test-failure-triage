@@ -1,0 +1,571 @@
+{
+  "summary": {
+    "overall": [
+      6,
+      13
+    ],
+    "per_class": {
+      "product_defect": [
+        0,
+        5
+      ],
+      "environment": [
+        4,
+        5
+      ],
+      "flaky": [
+        2,
+        3
+      ]
+    },
+    "per_difficulty": {
+      "easy": [
+        3,
+        5
+      ],
+      "ambiguous": [
+        3,
+        8
+      ]
+    },
+    "confusion": {
+      "product_defect": {
+        "product_defect": 0,
+        "environment": 3,
+        "flaky": 2,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "environment": {
+        "product_defect": 0,
+        "environment": 4,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "flaky": {
+        "product_defect": 0,
+        "environment": 1,
+        "flaky": 2,
+        "unknown": 0,
+        "llm_error": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "D1-r01",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 같은 조건으로 여러 번 실행했을 때 결과가 달라지는 문제",
+      "evidence": [
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 실패",
+        "메모리·CPU·디스크·네트워크·ulimit 제한을 모두 푼 환경에서 1회 실행: 실패"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.53,
+      "prompt_chars": 4678,
+      "prompt_tokens": 2031,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1590,
+          "kept_chars": 1590,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D2-r01",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 같은 조건으로 실행했을 때마다 결과가 달라지는 문제",
+      "evidence": [
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 실패",
+        "메모리·CPU·디스크·네트워크·ulimit 제한을 모두 푼 환경에서 1회 실행: 실패"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.91,
+      "prompt_chars": 6640,
+      "prompt_tokens": 2712,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3779,
+          "kept_chars": 3779,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1931,
+          "kept_chars": 1931,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D3-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 설정되어 있어야 함",
+      "evidence": [
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576",
+        "system.log: [ulimit] as: soft=unlimited hard=unlimited"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.84,
+      "prompt_chars": 3692,
+      "prompt_tokens": 1845,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 819,
+          "kept_chars": 819,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1943,
+          "kept_chars": 1943,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D4-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 설정되어 실행 중인 경우에만 실행이 실패합니다.",
+      "evidence": [
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576",
+        "system.log: [ulimit] as: soft=unlimited hard=unlimited"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.0,
+      "prompt_chars": 6521,
+      "prompt_tokens": 2579,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3627,
+          "kept_chars": 3627,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D5-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 설정되어 있어야 함",
+      "evidence": [
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576",
+        "system.log: [ulimit] as: soft=unlimited hard=unlimited"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.45,
+      "prompt_chars": 6493,
+      "prompt_tokens": 2418,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3586,
+          "kept_chars": 3586,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 같은 조건을 반복적으로 실패하는 현상이 확인되었습니다. 이는 타이밍, 스레드 경합, 테스트 실행 순서 등에 대한 비결정성이 원인일 가능성이 높습니다.",
+      "evidence": [
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 통과",
+        "메모리·CPU·디스크·네트워크·ulimit 제한을 모두 푼 환경에서 1회 실행: 통과"
+      ],
+      "error": null,
+      "attempts": 2,
+      "latency_sec": 8.81,
+      "prompt_chars": 4526,
+      "prompt_tokens": 1959,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1520,
+          "kept_chars": 1520,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "passed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "F2-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 설정되어 실행 중인 경우에만 실패하는 것으로 보아 메모리 제한이 원인입니다.",
+      "evidence": [
+        "system.log에서 메모리 사용량이 3327541248 KB로 매우 높은 값이 나왔습니다.",
+        "메모리 사용량이 14758852 KB로 매우 낮은 값이 나왔습니다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.88,
+      "prompt_chars": 4635,
+      "prompt_tokens": 1991,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1675,
+          "kept_chars": 1675,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "F3-r01",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 같은 조건으로 재실행 시 결과가 달라지는 실패",
+      "evidence": [
+        "scenarios/tests/test_settings.py::test_default_timeout FAILED",
+        "scenarios/tests/test_settings.py::test_short_timeout_profile PASSED"
+      ],
+      "error": null,
+      "attempts": 2,
+      "latency_sec": 9.48,
+      "prompt_chars": 4563,
+      "prompt_tokens": 1970,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1484,
+          "kept_chars": 1484,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 설정되어 있어 메모리 오버플로 발생.",
+      "evidence": [
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576",
+        "system.log: [ulimit] as: soft=unlimited hard=unlimited"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.91,
+      "prompt_chars": 5717,
+      "prompt_tokens": 2245,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2797,
+          "kept_chars": 2797,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1895,
+          "kept_chars": 1895,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V2-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 부족하여 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576",
+        "system.log: [ulimit] as: soft=unlimited hard=unlimited"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.89,
+      "prompt_chars": 4722,
+      "prompt_tokens": 2001,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1857,
+          "kept_chars": 1857,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1862,
+          "kept_chars": 1862,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V3-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 설정되어 있어 메모리 오버플로우가 발생했습니다.",
+      "evidence": [
+        "system.log: [mem] MemTotal:       15902588 kB",
+        "system.log: [mem] MemAvailable:   14556292 kB",
+        "system.log: [pytest] exit_code=-9 (killed by signal 9) elapsed_sec=0.19"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.83,
+      "prompt_chars": 3690,
+      "prompt_tokens": 1837,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 821,
+          "kept_chars": 821,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1939,
+          "kept_chars": 1939,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V4-r01",
+      "label": "flaky",
+      "reason": "같은 코드와 환경에서 실행할 때마다 결과가 달라지는 실패",
+      "evidence": [
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 실패",
+        "메모리·CPU·디스크·네트워크·ulimit 제한을 모두 푼 환경에서 1회 실행: 통과"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.34,
+      "prompt_chars": 6606,
+      "prompt_tokens": 2721,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3750,
+          "kept_chars": 3750,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V5-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 설정되어 실행 시간이 초과하여 Timeout 오류 발생",
+      "evidence": [
+        "console.log: [pytest] exit_code=1 elapsed_sec=22.00",
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 2.55,
+      "prompt_chars": 5071,
+      "prompt_tokens": 2263,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2169,
+          "kept_chars": 2169,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "summary": {
+    "overall": [
+      7,
+      13
+    ],
+    "per_class": {
+      "product_defect": [
+        2,
+        5
+      ],
+      "environment": [
+        4,
+        5
+      ],
+      "flaky": [
+        1,
+        3
+      ]
+    },
+    "per_difficulty": {
+      "easy": [
+        4,
+        5
+      ],
+      "ambiguous": [
+        3,
+        8
+      ]
+    },
+    "confusion": {
+      "product_defect": {
+        "product_defect": 2,
+        "environment": 3,
+        "flaky": 0,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "environment": {
+        "product_defect": 1,
+        "environment": 4,
+        "flaky": 0,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "flaky": {
+        "product_defect": 2,
+        "environment": 0,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "D1-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 parse_ranges 함수가 1-5,8를 [1, 2, 3, 4, 5, 8]로 잘못 파싱하는 것으로 보인다.",
+      "evidence": [
+        "E       AssertionError: assert [1, 2, 3, 4, 8] == [1, 2, 3, 4, 5, 8]",
+        "E         At index 4 diff: 8 != 5",
+        "E         Right contains one more item: 8"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 6.17,
+      "prompt_chars": 4628,
+      "prompt_tokens": 1697,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1590,
+          "kept_chars": 1590,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D2-r01",
+      "label": "environment",
+      "reason": "OOM (Out of Memory) error occurred due to high memory usage. The memory usage increased from 10.6M to 32.2M after running the test.",
+      "evidence": [
+        "Current thread 0x0000748daaf2f340 (most recent call first):",
+        "[cgroup] memory.peak: 10620928",
+        "[cgroup] memory.peak: 32210944"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.27,
+      "prompt_chars": 6590,
+      "prompt_tokens": 2270,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3779,
+          "kept_chars": 3779,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1931,
+          "kept_chars": 1931,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D3-r01",
+      "label": "environment",
+      "reason": "OOM (Out of Memory) 오류가 발생했으며, 메모리 제한이 설정되어 있지 않아 테스트가 실패했습니다.",
+      "evidence": [
+        "[cgroup] memory.max: 268435456",
+        "[cgroup] memory.events: low 0 | high 0 | max 47 | oom 1 | oom_kill 1 | oom_group_kill 0",
+        "[pytest] exit_code=-9 (killed by signal 9) elapsed_sec=0.27"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.51,
+      "prompt_chars": 3642,
+      "prompt_tokens": 1466,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 819,
+          "kept_chars": 819,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1943,
+          "kept_chars": 1943,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D4-r01",
+      "label": "environment",
+      "reason": "테스트 대상 코드의 설계가 환경 제약에 취약한 것으로 보인다. 같은 조건에서 같은 테스트를 다시 실행했을 때도 실패하는 것을 볼 수 있다.",
+      "evidence": [
+        "Timeout >15.0s",
+        "self._tstate_lock.acquire(block, timeout):",
+        "Failed: Timeout >15.0s"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.36,
+      "prompt_chars": 6471,
+      "prompt_tokens": 2176,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3627,
+          "kept_chars": 3627,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D5-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 ConnectionRefusedError가 발생합니다. fetch_status 함수에서 socket.create_connection이 실패하는 것을 볼 수 있습니다.",
+      "evidence": [
+        "E               ConnectionRefusedError: [Errno 111] Connection refused",
+        "sock.connect(sa)",
+        "INFO     sut.client:client.py:12 connecting to status service 127.0.0.1:8081"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.48,
+      "prompt_chars": 6443,
+      "prompt_tokens": 2058,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3586,
+          "kept_chars": 3586,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "reason": "테스트는 같은 조건에서 다시 실행했을 때 통과했다. 비결정성 요인인 타이밍, 스레드 경합, 테스트 실행 순서가 원인일 수 있다.",
+      "evidence": [
+        "E       AssertionError: job not finished after fixed 0.15s sleep",
+        "E       assert False",
+        "E        +  where False = <sut.async_job.AsyncJob object at 0x75d3ed1a8200>.done"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.52,
+      "prompt_chars": 4476,
+      "prompt_tokens": 1615,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1520,
+          "kept_chars": 1520,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
+      "case_id": "F2-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 HitCounter의 value가 1500이 아닌 2000으로 계산되는 것을 확인할 수 있습니다.",
+      "evidence": [
+        "assert 1500 == 2000",
+        "where 1500 = <sut.counter.HitCounter object at 0x712d0b2e92b0>.value",
+        "scenarios/tests/test_counter.py:18: AssertionError"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.31,
+      "prompt_chars": 4585,
+      "prompt_tokens": 1633,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1675,
+          "kept_chars": 1675,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F3-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 AssertionError가 발생했다. settings.get('timeout_sec')의 리턴 값이 5이 아닌 30으로 설정되어 있다.",
+      "evidence": [
+        "E       AssertionError: assert 5 == 30",
+        "E        +  where 5 = <function get at 0x70fc72139bc0>('timeout_sec')",
+        "E        +    where <function get at 0x70fc72139bc0> = settings.get"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.52,
+      "prompt_chars": 4513,
+      "prompt_tokens": 1616,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1484,
+          "kept_chars": 1484,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "reason": "Temporary failure in name resolution error is likely due to a network issue or DNS resolution problem. The test is trying to resolve the host 'pypi.org' but is failing.",
+      "evidence": [
+        "socket.gaierror: [Errno -3] Temporary failure in name resolution",
+        "for res in _socket.getaddrinfo(host, port, family, type, proto, flags):",
+        "E       socket.gaierror: [Errno -3] Temporary failure in name resolution"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.58,
+      "prompt_chars": 5667,
+      "prompt_tokens": 1905,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2797,
+          "kept_chars": 2797,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1895,
+          "kept_chars": 1895,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V2-r01",
+      "label": "environment",
+      "reason": "테스트 대상 코드는 정상적이지만, /work 디렉토리의 용량이 부족하여 실패한다. 재실행 시에도 실패하는 것을 볼 수 있다.",
+      "evidence": [
+        "OSError: [Errno 28] No space left on device",
+        "disk] /work: total=1048576 used=1048576 free=0",
+        "[pytest] exit_code=1 elapsed_sec=0.19"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.38,
+      "prompt_chars": 4672,
+      "prompt_tokens": 1681,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1857,
+          "kept_chars": 1857,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1862,
+          "kept_chars": 1862,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V3-r01",
+      "label": "environment",
+      "reason": "OOM (Out of Memory) 오류가 발생했으며, 메모리 제한이 설정되어 있지만 사용한 메모리가 제한보다 크다. 또한, 같은 조건에서 같은 테스트를 다시 실행했을 때 실패하므로 환경 문제로 추론된다.",
+      "evidence": [
+        "[cgroup] memory.max: 67108864",
+        "[cgroup] memory.peak: 9580544",
+        "[cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.66,
+      "prompt_chars": 3640,
+      "prompt_tokens": 1474,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 821,
+          "kept_chars": 821,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1939,
+          "kept_chars": 1939,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V4-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 segmentation fault가 발생했습니다. 로그에서 config_tree_depth 함수가 문제가 있는 것으로 보입니다.",
+      "evidence": [
+        "  File \"/app/sut/tree.py\", line 13 in config_tree_depth",
+        "  File \"/app/scenarios/tests/test_tree.py\", line 5 in test_config_tree_depth",
+        "Fatal Python error: Segmentation fault"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.45,
+      "prompt_chars": 6556,
+      "prompt_tokens": 2271,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3750,
+          "kept_chars": 3750,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V5-r01",
+      "label": "environment",
+      "reason": "테스트 대상 코드의 수행 시간이 20초를 초과하여 타임아웃이 발생했습니다. 시스템의 메모리 사용량이 증가했지만, 메모리 제한은 설정되어 있지 않습니다.",
+      "evidence": [
+        "FAILED scenarios/tests/test_digest.py::test_digest_all_blocks - Failed: Timeo...",
+        "[cgroup] memory.peak: 31715328",
+        "[cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.7,
+      "prompt_chars": 5021,
+      "prompt_tokens": 1874,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2169,
+          "kept_chars": 2169,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    }
+  ]
+}

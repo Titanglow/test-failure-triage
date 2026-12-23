@@ -1,0 +1,564 @@
+{
+  "summary": {
+    "overall": [
+      6,
+      13
+    ],
+    "per_class": {
+      "product_defect": [
+        2,
+        5
+      ],
+      "environment": [
+        3,
+        5
+      ],
+      "flaky": [
+        1,
+        3
+      ]
+    },
+    "per_difficulty": {
+      "easy": [
+        5,
+        5
+      ],
+      "ambiguous": [
+        1,
+        8
+      ]
+    },
+    "confusion": {
+      "product_defect": {
+        "product_defect": 2,
+        "environment": 2,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "environment": {
+        "product_defect": 2,
+        "environment": 3,
+        "flaky": 0,
+        "unknown": 0,
+        "llm_error": 0
+      },
+      "flaky": {
+        "product_defect": 2,
+        "environment": 0,
+        "flaky": 1,
+        "unknown": 0,
+        "llm_error": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "D1-r01",
+      "label": "product_defect",
+      "reason": "테스트는 동일한 입력에 대해 항상 동일한 결과를 반환해야 하지만, 현재는 '1-5,8' 입력에 대해 [1, 2, 3, 4, 8]만 반환하여 예상 출력 [1, 2, 3, 4, 5, 8]과 다름. 이는 코드 내부 로직 오류로 보이며, 실행 환경이 변경되지 않았으므로 제품 코드 문제.",
+      "evidence": [
+        "assert parse_ranges(\"1-5,8\") == [1, 2, 3, 4, 5, 8]",
+        "AssertionError: assert [1, 2, 3, 4, 8] == [1, 2, 3, 4, 5, 8]",
+        "same conditions, same test run again: failure"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 17.66,
+      "prompt_chars": 4628,
+      "prompt_tokens": 1995,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1590,
+          "kept_chars": 1590,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D2-r01",
+      "label": "product_defect",
+      "reason": "테스트 중에 Segmentation fault가 발생했으며, 같은 입력과 환경에서도 반복적으로 실패하고 있다. 이는 제품 코드 내부의 버그로 보이며, 실행 환경이 아닌 코드 자체의 문제이다.",
+      "evidence": [
+        "Fatal Python error: Segmentation fault",
+        "File \"/app/sut/checksum.py\", line 16 in packet_checksum",
+        "pytest] exit_code=-11 (killed by signal 11)"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.91,
+      "prompt_chars": 6590,
+      "prompt_tokens": 2676,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3779,
+          "kept_chars": 3779,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1931,
+          "kept_chars": 1931,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D3-r01",
+      "label": "environment",
+      "reason": "테스트는 메모리 제한이 있는 컨테이너 환경에서 실행되었고, OOM(Out of Memory) 이벤트가 발생했으며 메모리 사용량이 cgroup memory.max 제한을 초과하여 프로세스가 SIGKILL(signal 9)로 종료됨. 같은 조건에서 재실행 시에도 실패하므로 환경 문제임.",
+      "evidence": [
+        "[cgroup] memory.max: 268435456",
+        "memory.events: low 0 | high 0 | max 47 | oom 1 | oom_kill 1",
+        "pytest] exit_code=-9 (killed by signal 9) elapsed_sec=0.27"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 5.09,
+      "prompt_chars": 3642,
+      "prompt_tokens": 1809,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 819,
+          "kept_chars": 819,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1943,
+          "kept_chars": 1943,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D4-r01",
+      "label": "flaky",
+      "reason": "테스트는 타임아웃으로 실패했지만, 같은 조건에서 재실행 시에도 실패하여 환경 문제나 제품 결함이 아닌 비결정성 원인으로 판단됨. 스레드 경합이나 타이밍 문제로 보임.",
+      "evidence": [
+        "Failed: Timeout >15.0s",
+        "self._wait_for_tstate_lock()",
+        "test_settle_both_ways_keeps_total - ... FAILED"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.69,
+      "prompt_chars": 6471,
+      "prompt_tokens": 2543,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3627,
+          "kept_chars": 3627,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "product_defect",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D5-r01",
+      "label": "environment",
+      "reason": "테스트는 연결 거부 오류(ConnectionRefusedError)로 실패했으며, 로그에 서비스가 127.0.0.1:8080에서 리스닝하고 있지만 테스트 코드는 8081 포트에 연결하려고 시도하고 있어 환경 설정 문제로 보인다. 또한 재실행 시에도 동일하게 실패하여 무작위성은 없지만, 실행 환경의 포트 매핑이나 서비스 시작 방식이 잘못되어 있는 것으로 추정된다.",
+      "evidence": [
+        "INFO     status_service:test_client.py:18 status service listening on 127.0.0.1:8080",
+        "INFO     sut.client:client.py:12 connecting to status service 127.0.0.1:8081",
+        "ConnectionRefusedError: [Errno 111] Connection refused"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 5.78,
+      "prompt_chars": 6443,
+      "prompt_tokens": 2382,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3586,
+          "kept_chars": 3586,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "reason": "테스트는 동일한 환경과 코드로 실행되었지만, 한 번은 실패하고 재실행 시에는 통과하여 비결정성 문제가 확인되었다. 특히 job.done이 False를 반환하는 문제는 타이밍이나 스레드 경합과 같은 비결정적 요인으로 인해 발생한 것으로 보인다.",
+      "evidence": [
+        "assert False",
+        "job not finished after fixed 0.15s sleep",
+        "same conditions, re-run once: passed"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.42,
+      "prompt_chars": 4476,
+      "prompt_tokens": 1923,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1520,
+          "kept_chars": 1520,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "easy",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
+      "case_id": "F2-r01",
+      "label": "product_defect",
+      "reason": "테스트는 동일한 환경과 코드로 실행되었지만 일관되게 실패하며, 메모리 사용량도 제한되지 않았고 OOM 이벤트도 발생하지 않았습니다. 이는 제품 코드 내에서 동시성 문제나 카운터 증가 로직에 결함이 있어 보입니다.",
+      "evidence": [
+        "assert 1500 == 2000",
+        "memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0",
+        "same condition, same test executed again: failed"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.86,
+      "prompt_chars": 4585,
+      "prompt_tokens": 1955,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1675,
+          "kept_chars": 1675,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F3-r01",
+      "label": "product_defect",
+      "reason": "테스트는 동일한 환경에서 반복 실행되었지만 일관되게 실패하며, 설정 값이 예상과 다르게 5로 반환되어 제품 코드에 문제가 있는 것으로 보임.",
+      "evidence": [
+        "assert settings.get(\"timeout_sec\") == 30",
+        "where 5 = <function get at 0x70fc72139bc0>('timeout_sec')",
+        "same conditions, same test executed again: failed"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.38,
+      "prompt_chars": 4513,
+      "prompt_tokens": 1934,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1484,
+          "kept_chars": 1484,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "reason": "네트워크 이름 확인 문제로 인해 실패했으며, 환경 설정이나 DNS 설정이 문제인 것으로 보임. 같은 조건에서 재실행 시에도 실패하여 환경적 요인이 원인으로 판단됨.",
+      "evidence": [
+        "socket.gaierror: [Errno -3] Temporary failure in name resolution",
+        "nameservers=192.168.65.7",
+        "same conditions, same test re-run: failed"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.56,
+      "prompt_chars": 5667,
+      "prompt_tokens": 2209,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2797,
+          "kept_chars": 2797,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1895,
+          "kept_chars": 1895,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V2-r01",
+      "label": "environment",
+      "reason": "테스트 실행 전후로 /work 디스크 공간이 1048576 bytes에서 0 bytes로 모두 소진되었으며, 이는 실행 환경의 디스크 용량 제한 때문으로 보임. 제품 코드는 정상적으로 작동하고 있으며, 실패는 실행 환경의 디스크 부족에 의해 발생함.",
+      "evidence": [
+        "[disk] /work: total=1048576 used=0 free=1048576",
+        "[disk] /work: total=1048576 used=1048576 free=0",
+        "OSError: [Errno 28] No space left on device"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.97,
+      "prompt_chars": 4672,
+      "prompt_tokens": 1965,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1857,
+          "kept_chars": 1857,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1862,
+          "kept_chars": 1862,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V3-r01",
+      "label": "environment",
+      "reason": "테스트는 메모리 제한(64MB) 내에서 실행되었고, OOM(Killed by signal 9, exit code 137) 발생으로 인해 강제 종료됨. 같은 조건에서 재실행 시에도 실패하여 환경 문제로 판단됨.",
+      "evidence": [
+        "[cgroup] memory.max: 67108864",
+        "[cgroup] memory.events: oom 1 | oom_kill 1",
+        "[pytest] exit_code=-9 (killed by signal 9)"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.56,
+      "prompt_chars": 3640,
+      "prompt_tokens": 1801,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 821,
+          "kept_chars": 821,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1939,
+          "kept_chars": 1939,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V4-r01",
+      "label": "product_defect",
+      "reason": "테스트 중에 Segmentation fault가 발생했으며, 같은 입력과 환경에서도 반복적으로 실패하고 있다. 이는 제품 코드 내부의 버그로 보이며, 실행 환경이 아닌 코드 자체의 문제이다.",
+      "evidence": [
+        "Fatal Python error: Segmentation fault",
+        "File \"/app/sut/tree.py\", line 13 in config_tree_depth",
+        "pytest] exit_code=-11 (killed by signal 11)"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.91,
+      "prompt_chars": 6556,
+      "prompt_tokens": 2685,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 3750,
+          "kept_chars": 3750,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "environment",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V5-r01",
+      "label": "product_defect",
+      "reason": "테스트는 고정된 입력과 환경에서 실행되었지만 매번 동일하게 타임아웃 발생하며, 코드 내부의 루프가 예상보다 오래 걸리는 문제가 있어 제품 코드에 결함이 있는 것으로 보임.",
+      "evidence": [
+        "Failed: Timeout >20.0s",
+        "for i in range(rounds):",
+        "assert digest_blocks() != 0"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.49,
+      "prompt_chars": 5021,
+      "prompt_tokens": 2227,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 2169,
+          "kept_chars": 2169,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1926,
+          "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "environment",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    }
+  ]
+}
