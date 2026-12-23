@@ -92,6 +92,17 @@ flowchart LR
         L --> E
         E --> O[reports/rule_results.md<br/>reports/llm_&lt;모델&gt;_results.md<br/>클래스별 정확도 · 혼동행렬]
     end
+
+    subgraph RP["4. 결함 리포트 (2단계)"]
+        RC --> P{triage/pipeline.py<br/>LangGraph<br/>결함으로 분류?}
+        LC --> P
+        P -->|예| RG[triage/report.py<br/>LLM: 제목·원인 요약·의심 위치<br/>하네스 기록: 재현 스텝]
+        L --> RG
+        RG --> DR[reports/defect_reports_&lt;모델&gt;.md<br/>위치 적중 · 근거 인용 일치]
+    end
+
+    O --> UI[app/streamlit_app.py<br/>결과 비교 · 케이스 보기 · 직접 실행]
+    DR --> UI
 ```
 
 - 분류기는 `labels.jsonl`의 정답·근거를 볼 수 없습니다. 평가 단계에서만 정답과 맞춰 봅니다.

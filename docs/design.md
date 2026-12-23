@@ -74,16 +74,23 @@ Windows의 Docker(WSL2)에서는 컨테이너가 dmesg를 못 읽는 경우가 �
 ```
 test-failure-triage/
 ├─ README.md
-├─ pyproject.toml
-├─ config/settings.yaml        # mode: mock|ollama, model, num_ctx, timeout, retries
+├─ pyproject.toml              # pip install -e ".[dev,ui,report]"
+├─ Dockerfile                  # 화면(Streamlit) 이미지 (3단계, D-031)
+├─ allurerc.mjs                # Allure 보고서 설정 (3단계, D-032)
+├─ .streamlit/config.toml      # 화면을 이 PC(localhost)에서만 열기
+├─ .github/workflows/
+│  ├─ ci.yml                   # 단위 테스트, 규칙 수치 재현, 화면 이미지, Allure (D-030)
+│  └─ scenarios.yml            # GitHub 서버 Docker에서 실패 13개 재현 + 라벨 검증
+├─ config/settings.yaml        # mode: mock|ollama, model, num_ctx, timeout, retries, num_predict
 ├─ sut/                        # 테스트 대상 (일부러 버그를 심은 작은 코드)
-│  └─ native/crash.c
+│  └─ native/                  # checksum.c (D2 NULL 역참조), tree.c (V4 재귀)
 ├─ scenarios/
-│  ├─ registry.yaml            # 시나리오 정의 + 정답 라벨
+│  ├─ registry.yaml            # 시나리오 정의 + 정답 라벨 + 결함 파일(cause_files)
 │  └─ tests/                   # 실패를 일으키는 pytest 테스트
 ├─ harness/
-│  ├─ Dockerfile
-│  └─ run_scenarios.py         # docker run × N회 → junit/console/system 로그 수집
+│  ├─ Dockerfile               # 시나리오 실행 이미지 (화면 이미지와 따로)
+│  ├─ in_container.py, sysinfo.py
+│  └─ run_scenarios.py         # docker run × N회 → junit/console/system 로그 수집 → 라벨 검증
 ├─ dataset/                    # 집 PC에서 생성한 실제 로그 (커밋함)
 │  ├─ cases/<case_id>/
 │  └─ labels.jsonl
@@ -92,7 +99,12 @@ test-failure-triage/
 │  ├─ truncate.py              # 긴 로그 자르기 + 방식 기록
 │  ├─ rule_classifier.py
 │  ├─ llm_classifier.py        # Ollama / Mock, 재시도·타임아웃·실패 표시
-│  └─ evaluate.py              # 클래스별 정확도, 혼동행렬
-├─ reports/                    # 비교표 결과 (rule_results.md, llm_<모델>_results.md + .json)
+│  ├─ evaluate.py              # 클래스별 정확도, 혼동행렬
+│  ├─ report.py                # 결함 리포트 초안 + 품질 측정 (2단계, D-027·D-029)
+│  └─ pipeline.py              # LangGraph: 분류 → 결함이면 리포트 (D-028)
+├─ app/streamlit_app.py        # 화면: 결과 비교 · 케이스 보기 · 직접 실행
+├─ reports/                    # rule_results, llm_<모델>_results, defect_reports_<모델> (.md + .json)
+├─ evals/                      # 케이스 × 분류기 평가 (Allure용, 기본 pytest 경로 아님)
+├─ docs/images/                # README 스크린샷
 └─ tests/                      # 핵심 로직 단위 테스트
 ```
