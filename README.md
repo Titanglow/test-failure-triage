@@ -71,7 +71,7 @@ flowchart LR
         RC --> E[triage/evaluate.py]
         LC --> E
         L --> E
-        E --> O[reports/results.md<br/>클래스별 정확도 · 혼동행렬]
+        E --> O[reports/rule_results.md<br/>reports/llm_&lt;모델&gt;_results.md<br/>클래스별 정확도 · 혼동행렬]
     end
 ```
 

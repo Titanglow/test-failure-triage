@@ -34,21 +34,25 @@
 ## 3. 라벨 형식 (`dataset/labels.jsonl`, 케이스당 한 줄)
 
 ```json
-{"case_id": "D3-run01", "scenario": "D3", "label": "product_defect",
- "difficulty": "ambiguous", "induced_by": {"docker": ["--memory=256m"], "env": {}},
- "nodeid": "scenarios/tests/test_cache.py::test_bulk_insert",
- "rerun": {"runs": 5, "failed": 5}, "expected_signals": ["exit 137", "RSS 증가"],
- "rationale": "정상 메모리(2g)에서도 누수로 실패, 제한과 무관",
- "artifacts": {"junit": "cases/D3-run01/junit.xml",
-               "console": "cases/D3-run01/console.log",
-               "system": "cases/D3-run01/system.log"},
- "generated_at": "2026-12-20T00:00:00Z", "git_sha": "..."}
+{"case_id": "D3-r01", "scenario": "D3", "label": "product_defect",
+ "difficulty": "ambiguous",
+ "induced_by": {"docker": ["--memory=256m", "--memory-swap=256m"], "pytest_args": []},
+ "nodeid": "scenarios/tests/test_cache.py::test_bulk_load_respects_capacity",
+ "rerun": {"runs": 5, "failed": 5, "baseline_failed": true},
+ "label_check": {"ok": true, "reason": "5/5 실패"},
+ "expected_signals": ["exit 137", "RSS 반복마다 증가"],
+ "rationale": "메모리 제한이 없어도 용량 초과로 실패(기준 실행), 제한과 무관한 누수",
+ "artifacts": {"junit": "cases/D3-r01/junit.xml",
+               "console": "cases/D3-r01/console.log",
+               "system": "cases/D3-r01/system.log"},
+ "generated_at": "2026-12-23T10:46:39+00:00", "git_sha": "2935042"}
 ```
 
 | 필드 | 채우는 곳 |
 |---|---|
 | `label`, `difficulty`, `induced_by`, `expected_signals`, `rationale` | `scenarios/registry.yaml`에서 하네스가 복사 |
-| `rerun` | 하네스가 실제로 N회 돌린 결과 |
+| `rerun` | 하네스가 실제로 N회 돌린 결과 (`baseline_failed` = 제약 없는 기준 실행의 실패 여부) |
+| `label_check` | 실행 결과가 라벨 정의와 맞는지 하네스가 검사한 결과 |
 | `artifacts`, `generated_at`, `git_sha` | 하네스가 생성 시 기록 |
 
 분류기는 `label`, `rationale`, `expected_signals`를 볼 수 없습니다. 평가 단계(`triage/evaluate.py`)에서만 정답과 맞춰 봅니다.
@@ -89,6 +93,6 @@ test-failure-triage/
 │  ├─ rule_classifier.py
 │  ├─ llm_classifier.py        # Ollama / Mock, 재시도·타임아웃·실패 표시
 │  └─ evaluate.py              # 클래스별 정확도, 혼동행렬
-├─ reports/                    # 비교표 결과 (results.md)
+├─ reports/                    # 비교표 결과 (rule_results.md, llm_<모델>_results.md + .json)
 └─ tests/                      # 핵심 로직 단위 테스트
 ```
