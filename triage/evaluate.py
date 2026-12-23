@@ -112,7 +112,8 @@ def llm_notes(rows: list[dict], cfg) -> str:
     lines = ["", "### 실행 정보", "",
              f"- 모드: {cfg.mode}, 모델: {cfg.model if cfg.mode != 'mock' else 'mock'}, "
              f"num_ctx {cfg.num_ctx}, temperature {cfg.temperature}, "
-             f"타임아웃 {cfg.timeout_sec}초, 재시도 {cfg.retries}회",
+             f"타임아웃 {cfg.timeout_sec}초, 재시도 {cfg.retries}회, 응답 상한 {cfg.num_predict}토큰, "
+             f"출력 형식: JSON 스키마(라벨 3종 enum)",
              f"- LLM 실패(llm_error): {errors}건 (오답으로 셈, 다른 값으로 채우지 않음)",
              f"- 로그 자르기: head_tail, console {cfg.console_max_chars}자 / system {cfg.system_max_chars}자 한도. "
              + (f"잘린 소스: {', '.join(truncated)}" if truncated else "잘린 케이스 없음")]

@@ -114,3 +114,28 @@ def test_check_ollama(monkeypatch):
 
     monkeypatch.setattr(requests, "get", down)
     assert "연결할 수 없습니다" in check_ollama(_cfg())
+
+
+def test_ollama_request_uses_schema_and_limits(monkeypatch):
+    import requests
+
+    from triage.llm_classifier import RESPONSE_SCHEMA, ollama_chat
+
+    sent = {}
+
+    def fake_post(url, json=None, timeout=None):
+        sent.update(url=url, body=json, timeout=timeout)
+        return _Resp({"message": {"content": _ok()}, "prompt_eval_count": 10})
+
+    monkeypatch.setattr(requests, "post", fake_post)
+    content, tokens = ollama_chat("s", "u", _cfg(num_ctx=4096, num_predict=256, timeout_sec=30))
+    assert tokens == 10 and sent["timeout"] == 30
+    assert sent["body"]["format"] == RESPONSE_SCHEMA
+    assert RESPONSE_SCHEMA["properties"]["label"]["enum"] == ["product_defect", "environment", "flaky"]
+    assert sent["body"]["options"] == {"num_ctx": 4096, "temperature": 0.0, "num_predict": 256}
+
+
+def test_system_prompt_has_no_copyable_label_template():
+    from triage.llm_classifier import SYSTEM_PROMPT
+
+    assert "product_defect|environment|flaky" not in SYSTEM_PROMPT

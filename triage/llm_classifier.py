@@ -31,8 +31,21 @@ SYSTEM_PROMPT = """너는 Linux 테스트 실패를 트리아지하는 시니어
 에러 종류만 보고 정하지 말고, 진행 로그·스택·시스템 정보(종료 코드, cgroup, ulimit)까지 보고 원인을 추론하라.
 같은 증상(OOM, 타임아웃, segfault, AssertionError)도 원인에 따라 라벨이 다를 수 있다.
 
-반드시 아래 JSON 한 개만 출력한다.
-{"label": "product_defect|environment|flaky", "reason": "한두 문장 근거", "evidence": ["로그에서 인용한 핵심 줄", "..."]}"""
+반드시 JSON 객체 하나만 출력한다. 필드는 세 개다.
+- label: product_defect, environment, flaky 중 정확히 하나의 문자열
+- reason: 한두 문장 근거
+- evidence: 로그에서 그대로 인용한 핵심 줄 1~3개의 배열"""
+
+# Ollama 구조화 출력: 응답을 이 스키마로 강제한다. 라벨은 세 값 중 하나만 나올 수 있다.
+RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "label": {"type": "string", "enum": list(LABELS)},
+        "reason": {"type": "string"},
+        "evidence": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["label", "reason", "evidence"],
+}
 
 
 @dataclass
@@ -44,6 +57,7 @@ class LLMConfig:
     temperature: float = 0.0
     timeout_sec: float = 120
     retries: int = 2
+    num_predict: int = 512          # 응답 토큰 상한 (끝없이 생성하는 경우 방지)
     console_max_chars: int = 12000
     system_max_chars: int = 4000
 
@@ -53,7 +67,7 @@ class LLMConfig:
         llm, tr = data.get("llm", {}), data.get("truncate", {})
         cfg = cls(mode=data.get("mode", "mock"),
                   **{k: llm[k] for k in ("base_url", "model", "num_ctx", "temperature",
-                                         "timeout_sec", "retries") if k in llm},
+                                         "timeout_sec", "retries", "num_predict") if k in llm},
                   **{k: tr[k] for k in ("console_max_chars", "system_max_chars") if k in tr})
         for k, v in overrides.items():
             if v is not None:
@@ -119,10 +133,11 @@ def ollama_chat(system: str, user: str, cfg: LLMConfig) -> tuple[str, int | None
 
     resp = requests.post(
         f"{cfg.base_url.rstrip('/')}/api/chat",
-        json={"model": cfg.model, "stream": False, "format": "json",
+        json={"model": cfg.model, "stream": False, "format": RESPONSE_SCHEMA,
               "messages": [{"role": "system", "content": system},
                            {"role": "user", "content": user}],
-              "options": {"num_ctx": cfg.num_ctx, "temperature": cfg.temperature}},
+              "options": {"num_ctx": cfg.num_ctx, "temperature": cfg.temperature,
+                          "num_predict": cfg.num_predict}},
         timeout=cfg.timeout_sec,
     )
     resp.raise_for_status()
