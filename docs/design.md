@@ -33,9 +33,9 @@
 | F4 | 플래키 | 애매 | set을 list로 바꿔 순서 비교, 해시 시드가 프로세스마다 다름 (10회 실행) | D1처럼 AssertionError. 값은 같고 순서만 다름 |
 | F5 | 플래키 | 애매 | 스레드 완료 순서대로 결과를 모아 순서 비교 (10회 실행) | F4와 같은 "순서만 다름". 원인은 스레드 타이밍 |
 
-- 쉬움 5개, 애매함 8개.
-- 애매한 짝: D3↔V3(OOM), D4↔V5(타임아웃), D2↔V4(segfault), D1↔F2(AssertionError), D5↔V1(연결 실패).
-- 한계: 13개는 표본이 작아 1개 차이가 약 8%p입니다. 결과표에 케이스 수를 함께 적습니다.
+- 1차 13개: 쉬움 5개, 애매함 8개. 2차 6개를 더한 19개: 쉬움 7개, 애매함 12개.
+- 애매한 짝: D3↔V3(OOM), D4↔V5(타임아웃), D2↔V4(segfault), D1↔F2(AssertionError), D5↔V1(연결 실패). 2차: D6↔V6↔V2(파일 쓰기 실패), F4↔F5↔D1(값은 같고 순서만 다름), V7(스레드를 못 만듦, 코드 버그처럼 보임).
+- 한계: 19개도 표본이 작아 1개 차이가 약 5%p입니다(1차 13개 기준 약 8%p). 결과표에 케이스 수를 함께 적습니다.
 
 ## 3. 라벨 형식 (`dataset/labels.jsonl`, 케이스당 한 줄)
 
@@ -86,7 +86,7 @@ test-failure-triage/
 ├─ .streamlit/config.toml      # 화면을 이 PC(localhost)에서만 열기
 ├─ .github/workflows/
 │  ├─ ci.yml                   # 단위 테스트, 규칙 수치 재현, 화면 이미지, Allure (D-030)
-│  └─ scenarios.yml            # GitHub 서버 Docker에서 실패 13개 재현 + 라벨 검증
+│  └─ scenarios.yml            # GitHub 서버 Docker에서 실패 19개 재현 + 라벨 검증
 ├─ config/settings.yaml        # mode: mock|ollama, model, num_ctx, timeout, retries, num_predict
 ├─ sut/                        # 테스트 대상 (일부러 버그를 심은 작은 코드)
 │  └─ native/                  # checksum.c (D2 NULL 역참조), tree.c (V4 재귀)

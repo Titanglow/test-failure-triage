@@ -90,7 +90,7 @@ def tab_results() -> None:
         st.info("reports/ 에 결과가 없습니다. `python -m triage.evaluate --classifier rule` 부터 실행하세요.")
         return
     st.subheader("분류 정확도")
-    st.caption("같은 13개 케이스, 입력은 실패 1회분 로그. 표본이 13개라 1개 차이가 약 8%p입니다.")
+    st.caption("같은 19개 케이스, 입력은 실패 1회분 로그. 표본이 19개라 1개 차이가 약 5%p입니다.")
     rows = []
     for name, d in results.items():
         s = d["summary"]
@@ -119,7 +119,7 @@ def tab_results() -> None:
     reports = load_defect_reports()
     if reports:
         st.subheader("결함 리포트 초안")
-        st.caption("정답이 결함인 5개 케이스. 재현 스텝은 하네스 기록에서, 나머지는 LLM이 씁니다.")
+        st.caption("정답이 결함인 7개 케이스. 재현 스텝은 하네스 기록에서, 나머지는 LLM이 씁니다.")
         st.dataframe([{"모델": m, "의심 위치 적중": f"{s['location_hit']}/{s['location_total']}",
                        "로그에 안 나온 케이스에서 '알 수 없음'": f"{s.get('hidden_unknown', '-')}/{s.get('hidden_total', '-')}",
                        "근거 인용 일치": f"{s['evidence_grounded']}/{s['evidence_total']}줄",
