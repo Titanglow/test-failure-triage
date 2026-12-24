@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.027" timestamp="2026-12-24T10:32:12.039927+00:00" hostname="0d460f4c9b72"><testcase classname="scenarios.tests.test_tags" name="test_normalize_tags_removes_duplicates" time="0.001"><failure message="AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']&#10;  &#10;  At index 0 diff: 'kernel' != 'linux'&#10;  &#10;  Full diff:&#10;    [&#10;  +     'kernel',&#10;        'linux',&#10;  -     'kernel',&#10;    ]">def test_normalize_tags_removes_duplicates():
+&gt;       assert normalize_tags(["Linux ", "linux", "Kernel", ""]) == ["linux", "kernel"]
+E       AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']
+E         
+E         At index 0 diff: 'kernel' != 'linux'
+E         
+E         Full diff:
+E           [
+E         +     'kernel',
+E               'linux',
+E         -     'kernel',
+E           ]
+
+scenarios/tests/test_tags.py:5: AssertionError</failure></testcase></testsuite></testsuites>

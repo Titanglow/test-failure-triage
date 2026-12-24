@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.029" timestamp="2026-12-24T10:31:11.611736+00:00" hostname="73ec8e3268da"><testcase classname="scenarios.tests.test_config_loader" name="test_resolve_base_config" time="0.001"><failure message="RecursionError: maximum recursion depth exceeded">def test_resolve_base_config():
+&gt;       conf = resolve("base")
+
+scenarios/tests/test_config_loader.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/config_loader.py:14: in resolve
+    merged.update(resolve(inc, configs))
+sut/config_loader.py:14: in resolve
+    merged.update(resolve(inc, configs))
+sut/config_loader.py:14: in resolve
+    merged.update(resolve(inc, configs))
+sut/config_loader.py:14: in resolve
+    merged.update(resolve(inc, configs))
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals &amp; position)</failure></testcase></testsuite></testsuites>

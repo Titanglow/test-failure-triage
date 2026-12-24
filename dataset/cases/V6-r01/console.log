@@ -1,0 +1,36 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_cache_store.py::test_save_cache_entry -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=3102979453
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_cache_store.py::test_save_cache_entry FAILED
+
+=================================== FAILURES ===================================
+____________________________ test_save_cache_entry _____________________________
+
+    def test_save_cache_entry():
+>       path = save_cache("build-42", b"\x00" * 1024)
+
+scenarios/tests/test_cache_store.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/cache_store.py:8: in save_cache
+    os.makedirs(os.path.join(work_dir, "cache"), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/work/cache', mode = 511, exist_ok = True
+
+>   ???
+E   OSError: [Errno 30] Read-only file system: '/work/cache'
+
+<frozen os>:226: OSError
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_cache_store.py::test_save_cache_entry - OSError: ...
+============================== 1 failed in 0.02s ===============================

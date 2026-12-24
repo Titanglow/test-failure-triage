@@ -1,0 +1,35 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_tags.py::test_normalize_tags_removes_duplicates -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=1076869779
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_tags.py::test_normalize_tags_removes_duplicates FAILED
+
+=================================== FAILURES ===================================
+____________________ test_normalize_tags_removes_duplicates ____________________
+
+    def test_normalize_tags_removes_duplicates():
+>       assert normalize_tags(["Linux ", "linux", "Kernel", ""]) == ["linux", "kernel"]
+E       AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']
+E         
+E         At index 0 diff: 'kernel' != 'linux'
+E         
+E         Full diff:
+E           [
+E         +     'kernel',
+E               'linux',
+E         -     'kernel',
+E           ]
+
+scenarios/tests/test_tags.py:5: AssertionError
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_tags.py::test_normalize_tags_removes_duplicates
+============================== 1 failed in 0.03s ===============================

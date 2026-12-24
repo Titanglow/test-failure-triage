@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.038" timestamp="2026-12-24T10:31:18.566063+00:00" hostname="e8dfb527aed1"><testcase classname="scenarios.tests.test_worker_pool" name="test_run_32_checks_in_parallel" time="0.004"><failure message="RuntimeError: can't start new thread">def test_run_32_checks_in_parallel():
+&gt;       assert run_checks(32) == 32
+
+scenarios/tests/test_worker_pool.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/worker_pool.py:17: in run_checks
+    t.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Thread(Thread-15 (work), initial)&gt;
+
+    def start(self):
+        """Start the thread's activity.
+    
+        It must be called at most once per thread object. It arranges for the
+        object's run() method to be invoked in a separate thread of control.
+    
+        This method will raise a RuntimeError if called more than once on the
+        same thread object.
+    
+        """
+        if not self._initialized:
+            raise RuntimeError("thread.__init__() not called")
+    
+        if self._started.is_set():
+            raise RuntimeError("threads can only be started once")
+    
+        with _active_limbo_lock:
+            _limbo[self] = self
+        try:
+&gt;           _start_new_thread(self._bootstrap, ())
+E           RuntimeError: can't start new thread
+
+/usr/local/lib/python3.12/threading.py:994: RuntimeError</failure></testcase></testsuite></testsuites>

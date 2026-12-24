@@ -1,0 +1,36 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_exporter.py::test_export_daily_stats -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=2849733343
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_exporter.py::test_export_daily_stats FAILED
+
+=================================== FAILURES ===================================
+___________________________ test_export_daily_stats ____________________________
+
+    def test_export_daily_stats():
+>       path = export_daily({"runs": 12, "failed": 1}, "2026-12-24")
+
+scenarios/tests/test_exporter.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stats = {'failed': 1, 'runs': 12}, day = '2026-12-24', work_dir = '/work'
+
+    def export_daily(stats: dict, day: str, work_dir: str = WORK_DIR) -> str:
+        year, month, _ = day.split("-")
+        path = os.path.join(work_dir, "exports", year, month, f"{day}.json")
+>       with open(path, "w", encoding="utf-8") as f:
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'
+
+sut/exporter.py:11: FileNotFoundError
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_exporter.py::test_export_daily_stats - FileNotFou...
+============================== 1 failed in 0.03s ===============================

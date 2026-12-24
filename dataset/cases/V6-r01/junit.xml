@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.024" timestamp="2026-12-24T10:31:15.140606+00:00" hostname="96f3fd3c9c73"><testcase classname="scenarios.tests.test_cache_store" name="test_save_cache_entry" time="0.000"><failure message="OSError: [Errno 30] Read-only file system: '/work/cache'">def test_save_cache_entry():
+&gt;       path = save_cache("build-42", b"\x00" * 1024)
+
+scenarios/tests/test_cache_store.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/cache_store.py:8: in save_cache
+    os.makedirs(os.path.join(work_dir, "cache"), exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '/work/cache', mode = 511, exist_ok = True
+
+&gt;   ???
+E   OSError: [Errno 30] Read-only file system: '/work/cache'
+
+&lt;frozen os&gt;:226: OSError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.050" timestamp="2026-12-24T10:32:18.699829+00:00" hostname="323d2068d208"><testcase classname="scenarios.tests.test_collector" name="test_collect_two_devices" time="0.016"><failure message="AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']&#10;  &#10;  At index 0 diff: 'dut-b:ok' != 'dut-a:ok'&#10;  &#10;  Full diff:&#10;    [&#10;  +     'dut-b:ok',&#10;        'dut-a:ok',&#10;  -     'dut-b:ok',&#10;    ]">def test_collect_two_devices():
+&gt;       assert collect(["dut-a", "dut-b"]) == ["dut-a:ok", "dut-b:ok"]
+E       AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']
+E         
+E         At index 0 diff: 'dut-b:ok' != 'dut-a:ok'
+E         
+E         Full diff:
+E           [
+E         +     'dut-b:ok',
+E               'dut-a:ok',
+E         -     'dut-b:ok',
+E           ]
+
+scenarios/tests/test_collector.py:5: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,237 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_worker_pool.py::test_run_32_checks_in_parallel -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=2158054806
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_worker_pool.py::test_run_32_checks_in_parallel FAILED
+
+=================================== FAILURES ===================================
+________________________ test_run_32_checks_in_parallel ________________________
+
+    def test_run_32_checks_in_parallel():
+>       assert run_checks(32) == 32
+
+scenarios/tests/test_worker_pool.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/worker_pool.py:17: in run_checks
+    t.start()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Thread(Thread-15 (work), initial)>
+
+    def start(self):
+        """Start the thread's activity.
+    
+        It must be called at most once per thread object. It arranges for the
+        object's run() method to be invoked in a separate thread of control.
+    
+        This method will raise a RuntimeError if called more than once on the
+        same thread object.
+    
+        """
+        if not self._initialized:
+            raise RuntimeError("thread.__init__() not called")
+    
+        if self._started.is_set():
+            raise RuntimeError("threads can only be started once")
+    
+        with _active_limbo_lock:
+            _limbo[self] = self
+        try:
+>           _start_new_thread(self._bootstrap, ())
+E           RuntimeError: can't start new thread
+
+/usr/local/lib/python3.12/threading.py:994: RuntimeError
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_worker_pool.py::test_run_32_checks_in_parallel - ...
+============================== 1 failed in 0.04s ===============================
+Exception in thread Thread-1 (work):
+Traceback (most recent call last):
+Exception in thread Thread-2 (work):
+Traceback (most recent call last):
+Exception in thread Thread-5 (work):
+Traceback (most recent call last):
+Exception in thread Thread-8 (work):
+Traceback (most recent call last):
+Exception in thread Thread-11 (work):
+Traceback (most recent call last):
+Exception in thread Thread-14 (work):
+Traceback (most recent call last):
+Exception in thread Thread-4 (work):
+Traceback (most recent call last):
+Exception in thread Thread-7 (work):
+Traceback (most recent call last):
+Exception in thread Thread-10 (work):
+Traceback (most recent call last):
+Exception in thread Thread-13 (work):
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+Exception in thread Thread-9 (work):
+Traceback (most recent call last):
+Exception in thread Thread-12 (work):
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+Exception in thread Thread-3 (work):
+Exception in thread Thread-6 (work):
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+    self.run()
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+  File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+    self.run()
+    self.run()
+    self._target(*self._args, **self._kwargs)
+    self.run()
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    self.run()
+    self.run()
+    self.run()
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    self.run()
+    self.run()
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    self.run()
+  File "/app/sut/worker_pool.py", line 11, in work
+    self._target(*self._args, **self._kwargs)
+    self.run()
+    self._target(*self._args, **self._kwargs)
+    self._target(*self._args, **self._kwargs)
+    self._target(*self._args, **self._kwargs)
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    barrier.wait()
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+    self._target(*self._args, **self._kwargs)
+    self._target(*self._args, **self._kwargs)
+    self._target(*self._args, **self._kwargs)
+    self._target(*self._args, **self._kwargs)
+    self._target(*self._args, **self._kwargs)
+  File "/app/sut/worker_pool.py", line 11, in work
+    self._target(*self._args, **self._kwargs)
+  File "/app/sut/worker_pool.py", line 11, in work
+  File "/app/sut/worker_pool.py", line 11, in work
+  File "/app/sut/worker_pool.py", line 11, in work
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/app/sut/worker_pool.py", line 11, in work
+  File "/app/sut/worker_pool.py", line 11, in work
+    barrier.wait()
+  File "/app/sut/worker_pool.py", line 11, in work
+    barrier.wait()
+    barrier.wait()
+    barrier.wait()
+    self._wait(timeout)
+    barrier.wait()
+    barrier.wait()
+  File "/app/sut/worker_pool.py", line 11, in work
+    barrier.wait()
+  File "/app/sut/worker_pool.py", line 11, in work
+  File "/app/sut/worker_pool.py", line 11, in work
+  File "/app/sut/worker_pool.py", line 11, in work
+  File "/app/sut/worker_pool.py", line 11, in work
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/app/sut/worker_pool.py", line 11, in work
+    barrier.wait()
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+    barrier.wait()
+    barrier.wait()
+    barrier.wait()
+    barrier.wait()
+    self._wait(timeout)
+    barrier.wait()
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+    self._wait(timeout)
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+    self._wait(timeout)
+    self._wait(timeout)
+    self._wait(timeout)
+    raise BrokenBarrierError
+    self._wait(timeout)
+    self._wait(timeout)
+    self._wait(timeout)
+    self._wait(timeout)
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/usr/local/lib/python3.12/threading.py", line 763, in _wait
+    self._wait(timeout)
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+threading.BrokenBarrierError
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+    self._wait(timeout)
+    raise BrokenBarrierError
+  File "/usr/local/lib/python3.12/threading.py", line 725, in wait
+    raise BrokenBarrierError
+    raise BrokenBarrierError
+    self._wait(timeout)
+    raise BrokenBarrierError
+    raise BrokenBarrierError
+threading.BrokenBarrierError
+threading.BrokenBarrierError
+    self._wait(timeout)
+threading.BrokenBarrierError
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+    raise BrokenBarrierError
+threading.BrokenBarrierError
+threading.BrokenBarrierError
+    raise BrokenBarrierError
+    raise BrokenBarrierError
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+    raise BrokenBarrierError
+    raise BrokenBarrierError
+  File "/usr/local/lib/python3.12/threading.py", line 765, in _wait
+threading.BrokenBarrierError
+threading.BrokenBarrierError
+threading.BrokenBarrierError
+threading.BrokenBarrierError
+threading.BrokenBarrierError
+    raise BrokenBarrierError
+    raise BrokenBarrierError
+    raise BrokenBarrierError
+threading.BrokenBarrierError
+threading.BrokenBarrierError
+threading.BrokenBarrierError

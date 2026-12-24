@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.029" timestamp="2026-12-24T10:31:08.687045+00:00" hostname="7b0ff9bd7398"><testcase classname="scenarios.tests.test_exporter" name="test_export_daily_stats" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'">def test_export_daily_stats():
+&gt;       path = export_daily({"runs": 12, "failed": 1}, "2026-12-24")
+
+scenarios/tests/test_exporter.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stats = {'failed': 1, 'runs': 12}, day = '2026-12-24', work_dir = '/work'
+
+    def export_daily(stats: dict, day: str, work_dir: str = WORK_DIR) -&gt; str:
+        year, month, _ = day.split("-")
+        path = os.path.join(work_dir, "exports", year, month, f"{day}.json")
+&gt;       with open(path, "w", encoding="utf-8") as f:
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'
+
+sut/exporter.py:11: FileNotFoundError</failure></testcase></testsuite></testsuites>

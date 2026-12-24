@@ -1,0 +1,35 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_collector.py::test_collect_two_devices -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=1029119286
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_collector.py::test_collect_two_devices FAILED
+
+=================================== FAILURES ===================================
+___________________________ test_collect_two_devices ___________________________
+
+    def test_collect_two_devices():
+>       assert collect(["dut-a", "dut-b"]) == ["dut-a:ok", "dut-b:ok"]
+E       AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']
+E         
+E         At index 0 diff: 'dut-b:ok' != 'dut-a:ok'
+E         
+E         Full diff:
+E           [
+E         +     'dut-b:ok',
+E               'dut-a:ok',
+E         -     'dut-b:ok',
+E           ]
+
+scenarios/tests/test_collector.py:5: AssertionError
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_collector.py::test_collect_two_devices - Assertio...
+============================== 1 failed in 0.05s ===============================

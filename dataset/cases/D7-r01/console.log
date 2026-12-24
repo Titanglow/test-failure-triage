@@ -1,0 +1,36 @@
+$ /usr/local/bin/python -m pytest scenarios/tests/test_config_loader.py::test_resolve_base_config -v -p no:cacheprovider --junitxml=/out/junit.xml --timeout=60 -s -o log_level=INFO --randomly-dont-reset-seed
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python
+Using --randomly-seed=2543349484
+rootdir: /app
+configfile: pyproject.toml
+plugins: timeout-2.3.1, randomly-3.16.0
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 1 item
+
+scenarios/tests/test_config_loader.py::test_resolve_base_config FAILED
+
+=================================== FAILURES ===================================
+___________________________ test_resolve_base_config ___________________________
+
+    def test_resolve_base_config():
+>       conf = resolve("base")
+
+scenarios/tests/test_config_loader.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sut/config_loader.py:14: in resolve
+    merged.update(resolve(inc, configs))
+sut/config_loader.py:14: in resolve
+    merged.update(resolve(inc, configs))
+sut/config_loader.py:14: in resolve
+    merged.update(resolve(inc, configs))
+sut/config_loader.py:14: in resolve
+    merged.update(resolve(inc, configs))
+E   RecursionError: maximum recursion depth exceeded
+!!! Recursion detected (same locals & position)
+---------------------- generated xml file: /out/junit.xml ----------------------
+=========================== short test summary info ============================
+FAILED scenarios/tests/test_config_loader.py::test_resolve_base_config - Recu...
+============================== 1 failed in 0.03s ===============================
