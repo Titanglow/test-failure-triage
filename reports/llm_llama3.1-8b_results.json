@@ -1,36 +1,36 @@
 {
   "summary": {
     "overall": [
-      6,
-      13
+      10,
+      19
     ],
     "per_class": {
       "product_defect": [
-        2,
-        5
+        4,
+        7
       ],
       "environment": [
-        4,
-        5
+        6,
+        7
       ],
       "flaky": [
         0,
-        3
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        4,
-        5
+        6,
+        7
       ],
       "ambiguous": [
-        2,
-        8
+        4,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
-        "product_defect": 2,
+        "product_defect": 4,
         "environment": 3,
         "flaky": 0,
         "unknown": 0,
@@ -38,13 +38,13 @@
       },
       "environment": {
         "product_defect": 1,
-        "environment": 4,
+        "environment": 6,
         "flaky": 0,
         "unknown": 0,
         "llm_error": 0
       },
       "flaky": {
-        "product_defect": 3,
+        "product_defect": 5,
         "environment": 0,
         "flaky": 0,
         "unknown": 0,
@@ -64,7 +64,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 6.36,
+      "latency_sec": 9.56,
       "prompt_chars": 4489,
       "prompt_tokens": 1608,
       "warnings": [],
@@ -100,7 +100,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.33,
+      "latency_sec": 3.41,
       "prompt_chars": 6451,
       "prompt_tokens": 2181,
       "warnings": [],
@@ -136,7 +136,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.61,
+      "latency_sec": 3.56,
       "prompt_chars": 3503,
       "prompt_tokens": 1377,
       "warnings": [],
@@ -172,7 +172,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.33,
+      "latency_sec": 4.16,
       "prompt_chars": 6332,
       "prompt_tokens": 2087,
       "warnings": [],
@@ -208,7 +208,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.7,
+      "latency_sec": 4.61,
       "prompt_chars": 6304,
       "prompt_tokens": 1969,
       "warnings": [],
@@ -234,6 +234,78 @@
       "difficulty": "ambiguous"
     },
     {
+      "case_id": "D6-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 export_daily 함수에서 FileNotFoundError가 발생하는 것으로 보인다. export_daily 함수에서 year, month, day를 분리하여 path를 생성하는 부분에서 문제가 있는 것 같다.",
+      "evidence": [
+        "E       FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'",
+        "    def export_daily(stats: dict, day: str, work_dir: str = WORK_DIR) -> str:",
+        "    year, month, _ = day.split('-')"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.52,
+      "prompt_chars": 4590,
+      "prompt_tokens": 1633,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 RecursionError가 발생했습니다. resolve 함수 내부에서 무한 반복이 발생하여 최대 재귀 깊이를 초과했습니다.",
+      "evidence": [
+        "sut/config_loader.py:14: in resolve",
+        "    merged.update(resolve(inc, configs))",
+        "E   RecursionError: maximum recursion depth exceeded"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.28,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1540,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy"
+    },
+    {
       "case_id": "F1-r03",
       "label": "product_defect",
       "reason": "테스트 대상 코드의 결함으로 인해 job.done이 False로 반환되는 것을 확인할 수 있습니다. 테스트 코드에서 job.done을 assert하는 부분이 문제가 있는 것으로 보입니다.",
@@ -244,7 +316,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.48,
+      "latency_sec": 4.16,
       "prompt_chars": 4337,
       "prompt_tokens": 1526,
       "warnings": [],
@@ -280,7 +352,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.24,
+      "latency_sec": 2.97,
       "prompt_chars": 4446,
       "prompt_tokens": 1544,
       "warnings": [],
@@ -316,7 +388,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.58,
+      "latency_sec": 3.56,
       "prompt_chars": 4374,
       "prompt_tokens": 1527,
       "warnings": [],
@@ -326,6 +398,78 @@
           "strategy": "none",
           "original_chars": 1484,
           "kept_chars": 1484,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "F4-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 normalize_tags 함수가 'Linux '를 'linux'으로 정규화하지 못하는 버그가 있다.",
+      "evidence": [
+        "E       AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']",
+        "E         At index 0 diff: 'kernel' != 'linux'",
+        "E         Full diff: [...]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.27,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1533,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 AssertionError가 발생했다. collect 함수가 정렬된 결과를 반환하지 않기 때문에 실패한다.",
+      "evidence": [
+        "E       AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']",
+        "E         At index 0 diff: 'dut-b:ok' != 'dut-a:ok'",
+        "E         Full diff:\nE           [\nE         +     'dut-b:ok',\nE               'dut-a:ok',\nE         -     'dut-b:ok',\nE           ]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.81,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1610,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
           "truncated": false
         },
         {
@@ -352,7 +496,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.39,
+      "latency_sec": 4.42,
       "prompt_chars": 5528,
       "prompt_tokens": 1816,
       "warnings": [],
@@ -388,7 +532,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.51,
+      "latency_sec": 4.06,
       "prompt_chars": 4533,
       "prompt_tokens": 1592,
       "warnings": [],
@@ -424,7 +568,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.5,
+      "latency_sec": 4.73,
       "prompt_chars": 3501,
       "prompt_tokens": 1385,
       "warnings": [],
@@ -460,7 +604,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.39,
+      "latency_sec": 3.31,
       "prompt_chars": 6417,
       "prompt_tokens": 2182,
       "warnings": [],
@@ -496,7 +640,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.16,
+      "latency_sec": 4.03,
       "prompt_chars": 4882,
       "prompt_tokens": 1785,
       "warnings": [],
@@ -513,6 +657,77 @@
           "strategy": "none",
           "original_chars": 1926,
           "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "테스트 대상 코드는 정상적이지만, '/work/cache' 디렉토리가 읽기 전용으로 설정되어 있기 때문에 오류가 발생합니다.",
+      "evidence": [
+        "OSError: [Errno 30] Read-only file system: '/work/cache'",
+        "os.makedirs(os.path.join(work_dir, \"cache\"), exist_ok=True)",
+        "[cgroup] memory.max: max"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.25,
+      "prompt_chars": 4400,
+      "prompt_tokens": 1578,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "environment",
+      "reason": "OOM (Out of Memory) error occurred due to high memory usage by the test process. The system's memory usage increased from 8.03 GB to 35.6 GB during the test, indicating a memory leak or a resource-intensive operation.",
+      "evidence": [
+        "cgroup] memory.peak: 35807232",
+        "cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.06,
+      "prompt_chars": 12986,
+      "prompt_tokens": 4007,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
           "truncated": false
         }
       ],

@@ -1,31 +1,31 @@
 {
   "summary": {
     "overall": [
-      11,
-      13
+      15,
+      19
     ],
     "per_class": {
       "product_defect": [
         5,
-        5
+        7
       ],
       "environment": [
-        5,
-        5
+        7,
+        7
       ],
       "flaky": [
-        1,
-        3
+        3,
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        5,
-        5
+        6,
+        7
       ],
       "ambiguous": [
-        6,
-        8
+        9,
+        12
       ]
     },
     "confusion": {
@@ -33,12 +33,12 @@
         "product_defect": 5,
         "environment": 0,
         "flaky": 0,
-        "unknown": 0,
+        "unknown": 2,
         "llm_error": 0
       },
       "environment": {
         "product_defect": 0,
-        "environment": 5,
+        "environment": 7,
         "flaky": 0,
         "unknown": 0,
         "llm_error": 0
@@ -46,7 +46,7 @@
       "flaky": {
         "product_defect": 0,
         "environment": 2,
-        "flaky": 1,
+        "flaky": 3,
         "unknown": 0,
         "llm_error": 0
       }
@@ -119,6 +119,32 @@
       }
     },
     {
+      "case_id": "D6-r01",
+      "label": "unknown",
+      "rule_id": null,
+      "evidence": null,
+      "truth": "product_defect",
+      "pred": "unknown",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "unknown",
+      "rule_id": null,
+      "evidence": null,
+      "truth": "product_defect",
+      "pred": "unknown",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
       "case_id": "F1-r03",
       "label": "flaky",
       "rule_id": "CTX_RETRY_PASSED",
@@ -155,6 +181,32 @@
       "context": {
         "retry": "failed",
         "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "F4-r01",
+      "label": "flaky",
+      "rule_id": "CTX_RETRY_PASSED",
+      "evidence": "같은 조건 재실행 통과",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "flaky",
+      "rule_id": "CTX_RETRY_PASSED",
+      "evidence": "같은 조건 재실행 통과",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed",
+        "unconstrained": "failed"
       }
     },
     {
@@ -211,6 +263,32 @@
     },
     {
       "case_id": "V5-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
+      "evidence": "제한을 풀면 통과",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V7-r01",
       "label": "environment",
       "rule_id": "CTX_PASSES_WITHOUT_LIMITS",
       "evidence": "제한을 풀면 통과",

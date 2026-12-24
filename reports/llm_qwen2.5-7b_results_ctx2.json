@@ -1,36 +1,36 @@
 {
   "summary": {
     "overall": [
-      9,
-      13
+      13,
+      19
     ],
     "per_class": {
       "product_defect": [
-        3,
-        5
+        5,
+        7
       ],
       "environment": [
-        4,
-        5
+        6,
+        7
       ],
       "flaky": [
         2,
-        3
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        5,
-        5
+        7,
+        7
       ],
       "ambiguous": [
-        4,
-        8
+        6,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
-        "product_defect": 3,
+        "product_defect": 5,
         "environment": 2,
         "flaky": 0,
         "unknown": 0,
@@ -38,13 +38,13 @@
       },
       "environment": {
         "product_defect": 1,
-        "environment": 4,
+        "environment": 6,
         "flaky": 0,
         "unknown": 0,
         "llm_error": 0
       },
       "flaky": {
-        "product_defect": 1,
+        "product_defect": 3,
         "environment": 0,
         "flaky": 2,
         "unknown": 0,
@@ -64,7 +64,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.67,
+      "latency_sec": 18.14,
       "prompt_chars": 4678,
       "prompt_tokens": 2031,
       "warnings": [],
@@ -96,7 +96,7 @@
     {
       "case_id": "D2-r01",
       "label": "product_defect",
-      "reason": "Segmentation fault 발생은 일반적으로 코드의 결함 때문이며, 재실행과 메모리/CPU 제한 해제에도 실패하는 것을 확인할 수 있다.",
+      "reason": "Segmentation fault 발생은 일반적으로 코드의 결함 때문이며, 재실행에서도 동일한 결과가 나왔습니다.",
       "evidence": [
         "File \"/app/sut/checksum.py\", line 16 in packet_checksum",
         "File \"/app/scenarios/tests/test_checksum.py\", line 5 in test_checksum_empty_payload",
@@ -104,7 +104,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 10.55,
+      "latency_sec": 3.31,
       "prompt_chars": 6640,
       "prompt_tokens": 2712,
       "warnings": [],
@@ -144,7 +144,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 10.41,
+      "latency_sec": 31.33,
       "prompt_chars": 3692,
       "prompt_tokens": 1845,
       "warnings": [],
@@ -176,14 +176,15 @@
     {
       "case_id": "D4-r01",
       "label": "environment",
-      "reason": "실패는 timeout으로 인해 발생했으며, 재실행과 메모리/CPU/디스크/네트워크/ulimit 제한 해제 환경에서도 실패가 발생함. 이는 실행 환경의 제약 조건 때문으로 보임.",
+      "reason": "测试超时失败，且在相同条件下多次失败，表明问题可能出在执行环境的限制上，如线程调度或资源竞争。",
       "evidence": [
         "Failed: Timeout >15.0s",
-        "Failed: Timeout >15.0s"
+        "self = <Thread(transfer-a-to-b, stopped daemon 139963194635968)>, block = True\ntimeout = -1\n    def _wait_for_tstate_lock(self, block=True, timeout=-1):\n        # Issue #18808: wait for the thread state to be gone.\n        # At the end of the thread's life, after all knowledge of the thread\n        # is removed from C data structures, C code releases our _tstate_lock.\n        # This method passes its arguments to _tstate_lock.acquire().\n        # If the lock is acquired, the C code is done, and self._is_stopped is set. \n        # That sets ._tstate_lock to None.\n        lock = self._tstate_lock\n        if lock is None:\n            # already determined that the C code is done\n            assert self._is_stopped\n            return\n\n        try:\n>           if lock.acquire(block, timeout):\nE           Failed: Timeout >15.0s",
+        "memory.peak: 9842688\nmemory.peak: 33558528"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.06,
+      "latency_sec": 5.92,
       "prompt_chars": 6521,
       "prompt_tokens": 2579,
       "warnings": [],
@@ -223,7 +224,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.92,
+      "latency_sec": 23.06,
       "prompt_chars": 6493,
       "prompt_tokens": 2418,
       "warnings": [],
@@ -253,17 +254,97 @@
       }
     },
     {
-      "case_id": "F1-r03",
-      "label": "flaky",
-      "reason": "같은 조건에서 다시 실행했을 때 통과했으며, 메모리·CPU·디스크·네트워크·ulimit 제한을 모두 푼 환경에서도 통과했으므로, 이 실패는 비결정성으로 인한 것으로 보인다.",
+      "case_id": "D6-r01",
+      "label": "product_defect",
+      "reason": "코드에서 지정된 경로가 실제로 존재하지 않아 FileNotFoundError가 발생하고, 재실행에서도 동일한 문제가 발생함을 확인할 수 있다.",
       "evidence": [
-        "AssertionError: job not finished after fixed 0.15s sleep",
-        "E       assert False",
-        "E        +  where False = <sut.async_job.AsyncJob object at 0x75d3ed1a8200>.done"
+        "FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'",
+        "path = os.path.join(work_dir, \"exports\", year, month, f\"{day}.json\")",
+        "with open(path, \"w\", encoding=\"utf-8\") as f:"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.94,
+      "latency_sec": 3.84,
+      "prompt_chars": 4779,
+      "prompt_tokens": 2082,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "product_defect",
+      "reason": "RecursionError 발생은 코드의 무한 재귀로 인한 것으로, 이는 resolve 함수에서 인자가 계속해서 재귀적으로 호출되면서 발생합니다.",
+      "evidence": [
+        "RecursionError: maximum recursion depth exceeded",
+        "sut/config_loader.py:14: in resolve\n    merged.update(resolve(inc, configs))",
+        "E   RecursionError: maximum recursion depth exceeded"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 35.84,
+      "prompt_chars": 4660,
+      "prompt_tokens": 1968,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "reason": "같은 조건에서 다시 실행했을 때 통과했으며, 제한을 풀고 실행했을 때도 통과했으므로 비결정성으로 인한 실패로 보인다.",
+      "evidence": [
+        "AssertionError: job not finished after fixed 0.15s sleep",
+        "assert job.done, \"job not finished after fixed 0.15s sleep\"",
+        "E       assert False"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.23,
       "prompt_chars": 4526,
       "prompt_tokens": 1959,
       "warnings": [],
@@ -303,7 +384,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.92,
+      "latency_sec": 24.41,
       "prompt_chars": 4635,
       "prompt_tokens": 1991,
       "warnings": [],
@@ -335,7 +416,7 @@
     {
       "case_id": "F3-r01",
       "label": "product_defect",
-      "reason": "AssertionError 발생은 테스트 코드의 결함을 나타냅니다. 같은 환경에서 재실행 시에도 실패가 일관적으로 발생했기 때문에 제품 코드의 문제로 분류됩니다.",
+      "reason": "AssertionError 발생은 테스트 코드의 기대값과 실제값이 일치하지 않음을 나타내며, 이는 제품 코드의 결함을 의미합니다. 재실행 결과가 동일한 실패를 보여주므로 환경 문제나 비결정성은 배제됩니다.",
       "evidence": [
         "AssertionError: assert 5 == 30",
         "5 = <function get at 0x70fc72139bc0>('timeout_sec')",
@@ -343,7 +424,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.59,
+      "latency_sec": 3.75,
       "prompt_chars": 4563,
       "prompt_tokens": 1970,
       "warnings": [],
@@ -373,17 +454,97 @@
       }
     },
     {
-      "case_id": "V1-r01",
-      "label": "environment",
-      "reason": "실패는 메모리 사용량이 증가하면서 발생했으며, 메모리 제한을 푼 환경에서는 통과함을 확인할 수 있다.",
+      "case_id": "F4-r01",
+      "label": "product_defect",
+      "reason": "AssertionError 발생은 제품 코드의 결함을 나타냅니다. 테스트 코드와 대조하여 확인한 결과, 정렬 순서가 다르게 검증되어 실패하였습니다.",
       "evidence": [
-        "cgroup] memory.peak: 10723328",
-        "cgroup] memory.peak: 33067008",
-        "MemTotal:       15902588 kB\nMemAvailable:   14650988 kB"
+        "AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']",
+        "At index 0 diff: 'kernel' != 'linux'",
+        "Full diff: [ + 'kernel', 'linux', - 'kernel', ]"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.3,
+      "latency_sec": 3.38,
+      "prompt_chars": 4660,
+      "prompt_tokens": 1953,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "product_defect",
+      "reason": "테스트 코드에서 리스트의 순서를 비교하는 assert 문이 잘못 작성되어 있으며, 재실행 시 결과가 일관되게 실패함.",
+      "evidence": [
+        "AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']",
+        "At index 0 diff: 'dut-b:ok' != 'dut-a:ok'",
+        "Full diff: [ + 'dut-b:ok', 'dut-a:ok', - 'dut-b:ok', ]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.58,
+      "prompt_chars": 4660,
+      "prompt_tokens": 2033,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "reason": "실패는 메모리 사용량이 증가하면서 발생했으며, 메모리 제한을 푼 환경에서는 통과했기 때문에 환경 설정 문제로 추정된다.",
+      "evidence": [
+        "socket.gaierror: [Errno -3] Temporary failure in name resolution",
+        "cgroup] memory.peak: 10723328",
+        "cgroup] memory.peak: 33067008"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.44,
       "prompt_chars": 5717,
       "prompt_tokens": 2245,
       "warnings": [],
@@ -415,7 +576,7 @@
     {
       "case_id": "V2-r01",
       "label": "environment",
-      "reason": "실패는 디스크 공간 부족으로 인해 발생했으며, 같은 조건에서 다시 실행했을 때도 실패했으므로 이는 실행 환경 문제입니다. 또한, 메모리 제한을 푼 환경에서도 통과했으므로 코드 자체는 정상적으로 작동합니다.",
+      "reason": "실패는 디스크 공간 부족으로 인해 발생했으며, 같은 조건에서 다시 실행했을 때도 실패했으므로 환경 문제로 추정된다. 메모리 제한을 푼 환경에서도 통과했으므로 메모리 문제는 아님.",
       "evidence": [
         "OSError: [Errno 28] No space left on device",
         "=== after ===\n[disk] /work: total=1048576 used=1048576 free=0",
@@ -423,7 +584,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.02,
+      "latency_sec": 3.8,
       "prompt_chars": 4722,
       "prompt_tokens": 2001,
       "warnings": [],
@@ -463,7 +624,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.2,
+      "latency_sec": 3.33,
       "prompt_chars": 3690,
       "prompt_tokens": 1837,
       "warnings": [],
@@ -503,7 +664,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.45,
+      "latency_sec": 17.5,
       "prompt_chars": 6606,
       "prompt_tokens": 2721,
       "warnings": [],
@@ -535,15 +696,15 @@
     {
       "case_id": "V5-r01",
       "label": "environment",
-      "reason": "테스트는 20초 이내에 실패하였지만, 메모리와 CPU 제한을 모두 풀었을 때는 통과하였으며, 이는 실행 환경의 제한 때문에 실패한 것으로 보인다.",
+      "reason": "테스트는 20초 초과로 실패했지만, 메모리와 CPU 제한을 모두 푼 환경에서는 통과했으며, 같은 조건에서 다시 실행했을 때도 실패했다. 이는 실행 환경의 제한 때문에 실패한 것으로 보인다.",
       "evidence": [
         "Failed: Timeout >20.0s",
-        "MemTotal:       15902588 kB\nMemAvailable:   14534656 kB",
-        "MemTotal:       15902588 kB\nMemAvailable:   14557660 kB"
+        "pytest] exit_code=1 elapsed_sec=22.00",
+        "[container] exit_code=1"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.53,
+      "latency_sec": 18.39,
       "prompt_chars": 5071,
       "prompt_tokens": 2263,
       "warnings": [],
@@ -560,6 +721,86 @@
           "strategy": "none",
           "original_chars": 1926,
           "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "실패는 '/work/cache' 디렉토리가 읽기 전용 파일 시스템에 있다는 에러 메시지로 인해 발생했으며, 재실행 시 동일한 결과가 나왔고, 제한을 풀어도 통과하는 것을 확인할 수 있어 환경 문제로 추정된다.",
+      "evidence": [
+        "OSError: [Errno 30] Read-only file system: '/work/cache'",
+        "cgroup] memory.max: max",
+        "cgroup] cpu.max: max 100000"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 20.48,
+      "prompt_chars": 4589,
+      "prompt_tokens": 2011,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "environment",
+      "reason": "OOM killer was triggered, but the test passed when memory limits were removed, indicating a potential environment issue rather than a product defect or flaky test.",
+      "evidence": [
+        "cgroup] memory.peak: 35807232",
+        "[mem] MemTotal:       15902592 kB",
+        "[mem] MemAvailable:   14756212 kB"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 10.77,
+      "prompt_chars": 13175,
+      "prompt_tokens": 4632,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
           "truncated": false
         }
       ],

@@ -1,44 +1,44 @@
 {
   "summary": {
     "overall": [
-      6,
-      13
+      10,
+      19
     ],
     "per_class": {
       "product_defect": [
         0,
-        5
+        7
       ],
       "environment": [
-        4,
-        5
+        6,
+        7
       ],
       "flaky": [
-        2,
-        3
+        4,
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        3,
-        5
+        4,
+        7
       ],
       "ambiguous": [
-        3,
-        8
+        6,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
         "product_defect": 0,
-        "environment": 3,
+        "environment": 5,
         "flaky": 2,
         "unknown": 0,
         "llm_error": 0
       },
       "environment": {
         "product_defect": 0,
-        "environment": 4,
+        "environment": 6,
         "flaky": 1,
         "unknown": 0,
         "llm_error": 0
@@ -46,7 +46,7 @@
       "flaky": {
         "product_defect": 0,
         "environment": 1,
-        "flaky": 2,
+        "flaky": 4,
         "unknown": 0,
         "llm_error": 0
       }
@@ -56,15 +56,15 @@
     {
       "case_id": "D1-r01",
       "label": "flaky",
-      "reason": "같은 코드와 환경에서 같은 조건으로 재실행했을 때 결과가 달라지며, 제한을 풀어도 실패하는 현상이 확인되었습니다.",
+      "reason": "다른 시점에서 동일한 조건으로 테스트를 재실행했을 때 결과가 달라지며, 제한을 풀어도 실패하는 경우, 이는 타이밍이나 스레드 경합 등 비결정적인 요인으로 인해 발생할 수 있습니다.",
       "evidence": [
-        "scenarios/tests/test_parser.py::test_parse_ranges_inclusive FAILED",
-        "=== before ===",
-        "=== after ==="
+        "Full diff:\n  [...]",
+        "Full diff:\n  [...]",
+        "Full diff:\n  [...]"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.56,
+      "latency_sec": 4.45,
       "prompt_chars": 4628,
       "prompt_tokens": 1995,
       "warnings": [],
@@ -102,7 +102,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.52,
+      "latency_sec": 4.72,
       "prompt_chars": 6590,
       "prompt_tokens": 2676,
       "warnings": [],
@@ -135,13 +135,12 @@
       "label": "environment",
       "reason": "실행 환경 설정이 문제로 인해 메모리 사용량이 초과하여 OOM 오류가 발생했습니다.",
       "evidence": [
-        "system.log에서 메모리 사용량이 100%가 넘는 것으로 확인되었습니다.",
-        "system.log에서 메모리 사용량이 100%가 넘는 것으로 확인되었습니다.",
-        "system.log에서 메모리 사용량이 100%가 넘는 것으로 확인되었습니다."
+        "system.log에서 메모리 사용량이 100% 초과된 상태로 종료됨",
+        "system.log에서 메모리 사용량이 100% 초과된 상태로 종료됨"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.45,
+      "latency_sec": 3.66,
       "prompt_chars": 3642,
       "prompt_tokens": 1809,
       "warnings": [],
@@ -172,7 +171,7 @@
     {
       "case_id": "D4-r01",
       "label": "environment",
-      "reason": "테스트 실행 시간이 너무 길어 OOM 오류가 발생했습니다.",
+      "reason": "테스트 실행 시간이 너무 길어 OOM이 발생했습니다.",
       "evidence": [
         "timeout = -1",
         "stack: soft=8388608 hard=unlimited",
@@ -180,7 +179,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.64,
+      "latency_sec": 4.97,
       "prompt_chars": 6471,
       "prompt_tokens": 2543,
       "warnings": [],
@@ -211,14 +210,15 @@
     {
       "case_id": "D5-r01",
       "label": "environment",
-      "reason": "이전에 실패한 경우와 동일한 입력과 환경 조건으로 재실행했지만 실패했습니다.",
+      "reason": "테스트 실행 시스템의 메모리 사용량이 초과하여 OOM 오류가 발생했습니다.",
       "evidence": [
-        "같은 조건에서 같은 테스트를 다시 1회 실행: 실패",
-        "console.log에서 'ConnectionRefusedError: [Errno 111] Connection refused'가 표시됩니다."
+        "system.log: [net] interfaces=lo,eth0",
+        "system.log: [mem] MemTotal:       15902588 kB",
+        "system.log: [mem] MemAvailable:   14710128 kB"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.56,
+      "latency_sec": 4.0,
       "prompt_chars": 6443,
       "prompt_tokens": 2382,
       "warnings": [],
@@ -247,6 +247,82 @@
       }
     },
     {
+      "case_id": "D6-r01",
+      "label": "environment",
+      "reason": "실행 환경 설정이 문제로 인해 파일이 존재하지 않아 FileNotFoundError 발생",
+      "evidence": [
+        "console.log: FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'",
+        "system.log: disk: /work: total=1081101176832 used=4652613632 free=1021456207872"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.47,
+      "prompt_chars": 4729,
+      "prompt_tokens": 2046,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "environment",
+      "reason": "이전에 재실행 시도했을 때도 문제가 발생했습니다. 이는 실행 환경 설정에 문제가 있을 수 있습니다.",
+      "evidence": [
+        "system.log에서 메모리 사용량이 증가한 것으로 보아, 메모리 제한이 설정되어 있는 것으로 추정됩니다.",
+        "system.log에서 메모리 사용량이 증가한 것으로 보아, 메모리 제한이 설정되어 있는 것으로 추정됩니다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.99,
+      "prompt_chars": 4610,
+      "prompt_tokens": 1932,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
       "case_id": "F1-r03",
       "label": "flaky",
       "reason": "같은 코드와 환경에서 같은 조건을 반복적으로 실패하는 문제",
@@ -257,7 +333,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.58,
+      "latency_sec": 4.42,
       "prompt_chars": 4476,
       "prompt_tokens": 1923,
       "warnings": [],
@@ -295,7 +371,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 13.84,
+      "latency_sec": 4.41,
       "prompt_chars": 4585,
       "prompt_tokens": 1955,
       "warnings": [],
@@ -333,7 +409,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.66,
+      "latency_sec": 3.69,
       "prompt_chars": 4513,
       "prompt_tokens": 1934,
       "warnings": [],
@@ -362,16 +438,93 @@
       }
     },
     {
-      "case_id": "V1-r01",
-      "label": "environment",
-      "reason": "이전에 실행된 테스트에서 메모리 사용량이 초과하여 OOM 오류가 발생했습니다. 재실행 시 메모리 제한을 풀어보았지만 실패했습니다.",
+      "case_id": "F4-r01",
+      "label": "flaky",
+      "reason": "같은 조건에서 같은 테스트를 재실행했을 때 결과가 달라진다.",
       "evidence": [
-        "system.log에서 메모리 사용량이 초과한 것으로 보이는 메모리 사용량 정보가 있습니다.",
-        "pytest의 -o log_level=INFO 옵션을 사용하여 로그 정보를 출력했지만, 메모리 오류가 발생했습니다."
+        "scenarios/tests/test_tags.py::test_normalize_tags_removes_duplicates FAILED",
+        "scenarios/tests/test_tags.py::test_normalize_tags_removes_duplicates PASSED"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.45,
+      "latency_sec": 3.86,
+      "prompt_chars": 4610,
+      "prompt_tokens": 1917,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "flaky",
+      "reason": "다른 스레드나 시스템 상황이 동기화되지 않아서 같은 입력에도 결과가 달라진다.",
+      "evidence": [
+        "Full diff:\n  +     'dut-b:ok',\n    'dut-a:ok',\n  -     'dut-b:ok',\n  ",
+        "System log에서 다른 스레드나 시스템 상황이 동기화되지 않은 것을 확인할 수 있다.",
+        "다른 스레드나 시스템 상황이 동기화되지 않아서 같은 입력에도 결과가 달라진다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 5.12,
+      "prompt_chars": 4610,
+      "prompt_tokens": 1997,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
+      "case_id": "V1-r01",
+      "label": "environment",
+      "reason": "이전에 실행된 테스트에서 메모리 사용량이 초과하여 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "system.log에서 메모리 사용량이 10억 바이트를 초과하여 OOM 오류가 발생했습니다.",
+        "system.log에서 메모리 사용량이 10억 바이트를 초과하여 OOM 오류가 발생했습니다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.12,
       "prompt_chars": 5667,
       "prompt_tokens": 2209,
       "warnings": [],
@@ -402,15 +555,15 @@
     {
       "case_id": "V2-r01",
       "label": "environment",
-      "reason": "메모리 제한이 부족하여 OOM 오류가 발생했습니다.",
+      "reason": "메모리 제한이 설정되어 있어, 5MB의 파일을 생성하려면 메모리가 부족합니다.",
       "evidence": [
-        "system.log: [net] interfaces=lo,eth0",
-        "system.log: [mem] MemTotal:       15902588 kB",
-        "system.log: [mem] MemAvailable:   14606736 kB"
+        "console.log: OSError: [Errno 28] No space left on device",
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.56,
+      "latency_sec": 4.58,
       "prompt_chars": 4672,
       "prompt_tokens": 1965,
       "warnings": [],
@@ -443,12 +596,12 @@
       "label": "environment",
       "reason": "실행 환경 설정이 문제로 인해 프레임 브러시가 성공하지 못했습니다.",
       "evidence": [
-        "system.log에서 [ulimit] stack: soft=8388608 hard=unlimited와 [ulimit] nofile: soft=1048576 hard=1048576가 나타나는데, 이는 프레임 브러시가 성공할 수 있는 범위를 벗어난다.",
-        "system.log에서 [ulimit] stack: soft=8388608 hard=unlimited와 [ulimit] nofile: soft=1048576 hard=1048576가 나타나는데, 이는 프레임 브러시가 성공할 수 있는 범위를 벗어난다."
+        "system.log에서 [ulimit] stack: soft=8388608 hard=unlimited와 [ulimit] nofile: soft=1048576 hard=1048576가 기존과 동일한 값이 보여서 환경 설정이 문제로 보입니다.",
+        "system.log에서 [pytest] exit_code=-9 (killed by signal 9)와 [container] exit_code=137가 기존과 동일한 값이 보여서 프레임 브러시가 성공하지 못한 이유는 타이밍 문제로 보입니다."
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.84,
+      "latency_sec": 5.06,
       "prompt_chars": 3640,
       "prompt_tokens": 1801,
       "warnings": [],
@@ -486,7 +639,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.58,
+      "latency_sec": 3.86,
       "prompt_chars": 6556,
       "prompt_tokens": 2685,
       "warnings": [],
@@ -519,12 +672,12 @@
       "label": "environment",
       "reason": "테스트 실행 시간이 너무 길어 OOM 오류가 발생했습니다.",
       "evidence": [
-        "console.log: [pytest] exit_code=1 elapsed_sec=22.00",
-        "system.log: [pytest] exit_code=1"
+        "console.log에서 'Failed: Timeout >20.0s'가 표시되어 OOM 오류가 발생했습니다.",
+        "system.log에서 'elapsed_sec=22.00'이 표시되어 테스트 실행 시간이 너무 길어 OOM 오류가 발생했습니다."
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.66,
+      "latency_sec": 3.49,
       "prompt_chars": 5021,
       "prompt_tokens": 2227,
       "warnings": [],
@@ -541,6 +694,82 @@
           "strategy": "none",
           "original_chars": 1926,
           "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "실행 환경 설정 문제로 인해 OOM 오류가 발생했습니다.",
+      "evidence": [
+        "system.log에서 /work/cache 디렉토리가 사용 중인 메모리가 매우 적습니다.",
+        "system.log에서 /work/cache 디렉토리의 사용 중인 메모리가 4651995136 KB로 매우 적습니다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.42,
+      "prompt_chars": 4539,
+      "prompt_tokens": 1975,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "environment",
+      "reason": "환경 설정 문제로 인해 실패",
+      "evidence": [
+        "system.log에서 메모리 사용량이 10% 이상 증가하고, 사용 가능한 메모리가 줄어든다.",
+        "system.log에서 메모리 사용량이 10% 이상 증가하고, 사용 가능한 메모리가 줄어든다."
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.83,
+      "prompt_chars": 13125,
+      "prompt_tokens": 4596,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
           "truncated": false
         }
       ],

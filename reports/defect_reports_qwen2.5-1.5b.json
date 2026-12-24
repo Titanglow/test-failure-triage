@@ -1,16 +1,16 @@
 {
   "summary": {
-    "cases": 5,
+    "cases": 7,
     "llm_error": 0,
-    "visible_total": 3,
-    "visible_hit": 3,
+    "visible_total": 5,
+    "visible_hit": 5,
     "hidden_total": 2,
-    "hidden_unknown": 1,
-    "evidence_total": 14,
-    "evidence_grounded": 5,
-    "location_hit": 3,
-    "location_total": 5,
-    "avg_latency_sec": 3.2
+    "hidden_unknown": 0,
+    "evidence_total": 21,
+    "evidence_grounded": 12,
+    "location_hit": 5,
+    "location_total": 7,
+    "avg_latency_sec": 3.8
   },
   "reports": [
     {
@@ -36,7 +36,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.97,
+      "latency_sec": 5.22,
       "prompt_tokens": 1813,
       "evidence_grounded": 2,
       "location_hit": false,
@@ -45,13 +45,13 @@
     {
       "case_id": "D2-r01",
       "model": "qwen2.5:1.5b",
-      "title": "Checksum 패키지에서 비어있는 헤더를 처리하는 과정에서 오류 발생",
-      "cause_summary": "이 프로젝트에서 헤더가 비어있는 경우에 대해 처리하는 로직이 잘못되어おり, 이로 인해 프로그램이 오류를 발생시킵니다.",
-      "suspected_location": "checksum.py:packet_checksum",
+      "title": "Checksum 패키지 오류",
+      "cause_summary": "결과적으로 패키지의 `packet_checksum` 함수에서 `Segmentation fault` 오류가 발생했습니다. 이는 프로그램이 메모리에 대한 잘못된 접근을 시도한 결과 발생했습니다.",
+      "suspected_location": "sut/checksum.py:16",
       "evidence": [
-        "packet_checksum() 함수에서 비어있는 헤더를 처리하는 로직이 잘못되어おり, 이로 인해 프로그램이 오류를 발생시킵니다.",
-        "예를 들어, 비어있는 헤더를 처리하는 로직이 다음과 같이 작성되어 있습니다:",
-        "if not header_data:  # 비어있는 헤더를 처리하는 로직"
+        "File \"/app/sut/checksum.py\", line 16 in packet_checksum",
+        "File \"/app/scenarios/tests/test_checksum.py\", line 5 in test_checksum_empty_payload",
+        "File \"/usr/local/lib/python3.12/site-packages/_pytest/python.py\", line 159 in pytest_pyfunc_call"
       ],
       "repro_steps": [
         "저장소를 커밋 `2935042`로 받는다.",
@@ -65,22 +65,22 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.81,
+      "latency_sec": 3.53,
       "prompt_tokens": 2494,
-      "evidence_grounded": 0,
+      "evidence_grounded": 3,
       "location_hit": true,
       "cause_in_log": true
     },
     {
       "case_id": "D3-r01",
       "model": "qwen2.5:1.5b",
-      "title": "Bulk Load 성능 문제",
-      "cause_summary": "bulk_load() 함수에서 capacity 제한이 설정되어 있지 않아, 요청된 크기를 초과하는 데이터를 처리하는 경우에 성능 문제 발생.",
-      "suspected_location": "bulk_load()",
+      "title": "Bulk Load with Capacity Constraint Fails to Respect Capacity",
+      "cause_summary": "The test failed because the bulk load operation did not respect the capacity constraint specified in the test case.",
+      "suspected_location": "scenarios/tests/test_cache.py:10",
       "evidence": [
-        "bulk_load() 함수에서 capacity 제한이 설정되어 있지 않아, 요청된 크기를 초과하는 데이터를 처리하는 경우에 성능 문제 발생.",
-        "bulk_load() 함수에서 capacity 제한이 설정되어 있지 않아, 요청된 크기를 초과하는 데이터를 처리하는 경우에 성능 문제 발생.",
-        "bulk_load() 함수에서 capacity 제한이 설정되어 있지 않아, 요청된 크기를 초과하는 데이터를 처리하는 경우에 성능 문제 발생."
+        "scenarios/tests/test_cache.py::test_bulk_load_respects_capacity [cache] inserted=1000 size=1000 capacity=1000 rss_mb=95",
+        "scenarios/tests/test_cache.py::test_bulk_load_respects_capacity [cache] inserted=2000 size=2000 capacity=1000 rss_mb=157",
+        "scenarios/tests/test_cache.py::test_bulk_load_respects_capacity [cache] inserted=3000 size=3000 capacity=1000 rss_mb=220"
       ],
       "repro_steps": [
         "저장소를 커밋 `2935042`로 받는다.",
@@ -95,9 +95,9 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.76,
+      "latency_sec": 3.61,
       "prompt_tokens": 1627,
-      "evidence_grounded": 0,
+      "evidence_grounded": 1,
       "location_hit": false,
       "cause_in_log": false
     },
@@ -105,11 +105,12 @@
       "case_id": "D4-r01",
       "model": "qwen2.5:1.5b",
       "title": "Timeout Error in Transfer Function",
-      "cause_summary": "The test encountered a timeout error while executing the `settle_both_ways` function. The function attempted to join a thread lock, but the timeout was set to 15 seconds, causing the test to fail.",
+      "cause_summary": "The test encountered a timeout while executing the `settle_both_ways` function. The `transfer` function was called twice, but the second call did not complete within the specified timeout of 15 seconds.",
       "suspected_location": "sut/transfer.py:26",
       "evidence": [
         "def settle_both_ways(a, b, 10):",
-        "    t1.join()"
+        "    t1 = Thread(target=transfer_a_to_b, args=(a, b, 10))",
+        "    t1.start()"
       ],
       "repro_steps": [
         "저장소를 커밋 `2935042`로 받는다.",
@@ -123,17 +124,17 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.66,
+      "latency_sec": 3.23,
       "prompt_tokens": 2361,
-      "evidence_grounded": 1,
+      "evidence_grounded": 0,
       "location_hit": true,
       "cause_in_log": true
     },
     {
       "case_id": "D5-r01",
       "model": "qwen2.5:1.5b",
-      "title": "Connection Refused Error in Client Status Service",
-      "cause_summary": "The client's attempt to connect to the status service failed due to a connection refused error.",
+      "title": "Connection Refused Error in Status Service Test",
+      "cause_summary": "The test encountered a ConnectionRefusedError when attempting to connect to the status service at 127.0.0.1:8081. This indicates that the service is not listening on the expected port or the connection is being refused.",
       "suspected_location": "sut/client.py:12",
       "evidence": [
         "INFO     sut.client:client.py:12 connecting to status service 127.0.0.1:8081",
@@ -152,8 +153,66 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.7,
+      "latency_sec": 4.56,
       "prompt_tokens": 2200,
+      "evidence_grounded": 2,
+      "location_hit": true,
+      "cause_in_log": true
+    },
+    {
+      "case_id": "D6-r01",
+      "model": "qwen2.5:1.5b",
+      "title": "无法找到文件 '2026-12-24.json'",
+      "cause_summary": "测试脚本尝试在 '/work/exports/2026/12/' 目录下查找 '2026-12-24.json' 文件，但该文件不存在。",
+      "suspected_location": "sut/exporter.py:11",
+      "evidence": [
+        "def export_daily(stats: dict, day: str, work_dir: str = WORK_DIR) -> str:",
+        "    year, month, _ = day.split('-')",
+        "    path = os.path.join(work_dir, \"exports\", year, month, f\"{day}.json\")"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `d636429`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_exporter.py::test_export_daily_stats 60`",
+        "실제 결과: `FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.36,
+      "prompt_tokens": 1864,
+      "evidence_grounded": 2,
+      "location_hit": true,
+      "cause_in_log": true
+    },
+    {
+      "case_id": "D7-r01",
+      "model": "qwen2.5:1.5b",
+      "title": "RecursionError: maximum recursion depth exceeded",
+      "cause_summary": "The test encountered a RecursionError due to an infinite recursion in the `resolve` function.",
+      "suspected_location": "sut/config_loader.py:14",
+      "evidence": [
+        "def test_resolve_base_config():\n>       conf = resolve(\"base\")\n",
+        "sut/config_loader.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n",
+        "sut/config_loader.py:14: in resolve\n    merged.update(resolve(inc, configs))\n"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `d636429`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_config_loader.py::test_resolve_base_config 60`",
+        "실제 결과: `RecursionError: maximum recursion depth exceeded` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.38,
+      "prompt_tokens": 1750,
       "evidence_grounded": 2,
       "location_hit": true,
       "cause_in_log": true

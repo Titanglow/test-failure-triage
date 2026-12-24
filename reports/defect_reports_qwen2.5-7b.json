@@ -1,16 +1,16 @@
 {
   "summary": {
-    "cases": 5,
+    "cases": 7,
     "llm_error": 0,
-    "visible_total": 3,
-    "visible_hit": 3,
+    "visible_total": 5,
+    "visible_hit": 5,
     "hidden_total": 2,
     "hidden_unknown": 0,
-    "evidence_total": 15,
-    "evidence_grounded": 15,
-    "location_hit": 4,
-    "location_total": 5,
-    "avg_latency_sec": 4.6
+    "evidence_total": 19,
+    "evidence_grounded": 16,
+    "location_hit": 6,
+    "location_total": 7,
+    "avg_latency_sec": 15.1
   },
   "reports": [
     {
@@ -36,7 +36,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 6.41,
+      "latency_sec": 19.66,
       "prompt_tokens": 1813,
       "evidence_grounded": 3,
       "location_hit": true,
@@ -46,12 +46,11 @@
       "case_id": "D2-r01",
       "model": "qwen2.5:7b",
       "title": "checksum.py: packet_checksum 함수에서 발생한 segmentation fault",
-      "cause_summary": "packet_checksum 함수에서 발생한 segmentation fault는 인수 처리 또는 메모리 관리 문제로 인한 것으로 추정됩니다. 함수 내부에서 잘못된 인덱스 접근이나 메모리 할당 오류가 발생할 수 있습니다.",
+      "cause_summary": "packet_checksum 함수에서 발생한 segmentation fault는 likely 인덱스 오버플로우 또는 배열 범위 초과로 인한 것으로 추정됩니다. 함수 내에서 배열이나 문자열을 처리하는 과정에서 잘못된 인덱스가 사용되었을 가능성이 있습니다.",
       "suspected_location": "sut/checksum.py:packet_checksum",
       "evidence": [
         "  File \"/app/sut/checksum.py\", line 16 in packet_checksum",
-        "  File \"/app/scenarios/tests/test_checksum.py\", line 5 in test_checksum_empty_payload",
-        "  File \"/usr/local/lib/python3.12/site-packages/_pytest/python.py\", line 159 in pytest_pyfunc_call"
+        "  File \"/app/scenarios/tests/test_checksum.py\", line 5 in test_checksum_empty_payload"
       ],
       "repro_steps": [
         "저장소를 커밋 `2935042`로 받는다.",
@@ -65,9 +64,9 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.73,
+      "latency_sec": 11.42,
       "prompt_tokens": 2494,
-      "evidence_grounded": 3,
+      "evidence_grounded": 2,
       "location_hit": true,
       "cause_in_log": true
     },
@@ -75,7 +74,7 @@
       "case_id": "D3-r01",
       "model": "qwen2.5:7b",
       "title": "test_bulk_load_respects_capacity 실패: 메모리 초과로 인한 테스트 중단",
-      "cause_summary": "테스트에서 데이터를 대량으로 로드하면서 메모리 사용량이 캐시 용량을 초과하여 메모리 제한이 발생하여 테스트가 중단되었습니다.",
+      "cause_summary": "테스트에서 데이터를 대량으로 로드하면서 메모리 사용량이 캐시 용량을 초과하여 메모리 제한이 발생했으며, 이로 인해 테스트가 중단되었습니다.",
       "suspected_location": "scenarios/tests/test_cache.py:bar",
       "evidence": [
         "[cache] inserted=1000 size=1000 capacity=1000 rss_mb=95",
@@ -95,7 +94,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.92,
+      "latency_sec": 16.73,
       "prompt_tokens": 1627,
       "evidence_grounded": 3,
       "location_hit": false,
@@ -104,13 +103,13 @@
     {
       "case_id": "D4-r01",
       "model": "qwen2.5:7b",
-      "title": "Timeout 발생: transfer-a-to-b 스레드가 15초 내에 종료되지 않음",
-      "cause_summary": "test_settle_both_ways_keeps_total 테스트에서 transfer-a-to-b 스레드가 15초 내에 정상적으로 종료되지 않아 Timeout 예외가 발생했습니다. 이는 스레드가 예상보다 더 오래 실행되었거나, lock이 정상적으로 해제되지 않았을 가능성이 있습니다.",
-      "suspected_location": "sut/transfer.py:26",
+      "title": "Timeout 발생: transfer-a-to-b 스레드가 15초 내에 종료되지 않음 (transfer.py:16)",
+      "cause_summary": "스레드 transfer-a-to-b가 15초 내에 정상적으로 종료되지 않아 Timeout 예외가 발생했습니다. 이는 transfer.py 파일의 16행에서 lock을 획득하지 못한 것으로 추정됩니다.",
+      "suspected_location": "sut/transfer.py:16",
       "evidence": [
-        "scenarios/tests/test_transfer.py:6: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsut/transfer.py:26: in settle_both_ways\n    t1.join()",
-        "Failed: Timeout >15.0s",
-        "scenarios/tests/test_transfer.py:6: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsut/transfer.py:26: in settle_both_ways\n    t1.join()"
+        "  File \"/app/sut/transfer.py\", line 16, in transfer\n    with dst.lock:",
+        "  File \"/usr/local/lib/python3.12/threading.py\", line 1149, in join\n    self._wait_for_tstate_lock()",
+        "E           Failed: Timeout >15.0s"
       ],
       "repro_steps": [
         "저장소를 커밋 `2935042`로 받는다.",
@@ -124,9 +123,9 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.78,
+      "latency_sec": 19.31,
       "prompt_tokens": 2361,
-      "evidence_grounded": 3,
+      "evidence_grounded": 2,
       "location_hit": true,
       "cause_in_log": true
     },
@@ -153,9 +152,66 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.33,
+      "latency_sec": 22.47,
       "prompt_tokens": 2200,
       "evidence_grounded": 3,
+      "location_hit": true,
+      "cause_in_log": true
+    },
+    {
+      "case_id": "D6-r01",
+      "model": "qwen2.5:7b",
+      "title": "export_daily_stats 실패: '/work/exports/2026/12/2026-12-24.json' 파일 없음",
+      "cause_summary": "export_daily 함수에서 지정된 경로에 파일이 존재하지 않아 FileNotFoundError가 발생했습니다. 함수는 '2026-12-24' 날짜에 대한 통계를 export_daily_stats 함수에서 처리하려고 시도했으나, 해당 경로에 파일이 없어 예외가 발생했습니다.",
+      "suspected_location": "sut/exporter.py:export_daily",
+      "evidence": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'",
+        "path = os.path.join(work_dir, 'exports', year, month, f'{day}.json')",
+        "with open(path, 'w', encoding='utf-8') as f:"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `d636429`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_exporter.py::test_export_daily_stats 60`",
+        "실제 결과: `FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 11.66,
+      "prompt_tokens": 1864,
+      "evidence_grounded": 1,
+      "location_hit": true,
+      "cause_in_log": true
+    },
+    {
+      "case_id": "D7-r01",
+      "model": "qwen2.5:7b",
+      "title": "RecursionError 발생: config_loader.py의 resolve 함수에서 최대 재귀 깊이 초과",
+      "cause_summary": "resolve 함수가 재귀적으로 호출되면서 최대 재귀 깊이를 초과하여 RecursionError가 발생했습니다. 이는 resolve 함수 내에서 재귀 호출이 무한히 반복되는 구조가 있는 것으로 추정됩니다.",
+      "suspected_location": "sut/config_loader.py:resolve",
+      "evidence": [
+        "sut/config_loader.py:14: in resolve\n    merged.update(resolve(inc, configs))",
+        "E   RecursionError: maximum recursion depth exceeded"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `d636429`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_config_loader.py::test_resolve_base_config 60`",
+        "실제 결과: `RecursionError: maximum recursion depth exceeded` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.22,
+      "prompt_tokens": 1750,
+      "evidence_grounded": 2,
       "location_hit": true,
       "cause_in_log": true
     }

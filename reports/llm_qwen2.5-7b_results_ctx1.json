@@ -1,36 +1,36 @@
 {
   "summary": {
     "overall": [
-      8,
-      13
+      15,
+      19
     ],
     "per_class": {
       "product_defect": [
-        3,
-        5
+        5,
+        7
       ],
       "environment": [
-        3,
-        5
+        6,
+        7
       ],
       "flaky": [
-        2,
-        3
+        4,
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        5,
-        5
+        7,
+        7
       ],
       "ambiguous": [
-        3,
-        8
+        8,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
-        "product_defect": 3,
+        "product_defect": 5,
         "environment": 2,
         "flaky": 0,
         "unknown": 0,
@@ -38,15 +38,15 @@
       },
       "environment": {
         "product_defect": 1,
-        "environment": 3,
-        "flaky": 1,
+        "environment": 6,
+        "flaky": 0,
         "unknown": 0,
         "llm_error": 0
       },
       "flaky": {
         "product_defect": 1,
         "environment": 0,
-        "flaky": 2,
+        "flaky": 4,
         "unknown": 0,
         "llm_error": 0
       }
@@ -64,7 +64,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 12.11,
+      "latency_sec": 15.41,
       "prompt_chars": 4628,
       "prompt_tokens": 1995,
       "warnings": [],
@@ -103,7 +103,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.08,
+      "latency_sec": 3.16,
       "prompt_chars": 6590,
       "prompt_tokens": 2676,
       "warnings": [],
@@ -142,7 +142,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.42,
+      "latency_sec": 26.75,
       "prompt_chars": 3642,
       "prompt_tokens": 1809,
       "warnings": [],
@@ -181,7 +181,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 13.2,
+      "latency_sec": 3.86,
       "prompt_chars": 6471,
       "prompt_tokens": 2543,
       "warnings": [],
@@ -220,7 +220,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 10.14,
+      "latency_sec": 25.08,
       "prompt_chars": 6443,
       "prompt_tokens": 2382,
       "warnings": [],
@@ -249,17 +249,94 @@
       }
     },
     {
-      "case_id": "F1-r03",
-      "label": "flaky",
-      "reason": "같은 조건에서 다시 실행했을 때 통과했으며, 테스트는 시간 제한 내에서 실패한 것으로 보아 타이밍이나 비결정성 문제의 징후가 있다.",
+      "case_id": "D6-r01",
+      "label": "product_defect",
+      "reason": "코드에서 정해진 경로가 존재하지 않아 FileNotFoundError가 발생하고, 재실행에서도 동일한 문제가 발생하여 제품 코드의 결함으로 보임.",
       "evidence": [
-        "AssertionError: job not finished after fixed 0.15s sleep",
-        "E       assert False",
-        "E        +  where False = <sut.async_job.AsyncJob object at 0x75d3ed1a8200>.done"
+        "FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'",
+        "path = os.path.join(work_dir, \"exports\", year, month, f\"{day}.json\")",
+        "with open(path, \"w\", encoding=\"utf-8\") as f:"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.41,
+      "latency_sec": 3.78,
+      "prompt_chars": 4729,
+      "prompt_tokens": 2046,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "product_defect",
+      "reason": "RecursionError: maximum recursion depth exceeded. This indicates that the code is entering an infinite recursion loop, which is a defect in the product code.",
+      "evidence": [
+        "scenarios/tests/test_config_loader.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsut/config_loader.py:14: in resolve\n    merged.update(resolve(inc, configs))",
+        "E   RecursionError: maximum recursion depth exceeded"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 28.17,
+      "prompt_chars": 4610,
+      "prompt_tokens": 1932,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "flaky",
+      "reason": "같은 조건에서 다시 실행했을 때 통과했기 때문에 비결정성 문제로 추정된다.",
+      "evidence": [
+        "AssertionError: job not finished after fixed 0.15s sleep",
+        "assert job.done, \"job not finished after fixed 0.15s sleep\"",
+        "E       assert False"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.08,
       "prompt_chars": 4476,
       "prompt_tokens": 1923,
       "warnings": [],
@@ -298,7 +375,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 10.49,
+      "latency_sec": 18.88,
       "prompt_chars": 4585,
       "prompt_tokens": 1955,
       "warnings": [],
@@ -329,15 +406,15 @@
     {
       "case_id": "F3-r01",
       "label": "product_defect",
-      "reason": "AssertionError 발생은 테스트 코드의 기대값과 실제값이 일치하지 않음을 나타내며, 이는 제품 코드의 결함을 의미합니다. 재실행에서도 동일한 실패가 발생했으므로 환경 문제나 비결정성은 배제할 수 있습니다.",
+      "reason": "테스트 코드에서 설정된 timeout_sec 값이 5로 설정되어 있어, 30과 일치하지 않아 AssertionError가 발생한다.",
       "evidence": [
         "AssertionError: assert 5 == 30",
         "5 = <function get at 0x70fc72139bc0>('timeout_sec')",
-        "where <function get at 0x70fc72139bc0> = settings.get"
+        "where 5 = <function get at 0x70fc72139bc0>('timeout_sec')"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 14.91,
+      "latency_sec": 3.28,
       "prompt_chars": 4513,
       "prompt_tokens": 1934,
       "warnings": [],
@@ -366,6 +443,84 @@
       }
     },
     {
+      "case_id": "F4-r01",
+      "label": "flaky",
+      "reason": "同样的测试在相同的条件下重新运行一次通过了，这表明结果是不可预测的，可能是由于非确定性因素引起的。",
+      "evidence": [
+        "scenarios/tests/test_tags.py::test_normalize_tags_removes_duplicates FAILED",
+        "=========================== short test summary info ============================\nFAILED scenarios/tests/test_tags.py::test_normalize_tags_removes_duplicates",
+        "============================== 1 failed in 0.03s ==============================="
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 18.31,
+      "prompt_chars": 4610,
+      "prompt_tokens": 1917,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "flaky",
+      "reason": "테스트는 같은 조건에서 다시 실행했을 때 통과했으며, 실패 메시지에서 순서가 다르게 출력된 것을 확인할 수 있다.",
+      "evidence": [
+        "AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']",
+        "At index 0 diff: 'dut-b:ok' != 'dut-a:ok'",
+        "Full diff: [\n+     'dut-b:ok',\n      'dut-a:ok',\n-     'dut-b:ok',\n]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 33.16,
+      "prompt_chars": 4610,
+      "prompt_tokens": 1997,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
       "case_id": "V1-r01",
       "label": "environment",
       "reason": "실패는 'socket.gaierror: [Errno -3] Temporary failure in name resolution'라는 메시지로 보아, 네트워크 문제로 인한 것으로 보입니다. 같은 조건에서 다시 실행했을 때도 실패가 발생했으므로, 이는 실행 환경 문제로 분류됩니다.",
@@ -376,7 +531,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.02,
+      "latency_sec": 24.7,
       "prompt_chars": 5667,
       "prompt_tokens": 2209,
       "warnings": [],
@@ -415,7 +570,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 11.44,
+      "latency_sec": 44.78,
       "prompt_chars": 4672,
       "prompt_tokens": 1965,
       "warnings": [],
@@ -454,7 +609,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 12.72,
+      "latency_sec": 21.17,
       "prompt_chars": 3640,
       "prompt_tokens": 1801,
       "warnings": [],
@@ -485,7 +640,7 @@
     {
       "case_id": "V4-r01",
       "label": "product_defect",
-      "reason": "Segmentation fault error occurs consistently in the same test case, indicating a defect in the product code.",
+      "reason": "Segmentation fault 발생은 일반적으로 코드의 결함 때문이며, 재실행에서도 동일한 결과가 나왔습니다.",
       "evidence": [
         "File \"/app/sut/tree.py\", line 13 in config_tree_depth",
         "File \"/app/scenarios/tests/test_tree.py\", line 5 in test_config_tree_depth",
@@ -493,7 +648,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 9.34,
+      "latency_sec": 3.22,
       "prompt_chars": 6556,
       "prompt_tokens": 2685,
       "warnings": [],
@@ -523,16 +678,16 @@
     },
     {
       "case_id": "V5-r01",
-      "label": "flaky",
-      "reason": "테스트는 동일한 코드와 환경에서 실행했음에도 불구하고 타임아웃이 발생했습니다. 이는 타이밍이나 스레드 경합 등의 비결정성 요인 때문일 가능성이 높습니다.",
+      "label": "environment",
+      "reason": "테스트는 20초 초과로 실패했지만, 재실행 시에도 동일한 결과가 나타나므로 환경 문제로 추정된다. 특히 메모리 사용량이 증가한 것을 확인할 수 있다.",
       "evidence": [
-        "FAILED scenarios/tests/test_digest.py::test_digest_all_blocks - Failed: Timeout >20.0s",
-        "usage_usec 2258349 | user_usec 2204670 | system_usec 53678 | nice_usec 0 | nr_periods 225 | nr_throttled 225 | throttled_usec 20158594 | nr_bursts 0 | burst_usec 0",
-        "cpu.max: 10000 100000"
+        "cgroup] memory.peak: 31715328",
+        "MemTotal:       15902588 kB\nMemAvailable:   14557660 kB",
+        "FAILED scenarios/tests/test_digest.py::test_digest_all_blocks - Failed: Timeo..."
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.88,
+      "latency_sec": 31.2,
       "prompt_chars": 5021,
       "prompt_tokens": 2227,
       "warnings": [],
@@ -554,7 +709,84 @@
       ],
       "model": "qwen2.5:7b",
       "truth": "environment",
-      "pred": "flaky",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "실패 메시지에서 'Read-only file system' 오류가 발생하고, 재실행 시에도 동일한 오류가 발생하여 환경 설정 문제로 추정된다.",
+      "evidence": [
+        "OSError: [Errno 30] Read-only file system: '/work/cache'",
+        "OSError: [Errno 30] Read-only file system: '/work/cache'"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.19,
+      "prompt_chars": 4539,
+      "prompt_tokens": 1975,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "environment",
+      "reason": "OOM killer triggered due to memory usage, as evidenced by the increased memory usage and the presence of a `BrokenBarrierError` which is related to thread management in Python.",
+      "evidence": [
+        "cgroup] memory.peak: 35807232",
+        "[pytest] exit_code=1 elapsed_sec=10.25",
+        "threading.BrokenBarrierError"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 19.59,
+      "prompt_chars": 13125,
+      "prompt_tokens": 4596,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "environment",
+      "pred": "environment",
       "difficulty": "ambiguous",
       "context": {
         "retry": "failed"

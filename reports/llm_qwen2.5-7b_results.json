@@ -1,36 +1,36 @@
 {
   "summary": {
     "overall": [
-      7,
-      13
+      10,
+      19
     ],
     "per_class": {
       "product_defect": [
-        3,
-        5
+        5,
+        7
       ],
       "environment": [
-        3,
-        5
+        4,
+        7
       ],
       "flaky": [
         1,
-        3
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        4,
-        5
+        6,
+        7
       ],
       "ambiguous": [
-        3,
-        8
+        4,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
-        "product_defect": 3,
+        "product_defect": 5,
         "environment": 1,
         "flaky": 1,
         "unknown": 0,
@@ -38,13 +38,13 @@
       },
       "environment": {
         "product_defect": 1,
-        "environment": 3,
-        "flaky": 1,
+        "environment": 4,
+        "flaky": 2,
         "unknown": 0,
         "llm_error": 0
       },
       "flaky": {
-        "product_defect": 2,
+        "product_defect": 4,
         "environment": 0,
         "flaky": 1,
         "unknown": 0,
@@ -64,7 +64,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.7,
+      "latency_sec": 36.72,
       "prompt_chars": 4489,
       "prompt_tokens": 1898,
       "warnings": [],
@@ -100,7 +100,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.19,
+      "latency_sec": 8.48,
       "prompt_chars": 6451,
       "prompt_tokens": 2579,
       "warnings": [],
@@ -136,7 +136,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.17,
+      "latency_sec": 13.38,
       "prompt_chars": 3503,
       "prompt_tokens": 1712,
       "warnings": [],
@@ -172,7 +172,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.39,
+      "latency_sec": 109.94,
       "prompt_chars": 6332,
       "prompt_tokens": 2446,
       "warnings": [],
@@ -208,7 +208,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.61,
+      "latency_sec": 26.47,
       "prompt_chars": 6304,
       "prompt_tokens": 2285,
       "warnings": [],
@@ -234,6 +234,78 @@
       "difficulty": "ambiguous"
     },
     {
+      "case_id": "D6-r01",
+      "label": "product_defect",
+      "reason": "코드에서 지정된 경로가 실제로 존재하지 않아 FileNotFoundError가 발생했습니다.",
+      "evidence": [
+        "FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'",
+        "path = os.path.join(work_dir, \"exports\", year, month, f\"{day}.json\")",
+        "scenarios/tests/test_exporter.py:11: FileNotFoundError"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.34,
+      "prompt_chars": 4590,
+      "prompt_tokens": 1949,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "product_defect",
+      "reason": "RecursionError: maximum recursion depth exceeded. This indicates a logical error in the code that causes infinite recursion.",
+      "evidence": [
+        "E   RecursionError: maximum recursion depth exceeded",
+        "sut/config_loader.py:14: in resolve\n    merged.update(resolve(inc, configs))",
+        "sut/config_loader.py:14: in resolve\n    merged.update(resolve(inc, configs))"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 24.95,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1835,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy"
+    },
+    {
       "case_id": "F1-r03",
       "label": "product_defect",
       "reason": "AssertionError 발생은 코드의 결함을 나타냅니다. job.done이 False인 이유는 AsyncJob 클래스의 구현이 잘못되었거나 sleep 시간이 충분하지 않아 job이 완료되지 않았습니다.",
@@ -244,7 +316,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.53,
+      "latency_sec": 3.36,
       "prompt_chars": 4337,
       "prompt_tokens": 1826,
       "warnings": [],
@@ -280,7 +352,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.33,
+      "latency_sec": 28.66,
       "prompt_chars": 4446,
       "prompt_tokens": 1858,
       "warnings": [],
@@ -316,7 +388,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.41,
+      "latency_sec": 3.33,
       "prompt_chars": 4374,
       "prompt_tokens": 1837,
       "warnings": [],
@@ -326,6 +398,78 @@
           "strategy": "none",
           "original_chars": 1484,
           "kept_chars": 1484,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "F4-r01",
+      "label": "product_defect",
+      "reason": "AssertionError 발생은 테스트 코드의 기대값과 실제값이 일치하지 않음을 나타내며, 이는 제품 코드의 결함 때문입니다.",
+      "evidence": [
+        "AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']",
+        "At index 0 diff: 'kernel' != 'linux'",
+        "Full diff: [ + 'kernel', 'linux', - 'kernel', ]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 17.91,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1820,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "product_defect",
+      "reason": "AssertionError 발생은 코드의 결함을 나타냅니다. 'dut-b:ok'와 'dut-a:ok'의 순서가 다르게 출력되어 있습니다.",
+      "evidence": [
+        "AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']",
+        "At index 0 diff: 'dut-b:ok' != 'dut-a:ok'",
+        "Full diff: [\n+     'dut-b:ok',\n      'dut-a:ok',\n-     'dut-b:ok',\n]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.61,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1900,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
           "truncated": false
         },
         {
@@ -352,7 +496,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.64,
+      "latency_sec": 18.66,
       "prompt_chars": 5528,
       "prompt_tokens": 2112,
       "warnings": [],
@@ -387,7 +531,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.25,
+      "latency_sec": 3.14,
       "prompt_chars": 4533,
       "prompt_tokens": 1868,
       "warnings": [],
@@ -423,7 +567,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.26,
+      "latency_sec": 26.45,
       "prompt_chars": 3501,
       "prompt_tokens": 1704,
       "warnings": [],
@@ -459,7 +603,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.33,
+      "latency_sec": 3.25,
       "prompt_chars": 6417,
       "prompt_tokens": 2588,
       "warnings": [],
@@ -487,15 +631,15 @@
     {
       "case_id": "V5-r01",
       "label": "flaky",
-      "reason": "测试超时20秒，但未达到oom或内存限制，且多次运行时结果不一致，表明可能是由于计算密集型任务导致的执行时间波动。",
+      "reason": "测试在不同运行中表现不一致，有时在20秒内完成，有时超时。这表明存在非确定性因素，如计算密集型任务的执行时间。",
       "evidence": [
         "FAILED scenarios/tests/test_digest.py::test_digest_all_blocks - Failed: Timeout >20.0s",
-        "digest] block 12/20 done elapsed=19.2s",
-        "digest] block 13/20 done elapsed=20.8s"
+        "digg] block 12/20 done elapsed=19.2s",
+        "digg] block 13/20 done elapsed=20.8s"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.44,
+      "latency_sec": 26.12,
       "prompt_chars": 4882,
       "prompt_tokens": 2130,
       "warnings": [],
@@ -512,6 +656,78 @@
           "strategy": "none",
           "original_chars": 1926,
           "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "environment",
+      "pred": "flaky",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "실패 메시지에서 'Read-only file system' 오류가 발생했으며, 이는 '/work/cache' 디렉토리가 읽기 전용으로 설정되어 있는 것으로 보입니다.",
+      "evidence": [
+        "OSError: [Errno 30] Read-only file system: '/work/cache'",
+        "cgroup] memory.max: max",
+        "[cgroup] cpu.max: max 100000"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.3,
+      "prompt_chars": 4400,
+      "prompt_tokens": 1878,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:7b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "flaky",
+      "reason": "실패는 `BrokenBarrierError`로 인해 발생했으며, 이는 스레드 경합이나 비결정성과 관련이 있을 수 있습니다.",
+      "evidence": [
+        "Exception in thread Thread-1 (work):\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/threading.py\", line 1075, in _bootstrap_inner\n    self.run()\n  File \"/app/sut/worker_pool.py\", line 11, in work\n    self._target(*self._args, **self._kwargs)\n  File \"/usr/local/lib/python3.12/threading.py\", line 1012, in run\n    barrier.wait()\nthreading.BrokenBarrierError",
+        "Exception in thread Thread-2 (work):\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/threading.py\", line 1075, in _bootstrap_inner\n    self.run()\n  File \"/app/sut/worker_pool.py\", line 11, in work\n    self._target(*self._args, **self._kwargs)\n  File \"/usr/local/lib/python3.12/threading.py\", line 1012, in run\n    barrier.wait()\nthreading.BrokenBarrierError",
+        "Exception in thread Thread-5 (work):\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/threading.py\", line 1075, in _bootstrap_inner\n    self.run()\n  File \"/app/sut/worker_pool.py\", line 11, in work\n    self._target(*self._args, **self._kwargs)\n  File \"/usr/local/lib/python3.12/threading.py\", line 1012, in run\n    barrier.wait()\nthreading.BrokenBarrierError"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 33.59,
+      "prompt_chars": 12986,
+      "prompt_tokens": 4499,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
           "truncated": false
         }
       ],

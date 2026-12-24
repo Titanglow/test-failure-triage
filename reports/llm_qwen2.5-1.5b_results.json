@@ -1,44 +1,44 @@
 {
   "summary": {
     "overall": [
-      5,
-      13
+      9,
+      19
     ],
     "per_class": {
       "product_defect": [
         0,
-        5
+        7
       ],
       "environment": [
-        4,
-        5
+        6,
+        7
       ],
       "flaky": [
-        1,
-        3
+        3,
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        3,
-        5
+        4,
+        7
       ],
       "ambiguous": [
-        2,
-        8
+        5,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
         "product_defect": 0,
-        "environment": 2,
+        "environment": 4,
         "flaky": 2,
         "unknown": 0,
         "llm_error": 1
       },
       "environment": {
         "product_defect": 0,
-        "environment": 4,
+        "environment": 6,
         "flaky": 1,
         "unknown": 0,
         "llm_error": 0
@@ -46,7 +46,7 @@
       "flaky": {
         "product_defect": 0,
         "environment": 2,
-        "flaky": 1,
+        "flaky": 3,
         "unknown": 0,
         "llm_error": 0
       }
@@ -64,7 +64,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.27,
+      "latency_sec": 4.06,
       "prompt_chars": 4489,
       "prompt_tokens": 1898,
       "warnings": [],
@@ -100,7 +100,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.44,
+      "latency_sec": 2.86,
       "prompt_chars": 6451,
       "prompt_tokens": 2579,
       "warnings": [],
@@ -132,7 +132,7 @@
       "evidence": [],
       "error": "ValueError: 응답 상한(num_predict=1024) 도달로 잘림 (2016자)",
       "attempts": 3,
-      "latency_sec": 17.59,
+      "latency_sec": 36.23,
       "prompt_chars": 3503,
       "prompt_tokens": null,
       "warnings": [],
@@ -168,7 +168,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.58,
+      "latency_sec": 4.28,
       "prompt_chars": 6332,
       "prompt_tokens": 2446,
       "warnings": [],
@@ -204,7 +204,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.41,
+      "latency_sec": 3.26,
       "prompt_chars": 6304,
       "prompt_tokens": 2285,
       "warnings": [],
@@ -230,6 +230,76 @@
       "difficulty": "ambiguous"
     },
     {
+      "case_id": "D6-r01",
+      "label": "environment",
+      "reason": "실행 환경에서 파일이 존재하지 않는 경로를 사용하여 테스트가 실패했습니다.",
+      "evidence": [
+        "path = export_daily({"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.44,
+      "prompt_chars": 4590,
+      "prompt_tokens": 1949,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "environment",
+      "reason": "메모리 제한이 설정되어 있어, 메모리 사용량이 초과하여 RecursionError가 발생했습니다.",
+      "evidence": [
+        "system.log: [ulimit] stack: soft=8388608 hard=unlimited",
+        "system.log: [ulimit] nofile: soft=1048576 hard=1048576",
+        "system.log: [ulimit] as: soft=unlimited hard=unlimited"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.41,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1835,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "product_defect",
+      "pred": "environment",
+      "difficulty": "easy"
+    },
+    {
       "case_id": "F1-r03",
       "label": "flaky",
       "reason": "The test is failing intermittently, as evidenced by the OOM (Out of Memory) error in the system.log. This suggests that the test is failing due to timing issues or race conditions, which are common causes of flaky tests.",
@@ -240,7 +310,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.56,
+      "latency_sec": 4.39,
       "prompt_chars": 4337,
       "prompt_tokens": 1826,
       "warnings": [],
@@ -276,7 +346,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.58,
+      "latency_sec": 3.83,
       "prompt_chars": 4446,
       "prompt_tokens": 1858,
       "warnings": [],
@@ -312,7 +382,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.56,
+      "latency_sec": 4.16,
       "prompt_chars": 4374,
       "prompt_tokens": 1837,
       "warnings": [],
@@ -338,6 +408,78 @@
       "difficulty": "ambiguous"
     },
     {
+      "case_id": "F4-r01",
+      "label": "flaky",
+      "reason": "The test is failing due to a flaky condition. The assertion is failing at index 0, indicating that the order of the tags is not consistent across runs. This is likely due to a timing issue or race condition in the test setup.",
+      "evidence": [
+        "AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']",
+        "At index 0 diff: 'kernel' != 'linux'",
+        "Full diff: [\n  +     'kernel',\n  -     'kernel',\n]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.53,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1820,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "flaky",
+      "reason": "이전에 실패한 테스트와 동일한 입력과 환경에서 동일한 결과를 보여주므로, 이는 동일한 입력과 동일한 환경에서 동일한 결과를 보여주는 flaky 테스트입니다.",
+      "evidence": [
+        "scenarios/tests/test_collector.py::test_collect_two_devices FAILED",
+        "scenarios/tests/test_collector.py:5: AssertionError",
+        "Full diff: ['dut-b:ok', 'dut-a:ok', 'dut-b:ok']"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.62,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1900,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous"
+    },
+    {
       "case_id": "V1-r01",
       "label": "environment",
       "reason": "메모리 사용량이 초과하여 OOM 오류 발생",
@@ -348,7 +490,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.58,
+      "latency_sec": 4.22,
       "prompt_chars": 5528,
       "prompt_tokens": 2112,
       "warnings": [],
@@ -384,7 +526,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.39,
+      "latency_sec": 4.03,
       "prompt_chars": 4533,
       "prompt_tokens": 1868,
       "warnings": [],
@@ -420,7 +562,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.48,
+      "latency_sec": 4.22,
       "prompt_chars": 3501,
       "prompt_tokens": 1704,
       "warnings": [],
@@ -456,7 +598,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.52,
+      "latency_sec": 3.86,
       "prompt_chars": 6417,
       "prompt_tokens": 2588,
       "warnings": [],
@@ -492,7 +634,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 2.5,
+      "latency_sec": 4.38,
       "prompt_chars": 4882,
       "prompt_tokens": 2130,
       "warnings": [],
@@ -509,6 +651,78 @@
           "strategy": "none",
           "original_chars": 1926,
           "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "메모리 사용량이 초과하여 OOM 오류 발생",
+      "evidence": [
+        "system.log: [net] MemTotal:       15902592 kB",
+        "system.log: [net] MemAvailable:   14801476 kB",
+        "system.log: [net] interfaces=lo,eth0"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.06,
+      "prompt_chars": 4400,
+      "prompt_tokens": 1878,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen2.5:1.5b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "environment",
+      "reason": "메모리 사용량이 초과하여 OOM 오류 발생",
+      "evidence": [
+        "system.log: [mem] MemTotal:       15902592 kB",
+        "system.log: [mem] MemAvailable:   14756212 kB",
+        "system.log: [net] interfaces=lo,eth0"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.94,
+      "prompt_chars": 12986,
+      "prompt_tokens": 4499,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
           "truncated": false
         }
       ],
