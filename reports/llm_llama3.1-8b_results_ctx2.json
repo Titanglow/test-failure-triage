@@ -1,50 +1,50 @@
 {
   "summary": {
     "overall": [
-      8,
-      13
+      11,
+      19
     ],
     "per_class": {
       "product_defect": [
-        3,
-        5
+        5,
+        7
       ],
       "environment": [
-        4,
-        5
+        5,
+        7
       ],
       "flaky": [
         1,
-        3
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        5,
-        5
+        7,
+        7
       ],
       "ambiguous": [
-        3,
-        8
+        4,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
-        "product_defect": 3,
-        "environment": 2,
-        "flaky": 0,
+        "product_defect": 5,
+        "environment": 1,
+        "flaky": 1,
         "unknown": 0,
         "llm_error": 0
       },
       "environment": {
-        "product_defect": 1,
-        "environment": 4,
+        "product_defect": 2,
+        "environment": 5,
         "flaky": 0,
         "unknown": 0,
         "llm_error": 0
       },
       "flaky": {
-        "product_defect": 2,
+        "product_defect": 4,
         "environment": 0,
         "flaky": 1,
         "unknown": 0,
@@ -56,7 +56,7 @@
     {
       "case_id": "D1-r01",
       "label": "product_defect",
-      "reason": "테스트 대상 코드의 parse_ranges 함수가 정상적으로 작동하지 않아 AssertionError가 발생했습니다.",
+      "reason": "테스트 대상 코드의 parse_ranges 함수가 1-5,8를 포함하는 범위에서 5를 포함하지 않는 결과를 반환하는 것으로 보인다.",
       "evidence": [
         "E       AssertionError: assert [1, 2, 3, 4, 8] == [1, 2, 3, 4, 5, 8]",
         "E         At index 4 diff: 8 != 5",
@@ -64,7 +64,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.42,
+      "latency_sec": 7.86,
       "prompt_chars": 4678,
       "prompt_tokens": 1730,
       "warnings": [],
@@ -104,7 +104,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.38,
+      "latency_sec": 3.42,
       "prompt_chars": 6640,
       "prompt_tokens": 2303,
       "warnings": [],
@@ -144,7 +144,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.72,
+      "latency_sec": 3.75,
       "prompt_chars": 3692,
       "prompt_tokens": 1499,
       "warnings": [],
@@ -175,16 +175,16 @@
     },
     {
       "case_id": "D4-r01",
-      "label": "environment",
-      "reason": "테스트 대상 코드의 설계가 환경 제약에 취약한 것으로 보인다. 메모리·CPU·디스크·네트워크·ulimit 제한을 모두 푼 환경에서도 실패하는 것은 환경 문제가 아닌 코드 문제를 나타낸다.",
+      "label": "flaky",
+      "reason": "같은 조건에서 같은 테스트를 다시 1회 실행: 실패, 메모리·CPU·디스크·네트워크·ulimit 제한을 모두 푼 환경에서 1회 실행: 실패",
       "evidence": [
         "Timeout >15.0s",
-        "self._wait_for_tstate_lock(self, block=True, timeout=-1):",
-        "if lock.acquire(block, timeout):"
+        "self._tstate_lock.acquire(block, timeout):",
+        "Failed: Timeout >15.0s"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.23,
+      "latency_sec": 3.36,
       "prompt_chars": 6521,
       "prompt_tokens": 2209,
       "warnings": [],
@@ -206,7 +206,7 @@
       ],
       "model": "llama3.1:8b",
       "truth": "product_defect",
-      "pred": "environment",
+      "pred": "flaky",
       "difficulty": "ambiguous",
       "context": {
         "retry": "failed",
@@ -224,7 +224,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.5,
+      "latency_sec": 3.64,
       "prompt_chars": 6493,
       "prompt_tokens": 2091,
       "warnings": [],
@@ -254,9 +254,89 @@
       }
     },
     {
+      "case_id": "D6-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 export_daily 함수에서 파일 경로를 생성하는 로직이 잘못되어 파일이 존재하지 않는 경로를 지정하여 FileNotFoundError가 발생한다.",
+      "evidence": [
+        "E       FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'",
+        "    def export_daily(stats: dict, day: str, work_dir: str = WORK_DIR) -> str:",
+        "    year, month, _ = day.split('-')"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.56,
+      "prompt_chars": 4779,
+      "prompt_tokens": 1755,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 RecursionError가 발생합니다. resolve 함수 내부에서 무한 반복이 발생하여 maximum recursion depth가 초과됩니다.",
+      "evidence": [
+        "E   RecursionError: maximum recursion depth exceeded",
+        "!!! Recursion detected (same locals & position)",
+        "sut/config_loader.py:14: in resolve"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.25,
+      "prompt_chars": 4660,
+      "prompt_tokens": 1662,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "failed"
+      }
+    },
+    {
       "case_id": "F1-r03",
       "label": "flaky",
-      "reason": "테스트 대상 코드의 비결정성으로 인해 같은 조건에서 같은 테스트를 다시 1회 실행했을 때 통과하는 것으로 보아, 원인은 비결정성인 것으로 추론된다.",
+      "reason": "테스트 대상 코드의 비결정성으로 인해 같은 조건에서 같은 테스트를 다시 1회 실행했을 때 통과하는 것으로 보아, 원인은 비결정성에 있다.",
       "evidence": [
         "E       AssertionError: job not finished after fixed 0.15s sleep",
         "E       assert False",
@@ -264,7 +344,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.33,
+      "latency_sec": 3.42,
       "prompt_chars": 4526,
       "prompt_tokens": 1648,
       "warnings": [],
@@ -304,7 +384,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.33,
+      "latency_sec": 3.55,
       "prompt_chars": 4635,
       "prompt_tokens": 1666,
       "warnings": [],
@@ -344,7 +424,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.45,
+      "latency_sec": 3.59,
       "prompt_chars": 4563,
       "prompt_tokens": 1649,
       "warnings": [],
@@ -374,6 +454,86 @@
       }
     },
     {
+      "case_id": "F4-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 normalize_tags 함수가 정상적으로 작동하지 않아 AssertionError가 발생했습니다.",
+      "evidence": [
+        "E       AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']",
+        "E         At index 0 diff: 'kernel' != 'linux'",
+        "E         Full diff: [...]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.19,
+      "prompt_chars": 4660,
+      "prompt_tokens": 1655,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 같은 입력이면 매번 실패한다. 고칠 곳은 제품 코드다.",
+      "evidence": [
+        "E       AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']",
+        "E         At index 0 diff: 'dut-b:ok' != 'dut-a:ok'",
+        "E         Full diff: [...]"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.47,
+      "prompt_chars": 4660,
+      "prompt_tokens": 1732,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed",
+        "unconstrained": "failed"
+      }
+    },
+    {
       "case_id": "V1-r01",
       "label": "environment",
       "reason": "Temporary failure in name resolution error occurs when the DNS server is not responding or the network is down. This error is not related to the product code, but rather to the environment.",
@@ -384,7 +544,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.34,
+      "latency_sec": 3.52,
       "prompt_chars": 5717,
       "prompt_tokens": 1938,
       "warnings": [],
@@ -424,7 +584,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.16,
+      "latency_sec": 3.38,
       "prompt_chars": 4722,
       "prompt_tokens": 1714,
       "warnings": [],
@@ -464,7 +624,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.42,
+      "latency_sec": 3.61,
       "prompt_chars": 3690,
       "prompt_tokens": 1507,
       "warnings": [],
@@ -504,7 +664,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.28,
+      "latency_sec": 3.56,
       "prompt_chars": 6606,
       "prompt_tokens": 2304,
       "warnings": [],
@@ -536,15 +696,15 @@
     {
       "case_id": "V5-r01",
       "label": "environment",
-      "reason": "메모리 제한이 걸려있어 테스트가 실패하는 것으로 보인다. 재실행 정보에서 메모리 제한을 풀었을 때 테스트가 통과한 것을 볼 수 있다.",
+      "reason": "메모리 제한이 있는 환경에서 테스트가 실패했으며, 메모리 제한을 풀어도 테스트가 통과하는 것을 확인할 수 있습니다.",
       "evidence": [
         "cgroup] memory.max: max",
         "cgroup] memory.peak: 31715328",
-        "cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0"
+        "FAILED scenarios/tests/test_digest.py::test_digest_all_blocks - Failed: Timeo..."
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 3.42,
+      "latency_sec": 3.36,
       "prompt_chars": 5071,
       "prompt_tokens": 1907,
       "warnings": [],
@@ -567,6 +727,86 @@
       "model": "llama3.1:8b",
       "truth": "environment",
       "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "테스트 대상 코드는 정상적이지만, '/work/cache' 디렉토리가 읽기 전용으로 설정되어 있기 때문에 오류가 발생합니다. 재실행 정보에서 같은 조건에서 같은 테스트를 다시 1회 실행했을 때 실패한 것을 볼 수 있습니다.",
+      "evidence": [
+        "OSError: [Errno 30] Read-only file system: '/work/cache'",
+        "os.makedirs(os.path.join(work_dir, \"cache\"), exist_ok=True)",
+        "name = '/work/cache', mode = 511, exist_ok = True"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.66,
+      "prompt_chars": 4589,
+      "prompt_tokens": 1700,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed",
+        "unconstrained": "passed"
+      }
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "product_defect",
+      "reason": "테스트 대상 코드의 결함으로 인해 RuntimeError: can't start new thread가 발생합니다. 같은 조건에서 다시 돌렸을 때 결과가 달라지지 않으며, 메모리·CPU·디스크·네트워크·ulimit 제한을 모두 푼 환경에서 통과하는 것을 볼 수 있습니다.",
+      "evidence": [
+        "RuntimeError: can't start new thread",
+        "self._target(*self._args, **self._kwargs)",
+        "barrier.wait()"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.91,
+      "prompt_chars": 13175,
+      "prompt_tokens": 4129,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
+          "truncated": false
+        }
+      ],
+      "model": "llama3.1:8b",
+      "truth": "environment",
+      "pred": "product_defect",
       "difficulty": "ambiguous",
       "context": {
         "retry": "failed",

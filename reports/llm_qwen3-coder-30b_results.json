@@ -1,52 +1,52 @@
 {
   "summary": {
     "overall": [
-      6,
-      13
+      12,
+      19
     ],
     "per_class": {
       "product_defect": [
-        3,
-        5
+        5,
+        7
       ],
       "environment": [
-        3,
-        5
+        6,
+        7
       ],
       "flaky": [
-        0,
-        3
+        1,
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        4,
-        5
+        6,
+        7
       ],
       "ambiguous": [
-        2,
-        8
+        6,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
-        "product_defect": 3,
+        "product_defect": 5,
         "environment": 2,
         "flaky": 0,
         "unknown": 0,
         "llm_error": 0
       },
       "environment": {
-        "product_defect": 2,
-        "environment": 3,
+        "product_defect": 1,
+        "environment": 6,
         "flaky": 0,
         "unknown": 0,
         "llm_error": 0
       },
       "flaky": {
-        "product_defect": 3,
+        "product_defect": 4,
         "environment": 0,
-        "flaky": 0,
+        "flaky": 1,
         "unknown": 0,
         "llm_error": 0
       }
@@ -64,7 +64,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 21.58,
+      "latency_sec": 18.02,
       "prompt_chars": 4489,
       "prompt_tokens": 1898,
       "warnings": [],
@@ -92,7 +92,7 @@
     {
       "case_id": "D2-r01",
       "label": "product_defect",
-      "reason": "테스트 실행 중 Segmentation fault가 발생했으며, 이는 제품 코드 내에서 메모리 접근 오류를 유발한 것으로 보임. 실행 환경은 문제 없이 설정되어 있고, 같은 테스트가 반복적으로 실패하므로 코드 결함으로 판단됨.",
+      "reason": "테스트 실행 중 Segmentation fault가 발생했으며, 이는 제품 코드 내부의 버그로 인한 것으로 보임. 같은 입력에 대해 반복적으로 실패하고, 환경 설정이나 리소스 제약이 문제가 되지 않음.",
       "evidence": [
         "Fatal Python error: Segmentation fault",
         "File \"/app/sut/checksum.py\", line 16 in packet_checksum",
@@ -100,7 +100,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.88,
+      "latency_sec": 21.23,
       "prompt_chars": 6451,
       "prompt_tokens": 2579,
       "warnings": [],
@@ -128,7 +128,7 @@
     {
       "case_id": "D3-r01",
       "label": "environment",
-      "reason": "테스트는 메모리 제한(cgroup memory.max: 268435456)을 초과하여 OOM(Out-Of-Memory)으로 인해 SIGKILL(signal 9)로 종료되었으며, 이는 실행 환경의 리소스 제약 때문입니다.",
+      "reason": "테스트는 메모리 제한(cgroup memory.max: 268435456)을 초과하여 OOM(Out of Memory)으로 인해 SIGKILL(signal 9)로 종료되었으며, 이는 실행 환경의 리소스 제약 때문입니다.",
       "evidence": [
         "[cgroup] memory.max: 268435456",
         "memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0",
@@ -136,7 +136,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.95,
+      "latency_sec": 21.8,
       "prompt_chars": 3503,
       "prompt_tokens": 1712,
       "warnings": [],
@@ -172,7 +172,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.83,
+      "latency_sec": 4.77,
       "prompt_chars": 6332,
       "prompt_tokens": 2446,
       "warnings": [],
@@ -200,7 +200,7 @@
     {
       "case_id": "D5-r01",
       "label": "environment",
-      "reason": "테스트는 정상적으로 실행되었지만, 서비스가 시작되지 않아 연결이 거부됨. 로그에 'status service listening on 127.0.0.1:8080'은 있지만, 테스트에서는 8081 포트로 연결 시도함. 환경 설정 문제로 보임.",
+      "reason": "테스트는 status_service를 설정한 후에 실행되었지만, 실제 연결 시도 시 포트 8081에서 연결이 거부되었다. 로그에 'status service listening on 127.0.0.1:8080'만 기록되어 있고, 테스트 코드는 8081 포트로 연결하려 하므로 환경 설정 오류가 원인으로 보임.",
       "evidence": [
         "INFO     status_service:test_client.py:18 status service listening on 127.0.0.1:8080",
         "INFO     sut.client:client.py:12 connecting to status service 127.0.0.1:8081",
@@ -208,7 +208,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.27,
+      "latency_sec": 23.26,
       "prompt_chars": 6304,
       "prompt_tokens": 2285,
       "warnings": [],
@@ -234,17 +234,89 @@
       "difficulty": "ambiguous"
     },
     {
-      "case_id": "F1-r03",
+      "case_id": "D6-r01",
       "label": "product_defect",
-      "reason": "테스트는 고정된 시간(0.15초) 동안 대기 후 job.done 상태를 확인하는데, 이 값이 False로 반환되어 실패했다. 이는 job의 실행 로직에 결함이 있어 실제 작업이 완료되지 않았음을 의미한다. 환경 설정이나 자원 제약이 없어 코드 자체 문제로 판단된다.",
+      "reason": "코드는 디렉터리를 생성하지 않고 파일을 직접 쓰려고 시도하여 FileNotFoundError가 발생했다. 테스트 환경이 아닌 제품 코드의 로직 결함이다.",
       "evidence": [
-        "assert job.done, \"job not finished after fixed 0.15s sleep\"",
-        "cgroup] memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0",
-        "[ulimit] stack: soft=8388608 hard=unlimited"
+        "stats = {'failed': 1, 'runs': 12}, day = '2026-12-24', work_dir = '/work'",
+        "def export_daily(stats: dict, day: str, work_dir: str = WORK_DIR) -> str:",
+        "with open(path, \"w\", encoding=\"utf-8\") as f:"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.08,
+      "latency_sec": 22.34,
+      "prompt_chars": 4590,
+      "prompt_tokens": 1949,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "product_defect",
+      "reason": "재귀 호출이 무한히 계속되어 스택 오버플로우가 발생했으며, 이는 코드 내부의 로직 결함으로 인한 것으로 보임. 실행 환경이 일관되게 유지되었고, 메모리나 CPU 제약이 아닌 코드 자체의 문제로 판단됨.",
+      "evidence": [
+        "E   RecursionError: maximum recursion depth exceeded",
+        "sut/config_loader.py:14: in resolve\n    merged.update(resolve(inc, configs))",
+        "[pytest] exit_code=1 elapsed_sec=0.19"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.5,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1835,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "F1-r03",
+      "label": "product_defect",
+      "reason": "테스트는 고정된 시간 동안 sleep 후 job.done 상태를 확인하는데, 이 값이 False로 반환되어 코드의 비동기 처리 로직에 결함이 있는 것으로 보임. 실행 환경은 문제 없음.",
+      "evidence": [
+        "assert job.done, \"job not finished after fixed 0.15s sleep\"",
+        "AsyncJob object at 0x75d3ed1a8200>.done",
+        "elapsed_sec=0.34"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 22.97,
       "prompt_chars": 4337,
       "prompt_tokens": 1826,
       "warnings": [],
@@ -272,15 +344,15 @@
     {
       "case_id": "F2-r01",
       "label": "product_defect",
-      "reason": "테스트는 병렬 스레드 환경에서 카운터가 올바르게 증가하지 않음을 보여주고 있으며, 실행 환경이 제한되지 않았고 메모리나 CPU 사용량도 문제가 없어 코드 결함으로 판단된다.",
+      "reason": "테스트는 병렬 스레드 환경에서 카운터가 올바르게 증가하지 않음을 보여주고 있으며, 메모리 사용량이나 환경 설정에 문제가 없어 코드 결함으로 판단된다.",
       "evidence": [
         "assert 1500 == 2000",
-        "memory.events: low 0 | high 0 | max 0 | oom 0 | oom_kill 0 | oom_group_kill 0",
-        "cpu.stat: usage_usec 228192 | user_usec 186703 | system_usec 41489"
+        "memory.peak: 32960512",
+        "exit_code=1 elapsed_sec=0.18"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.98,
+      "latency_sec": 4.27,
       "prompt_chars": 4446,
       "prompt_tokens": 1858,
       "warnings": [],
@@ -308,7 +380,7 @@
     {
       "case_id": "F3-r01",
       "label": "product_defect",
-      "reason": "테스트는 동일한 환경에서 실행되었지만, settings.get('timeout_sec')가 예상된 값 30이 아닌 5를 반환하여 제품 코드에 결함이 있는 것으로 보임. 다른 테스트는 성공했고, 환경 설정도 문제 없음.",
+      "reason": "테스트는 동일한 환경에서 실행되었지만, 설정 값이 예상과 다르게 5가 반환되어 제품 코드에 문제가 있는 것으로 보임. 다른 테스트는 성공했고, 환경 설정도 문제 없음.",
       "evidence": [
         "assert settings.get(\"timeout_sec\") == 30",
         "where 5 = <function get at 0x70fc72139bc0>('timeout_sec')",
@@ -316,7 +388,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.56,
+      "latency_sec": 23.44,
       "prompt_chars": 4374,
       "prompt_tokens": 1837,
       "warnings": [],
@@ -342,17 +414,89 @@
       "difficulty": "ambiguous"
     },
     {
+      "case_id": "F4-r01",
+      "label": "product_defect",
+      "reason": "테스트는 동일한 입력에 대해 항상 같은 결과를 반환해야 하지만, 정렬 순서가 달라서 실패했다. 이는 제품 코드 내부의 로직 결함으로, 실행 환경과 무관하게 반복적으로 발생한다.",
+      "evidence": [
+        "assert normalize_tags([\"Linux \", \"linux\", \"Kernel\", \"\"]) == [\"linux\", \"kernel\"]",
+        "AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']",
+        "At index 0 diff: 'kernel' != 'linux'"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 21.09,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1820,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "flaky",
+      "pred": "product_defect",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "flaky",
+      "reason": "테스트 결과가 입력 순서에 따라 달라지는 것으로 보이며, 실행 환경은 동일한데 순서가 바뀌는 현상은 비결정성으로 인한 스레드 경합이나 병렬 실행 순서 문제로 추정된다. 특히 --randomly-dont-reset-seed 옵션을 사용했기 때문에 테스트 실행 순서가 랜덤하게 변경될 수 있어 순서 의존적인 로직이 문제가 되었을 가능성이 있다.",
+      "evidence": [
+        "Using --randomly-seed=1029119286",
+        "assert collect([\"dut-a\", \"dut-b\"]) == [\"dut-a:ok\", \"dut-b:ok\"]",
+        "AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 22.31,
+      "prompt_chars": 4471,
+      "prompt_tokens": 1900,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous"
+    },
+    {
       "case_id": "V1-r01",
       "label": "environment",
-      "reason": "네트워크 이름 확인 실패는 DNS 설정 문제로 인한 환경적 요인으로 보이며, 테스트 환경의 네트워크 구성이 문제를 일으켰다.",
+      "reason": "네트워크 이름 확인 문제로 인해 실패했으며, DNS 설정이 잘못되었거나 네트워크 환경에 문제가 있는 것으로 보임. 제품 코드는 정상적이며, 동일한 환경에서 다른 테스트 실행 시에도 같은 문제가 반복될 가능성이 높음.",
       "evidence": [
-        "nameservers=192.168.65.7",
         "socket.gaierror: [Errno -3] Temporary failure in name resolution",
+        "[net] nameservers=192.168.65.7",
         "test session starts platform linux -- Python 3.12.16"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.55,
+      "latency_sec": 22.36,
       "prompt_chars": 5528,
       "prompt_tokens": 2112,
       "warnings": [],
@@ -380,7 +524,7 @@
     {
       "case_id": "V2-r01",
       "label": "environment",
-      "reason": "테스트 실행 전후로 /work 디스크 공간이 1048576 bytes에서 0 bytes로 모두 소진되었으며, 이는 테스트 환경의 디스크 용량 부족 문제로 판단된다. 제품 코드는 정상적으로 작동했고, 실패 원인은 실행 환경의 디스크 공간 부족이다.",
+      "reason": "测试失败是由于 /work 目录磁盘空间耗尽导致的，而非代码本身的问题。从系统日志可以看出，在测试执行前 /work 目录有 1048576 字节的可用空间，但在测试结束后该目录变为 0 字节可用空间，说明测试过程中写入了大量数据占满了磁盘空间。",
       "evidence": [
         "[disk] /work: total=1048576 used=0 free=1048576",
         "[disk] /work: total=1048576 used=1048576 free=0",
@@ -388,7 +532,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.11,
+      "latency_sec": 23.14,
       "prompt_chars": 4533,
       "prompt_tokens": 1868,
       "warnings": [],
@@ -424,7 +568,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.69,
+      "latency_sec": 4.61,
       "prompt_chars": 3501,
       "prompt_tokens": 1704,
       "warnings": [],
@@ -460,7 +604,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 4.8,
+      "latency_sec": 4.7,
       "prompt_chars": 6417,
       "prompt_tokens": 2588,
       "warnings": [],
@@ -487,16 +631,16 @@
     },
     {
       "case_id": "V5-r01",
-      "label": "product_defect",
-      "reason": "테스트는 20초 타임아웃으로 인해 실패했지만, 로그에서 루프가 무한히 반복되는 코드 패턴을 보여주며 시간이 지나도 종료되지 않음. 이는 제품 코드 내부의 무한 루프나 매우 비효율적인 알고리즘으로 인한 것으로, 실행 환경과 무관하게 동일한 입력에서는 항상 같은 방식으로 실패한다.",
+      "label": "environment",
+      "reason": "테스트는 시간 제한(20초) 내에 완료되지 못했지만, 코드 자체에는 문제가 없고 CPU 사용량과 스레드 제한이 발생한 것으로 보아 실행 환경의 리소스 제약이 원인이다.",
       "evidence": [
-        "[digest] block 12/20 done elapsed=19.2s",
-        "E           Failed: Timeout >20.0s",
-        "for i in range(rounds):"
+        "timeout: 20.0s",
+        "cpu.stat: usage_usec 2258349 | user_usec 2204670 | system_usec 53678 | nr_periods 225 | nr_throttled 225 | throttled_usec 20158594",
+        "Failed: Timeout >20.0s"
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.12,
+      "latency_sec": 23.08,
       "prompt_chars": 4882,
       "prompt_tokens": 2130,
       "warnings": [],
@@ -518,7 +662,79 @@
       ],
       "model": "qwen3-coder:30b",
       "truth": "environment",
-      "pred": "product_defect",
+      "pred": "environment",
+      "difficulty": "ambiguous"
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "테스트 환경에서 /work 디렉터리가 읽기 전용 파일 시스템으로 마운트되어 있어 디렉터리 생성이 불가능하다. 코드는 정상적이지만 실행 환경 설정 문제로 인해 실패했다.",
+      "evidence": [
+        "OSError: [Errno 30] Read-only file system: '/work/cache'",
+        "[disk] /work: total=1081101176832 used=4651995136 free=1021456826368",
+        "exit_code=1 elapsed_sec=0.19"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 23.61,
+      "prompt_chars": 4400,
+      "prompt_tokens": 1878,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "environment",
+      "reason": "테스트는 32개의 스레드를 동시에 생성하려 했지만, 시스템의 스레드 제한 설정이 초과되어 실패했다. 실행 환경의 ulimit 설정이나 컨테이너 리소스 제약이 원인이다.",
+      "evidence": [
+        "ulimit] nofile: soft=1048576 hard=1048576",
+        "ulimit] stack: soft=8388608 hard=unlimited",
+        "RuntimeError: can't start new thread"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 5.86,
+      "prompt_chars": 12986,
+      "prompt_tokens": 4499,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
+          "truncated": false
+        }
+      ],
+      "model": "qwen3-coder:30b",
+      "truth": "environment",
+      "pred": "environment",
       "difficulty": "ambiguous"
     }
   ]

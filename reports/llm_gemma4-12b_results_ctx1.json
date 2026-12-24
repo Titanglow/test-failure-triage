@@ -1,36 +1,36 @@
 {
   "summary": {
     "overall": [
-      10,
-      13
+      16,
+      19
     ],
     "per_class": {
       "product_defect": [
-        4,
-        5
+        6,
+        7
       ],
       "environment": [
-        4,
-        5
+        6,
+        7
       ],
       "flaky": [
-        2,
-        3
+        4,
+        5
       ]
     },
     "per_difficulty": {
       "easy": [
-        5,
-        5
+        7,
+        7
       ],
       "ambiguous": [
-        5,
-        8
+        9,
+        12
       ]
     },
     "confusion": {
       "product_defect": {
-        "product_defect": 4,
+        "product_defect": 6,
         "environment": 1,
         "flaky": 0,
         "unknown": 0,
@@ -38,7 +38,7 @@
       },
       "environment": {
         "product_defect": 1,
-        "environment": 4,
+        "environment": 6,
         "flaky": 0,
         "unknown": 0,
         "llm_error": 0
@@ -46,7 +46,7 @@
       "flaky": {
         "product_defect": 1,
         "environment": 0,
-        "flaky": 2,
+        "flaky": 4,
         "unknown": 0,
         "llm_error": 0
       }
@@ -64,7 +64,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 34.05,
+      "latency_sec": 4.06,
       "prompt_chars": 4628,
       "prompt_tokens": 2053,
       "warnings": [],
@@ -103,7 +103,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 22.11,
+      "latency_sec": 3.97,
       "prompt_chars": 6590,
       "prompt_tokens": 2914,
       "warnings": [],
@@ -142,7 +142,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 20.24,
+      "latency_sec": 3.92,
       "prompt_chars": 3642,
       "prompt_tokens": 1818,
       "warnings": [],
@@ -181,7 +181,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 24.33,
+      "latency_sec": 4.31,
       "prompt_chars": 6471,
       "prompt_tokens": 2701,
       "warnings": [],
@@ -220,7 +220,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 20.12,
+      "latency_sec": 3.84,
       "prompt_chars": 6443,
       "prompt_tokens": 2511,
       "warnings": [],
@@ -249,6 +249,84 @@
       }
     },
     {
+      "case_id": "D6-r01",
+      "label": "product_defect",
+      "reason": "코드에서 파일 경로를 생성할 때 상위 디렉토리(exports/2026/12/)가 존재하지 않는데, 이를 생성하지 않고 바로 파일을 쓰려고 시도하여 발생한 결함입니다.",
+      "evidence": [
+        "path = os.path.join(work_dir, \"exports\", year, month, f\"{day}.json\")",
+        "with open(path, \"w\", encoding=\"utf-8\") as f:",
+        "FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.86,
+      "prompt_chars": 4729,
+      "prompt_tokens": 2118,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1822,
+          "kept_chars": 1822,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "gemma4:12b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "D7-r01",
+      "label": "product_defect",
+      "reason": "설정 로드 로직에서 재귀 호출이 종료 조건 없이 반복되어 Python의 최대 재귀 깊이를 초과함. 동일 조건에서 반복 실패하며 코드상의 로직 결함임.",
+      "evidence": [
+        "sut/config_loader.py:14: in resolve",
+        "merged.update(resolve(inc, configs))",
+        "E   RecursionError: maximum recursion depth exceeded"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.62,
+      "prompt_chars": 4610,
+      "prompt_tokens": 2017,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1744,
+          "kept_chars": 1744,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1905,
+          "kept_chars": 1905,
+          "truncated": false
+        }
+      ],
+      "model": "gemma4:12b",
+      "truth": "product_defect",
+      "pred": "product_defect",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
       "case_id": "F1-r03",
       "label": "flaky",
       "reason": "고정된 0.15초의 sleep 이후 작업 완료 여부를 확인하는 테스트에서, 동일 조건 재실행 시 통과한 것으로 보아 비결정적인 타이밍 이슈(Race Condition)가 발생한 것이다.",
@@ -258,7 +336,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 16.08,
+      "latency_sec": 3.61,
       "prompt_chars": 4476,
       "prompt_tokens": 1985,
       "warnings": [],
@@ -297,7 +375,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 18.0,
+      "latency_sec": 3.66,
       "prompt_chars": 4585,
       "prompt_tokens": 2026,
       "warnings": [],
@@ -336,7 +414,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 16.89,
+      "latency_sec": 3.56,
       "prompt_chars": 4513,
       "prompt_tokens": 1999,
       "warnings": [],
@@ -365,6 +443,84 @@
       }
     },
     {
+      "case_id": "F4-r01",
+      "label": "flaky",
+      "reason": "동일한 입력과 환경에서 재실행 시 통과한 것으로 보아, 테스트 코드 내의 비결정적 요소(예: 집합(set) 자료형 사용으로 인한 순서 불일치 등)가 원인인 비결정적 실패임.",
+      "evidence": [
+        "AssertionError: assert ['kernel', 'linux'] == ['linux', 'kernel']",
+        "At index 0 diff: 'kernel' != 'linux'",
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 통과"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.75,
+      "prompt_chars": 4610,
+      "prompt_tokens": 1996,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1604,
+          "kept_chars": 1604,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1900,
+          "kept_chars": 1900,
+          "truncated": false
+        }
+      ],
+      "model": "gemma4:12b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
+      "case_id": "F5-r02",
+      "label": "flaky",
+      "reason": "동일한 입력과 환경에서 재실행 시 통과한 것으로 보아, 비결정적인 요소(멀티스레딩, 네트워크 응답 순서 등)에 의한 결과 순서 불일치가 원인임.",
+      "evidence": [
+        "AssertionError: assert ['dut-b:ok', 'dut-a:ok'] == ['dut-a:ok', 'dut-b:ok']",
+        "At index 0 diff: 'dut-b:ok' != 'dut-a:ok'",
+        "같은 조건에서 같은 테스트를 다시 1회 실행: 통과"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.89,
+      "prompt_chars": 4610,
+      "prompt_tokens": 2063,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1587,
+          "kept_chars": 1587,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "gemma4:12b",
+      "truth": "flaky",
+      "pred": "flaky",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "passed"
+      }
+    },
+    {
       "case_id": "V1-r01",
       "label": "environment",
       "reason": "DNS name resolution 실패(Errno -3)는 코드 결함이 아닌 네트워크 설정이나 DNS 서버 접근성 문제로 인한 전형적인 환경 이슈이다. 시스템 로그상 nameservers가 설정되어 있으나 실제 도메인(pypi.org) 해석이 불가능한 상태이다.",
@@ -375,7 +531,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 21.17,
+      "latency_sec": 3.92,
       "prompt_chars": 5667,
       "prompt_tokens": 2296,
       "warnings": [],
@@ -414,7 +570,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 20.83,
+      "latency_sec": 4.02,
       "prompt_chars": 4672,
       "prompt_tokens": 2050,
       "warnings": [],
@@ -453,7 +609,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 17.36,
+      "latency_sec": 3.92,
       "prompt_chars": 3640,
       "prompt_tokens": 1812,
       "warnings": [],
@@ -492,7 +648,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 19.81,
+      "latency_sec": 3.91,
       "prompt_chars": 6556,
       "prompt_tokens": 2925,
       "warnings": [],
@@ -531,7 +687,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 23.44,
+      "latency_sec": 4.22,
       "prompt_chars": 5021,
       "prompt_tokens": 2292,
       "warnings": [],
@@ -548,6 +704,83 @@
           "strategy": "none",
           "original_chars": 1926,
           "kept_chars": 1926,
+          "truncated": false
+        }
+      ],
+      "model": "gemma4:12b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "ambiguous",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V6-r01",
+      "label": "environment",
+      "reason": "테스트 코드가 `/work/cache` 경로에 디렉토리를 생성하려 하지만, 해당 파일 시스템이 읽기 전용(Read-only)으로 마운트되어 있어 발생하는 인프라 설정 문제입니다.",
+      "evidence": [
+        "OSError: [Errno 30] Read-only file system: '/work/cache'",
+        "os.makedirs(os.path.join(work_dir, \"cache\"), exist_ok=True)"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 3.61,
+      "prompt_chars": 4539,
+      "prompt_tokens": 2057,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 1671,
+          "kept_chars": 1671,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1904,
+          "kept_chars": 1904,
+          "truncated": false
+        }
+      ],
+      "model": "gemma4:12b",
+      "truth": "environment",
+      "pred": "environment",
+      "difficulty": "easy",
+      "context": {
+        "retry": "failed"
+      }
+    },
+    {
+      "case_id": "V7-r01",
+      "label": "environment",
+      "reason": "Python의 'RuntimeError: can't start new thread'는 시스템의 프로세스/스레드 제한(ulimit -u)이나 커널 설정에 의해 새로운 스레드 생성이 차단될 때 발생한다. 테스트 코드의 로직 결함보다는 실행 환경의 자원 제약 문제로 판단된다.",
+      "evidence": [
+        "sut/worker_pool.py:17: in run_checks\n    t.start()\nE RuntimeError: can't start new thread",
+        "[ulimit] stack: soft=8388608 hard=unlimited",
+        "[ulimit] nofile: soft=1048576 hard=1048576"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.64,
+      "prompt_chars": 13125,
+      "prompt_tokens": 5095,
+      "warnings": [],
+      "truncation": [
+        {
+          "source": "console.log",
+          "strategy": "none",
+          "original_chars": 10266,
+          "kept_chars": 10266,
+          "truncated": false
+        },
+        {
+          "source": "system.log",
+          "strategy": "none",
+          "original_chars": 1906,
+          "kept_chars": 1906,
           "truncated": false
         }
       ],

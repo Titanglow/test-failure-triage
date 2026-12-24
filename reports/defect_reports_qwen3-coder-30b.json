@@ -1,16 +1,16 @@
 {
   "summary": {
-    "cases": 5,
+    "cases": 7,
     "llm_error": 0,
-    "visible_total": 3,
-    "visible_hit": 3,
+    "visible_total": 5,
+    "visible_hit": 5,
     "hidden_total": 2,
     "hidden_unknown": 1,
-    "evidence_total": 15,
-    "evidence_grounded": 15,
-    "location_hit": 3,
-    "location_total": 5,
-    "avg_latency_sec": 8.9
+    "evidence_total": 21,
+    "evidence_grounded": 21,
+    "location_hit": 5,
+    "location_total": 7,
+    "avg_latency_sec": 11.9
   },
   "reports": [
     {
@@ -36,7 +36,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 22.28,
+      "latency_sec": 17.66,
       "prompt_tokens": 1813,
       "evidence_grounded": 3,
       "location_hit": false,
@@ -45,8 +45,8 @@
     {
       "case_id": "D2-r01",
       "model": "qwen3-coder:30b",
-      "title": "빈 페이로드 체크섬 처리 시 segmentation fault 발생",
-      "cause_summary": "빈 페이로드를 처리하는 test_checksum_empty_payload 테스트에서 checksum.py의 packet_checksum 함수가 segmentation fault를 일으켰다. 이는 메모리 접근 오류로 보이며, 입력 데이터가 비어있을 때 함수 내부에서 잘못된 메모리 참조가 발생한 것으로 추정된다.",
+      "title": "체크섬 테스트에서 segmentation fault 발생",
+      "cause_summary": "테스트 중에 checksum.py 파일의 packet_checksum 함수가 segmentation fault를 일으켰다. 이는 메모리 접근 오류로 보이며, 입력값이 잘못되었거나 함수 내부 로직에 버그가 있는 것으로 추정된다. 테스트 코드는 빈 페이로드를 전달했지만, 그 처리 방식에서 문제 발생 가능성이 있다.",
       "suspected_location": "sut/checksum.py:packet_checksum",
       "evidence": [
         "Current thread 0x0000748daaf2f340 (most recent call first):",
@@ -65,7 +65,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.55,
+      "latency_sec": 21.94,
       "prompt_tokens": 2494,
       "evidence_grounded": 3,
       "location_hit": true,
@@ -74,11 +74,11 @@
     {
       "case_id": "D3-r01",
       "model": "qwen3-coder:30b",
-      "title": "캐시 용량 제한 무시, 메모리 초과로 인한 테스트 종료",
-      "cause_summary": "테스트는 캐시 용량을 초과하는 데이터를 삽입하면서 메모리 사용량이 증가했다. 시스템의 메모리 제한을 초과하여 프로세스가 SIGKILL 신호로 종료되었다. 캐시 구현이 용량 제한을 제대로 적용하지 못한 것으로 보인다.",
+      "title": "캐시 용량 제한 테스트에서 메모리 초과로 인한 프로세스 종료",
+      "cause_summary": "테스트 중에 캐시 용량 제한을 초과하는 데이터를 대량으로 삽입하면서 메모리 사용량이 cgroup 메모리 제한을 초과함. 이로 인해 시스템에서 프로세스가 SIGKILL 신호(코드 9)로 종료됨. 메모리 이벤트 로그에 oom(Out-Of-Memory) 발생 기록 있음.",
       "suspected_location": "알 수 없음",
       "evidence": [
-        "[cache] inserted=3000 size=3000 capacity=1000 rss_mb=220",
+        "[cgroup] memory.peak: 268435456",
         "[cgroup] memory.events: low 0 | high 0 | max 47 | oom 1 | oom_kill 1 | oom_group_kill 0",
         "[pytest] exit_code=-9 (killed by signal 9) elapsed_sec=0.27"
       ],
@@ -95,7 +95,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.72,
+      "latency_sec": 22.67,
       "prompt_tokens": 1627,
       "evidence_grounded": 3,
       "location_hit": false,
@@ -124,7 +124,7 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.22,
+      "latency_sec": 5.23,
       "prompt_tokens": 2361,
       "evidence_grounded": 3,
       "location_hit": true,
@@ -153,8 +153,66 @@
       ],
       "error": null,
       "attempts": 1,
-      "latency_sec": 5.64,
+      "latency_sec": 5.69,
       "prompt_tokens": 2200,
+      "evidence_grounded": 3,
+      "location_hit": true,
+      "cause_in_log": true
+    },
+    {
+      "case_id": "D6-r01",
+      "model": "qwen3-coder:30b",
+      "title": "export_daily 함수가 존재하지 않는 디렉터리에 파일을 생성하려고 시도함",
+      "cause_summary": "export_daily 함수가 주어진 날짜에 해당하는 디렉터리를 미리 생성하지 않고 파일을 직접 생성하려 하여 FileNotFoundError가 발생했다. 특정 연도와 월의 디렉터리가 존재하지 않아 파일 생성에 실패했다.",
+      "suspected_location": "sut/exporter.py:export_daily",
+      "evidence": [
+        "stats = {'failed': 1, 'runs': 12}, day = '2026-12-24', work_dir = '/work'",
+        "def export_daily(stats: dict, day: str, work_dir: str = WORK_DIR) -> str:",
+        "FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `d636429`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_exporter.py::test_export_daily_stats 60`",
+        "실제 결과: `FileNotFoundError: [Errno 2] No such file or directory: '/work/exports/2026/12/2026-12-24.json'` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 5.55,
+      "prompt_tokens": 1864,
+      "evidence_grounded": 3,
+      "location_hit": true,
+      "cause_in_log": true
+    },
+    {
+      "case_id": "D7-r01",
+      "model": "qwen3-coder:30b",
+      "title": "설정 로더 재귀 호출로 인한 스택 오버플로 발생",
+      "cause_summary": "config_loader.py 파일의 resolve 함수가 무한 재귀적으로 호출되어 스택 오버플로가 발생했다. 특정 설정 파일이 서로를 참조하면서 순환 참조가 발생했기 때문으로 추정된다.",
+      "suspected_location": "sut/config_loader.py:resolve",
+      "evidence": [
+        "sut/config_loader.py:14: in resolve",
+        "merged.update(resolve(inc, configs))",
+        "E   RecursionError: maximum recursion depth exceeded"
+      ],
+      "repro_steps": [
+        "저장소를 커밋 `d636429`로 받는다.",
+        "`docker build -t test-failure-triage-sut:latest -f harness/Dockerfile .`",
+        "`docker run --rm -v <결과 폴더>:/out test-failure-triage-sut:latest scenarios/tests/test_config_loader.py::test_resolve_base_config 60`",
+        "실제 결과: `RecursionError: maximum recursion depth exceeded` (컨테이너 종료 코드 1)"
+      ],
+      "environment": [
+        "재현율: 5/5회 실패",
+        "docker 제약: 없음"
+      ],
+      "error": null,
+      "attempts": 1,
+      "latency_sec": 4.52,
+      "prompt_tokens": 1750,
       "evidence_grounded": 3,
       "location_hit": true,
       "cause_in_log": true
