@@ -1,16 +1,16 @@
 ## 규칙 기반 분류기
 
-- 전체 정확도: 7/13 (54%)
-- 클래스별: 결함 2/5 (40%), 환경 4/5 (80%), 플래키 1/3 (33%)
-- 난이도별: 쉬움 5/5 (100%), 애매함 2/8 (25%)
+- 전체 정확도: 8/19 (42%)
+- 클래스별: 결함 2/7 (29%), 환경 5/7 (71%), 플래키 1/5 (20%)
+- 난이도별: 쉬움 6/7 (86%), 애매함 2/12 (17%)
 
 ### 혼동행렬 (행: 정답, 열: 예측)
 
 | 정답 \ 예측 | 결함 | 환경 | 플래키 | 판정 불가 | LLM 실패 |
 |---|---|---|---|---|---|
-| 결함 | 2 | 3 | 0 | 0 | 0 |
-| 환경 | 1 | 4 | 0 | 0 | 0 |
-| 플래키 | 2 | 0 | 1 | 0 | 0 |
+| 결함 | 2 | 3 | 0 | 2 | 0 |
+| 환경 | 1 | 5 | 0 | 1 | 0 |
+| 플래키 | 4 | 0 | 1 | 0 | 0 |
 
 ### 케이스별
 
@@ -21,11 +21,17 @@
 | D3-r01 | ambiguous | 결함 | 환경 X | ENV_OOM `oom_kill 1` |
 | D4-r01 | ambiguous | 결함 | 환경 X | ENV_TIMEOUT `Failed: Timeout >` |
 | D5-r01 | ambiguous | 결함 | 환경 X | ENV_CONNECTION `ConnectionRefusedError` |
+| D6-r01 | ambiguous | 결함 | 판정 불가 X |  `` |
+| D7-r01 | easy | 결함 | 판정 불가 X |  `` |
 | F1-r03 | easy | 플래키 | 플래키 O | FLAKY_TIMING `sleep` |
 | F2-r01 | ambiguous | 플래키 | 결함 X | DEFECT_ASSERT `E       assert ` |
 | F3-r01 | ambiguous | 플래키 | 결함 X | DEFECT_ASSERT `AssertionError` |
+| F4-r01 | ambiguous | 플래키 | 결함 X | DEFECT_ASSERT `AssertionError` |
+| F5-r02 | ambiguous | 플래키 | 결함 X | DEFECT_ASSERT `AssertionError` |
 | V1-r01 | easy | 환경 | 환경 O | ENV_NETWORK `Temporary failure in name resolution` |
 | V2-r01 | easy | 환경 | 환경 O | ENV_DISK `No space left on device` |
 | V3-r01 | ambiguous | 환경 | 환경 O | ENV_OOM `oom_kill 1` |
 | V4-r01 | ambiguous | 환경 | 결함 X | DEFECT_CRASH `Fatal Python error` |
 | V5-r01 | ambiguous | 환경 | 환경 O | ENV_TIMEOUT `Failed: Timeout >` |
+| V6-r01 | easy | 환경 | 환경 O | ENV_DISK `Read-only file system` |
+| V7-r01 | ambiguous | 환경 | 판정 불가 X |  `` |

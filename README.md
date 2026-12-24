@@ -22,20 +22,29 @@ Linux 테스트 실패 로그를 **실제 결함 / 환경 문제 / 플래키**�
 ### 데이터셋 (현재)
 | 구분 | 결함 | 환경 | 플래키 | 합계 |
 |---|---|---|---|---|
-| 쉬움 | 2 | 2 | 1 | 5 |
-| 애매함 | 3 | 3 | 2 | 8 |
-| 합계 | 5 | 5 | 3 | 13 |
+| 쉬움 | 3 | 3 | 1 | 7 |
+| 애매함 | 4 | 4 | 4 | 12 |
+| 합계 | 7 | 7 | 5 | 19 |
 
-13개 모두 집 PC(Docker Desktop WSL2)에서 생성했고, 하네스의 라벨 검증을 통과했습니다.
+19개 모두 집 PC(Docker Desktop WSL2)에서 생성했고, 하네스의 라벨 검증을 통과했습니다. 1차 13개에 2차 6개(D6·D7·V6·V7·F4·F5, D-034)를 더했습니다. 2차 플래키는 F4 6/10, F5 4/10 실패였습니다.
 
-> 2차 시나리오 6개(D6·D7·V6·V7·F4·F5)를 추가했습니다. 클라우드 Docker에서 라벨 검증 6/6 OK를 확인했고, 집 PC에서 데이터셋을 만든 뒤 위 표와 아래 수치를 19개 기준으로 갱신합니다. 그 전까지 아래 수치는 1차 13개 기준입니다.
-
-다른 기계에서도 같은 라벨이 나오는지 GitHub Actions(ubuntu, Docker)에서 13개를 처음부터 다시 일으켜 봤고, 13/13 라벨 검증을 통과했습니다(플래키는 F1 4/10, F2 5/10, F3 6/10 실패, 약 5분). [실행 기록](https://github.com/Titanglow/test-failure-triage/actions/runs/51351869749)
+다른 기계에서도 같은 라벨이 나오는지 GitHub Actions(ubuntu, Docker)에서 19개를 처음부터 다시 일으켜 봤고, 19/19 라벨 검증을 통과했습니다(플래키 실패 횟수는 F1 6, F2 7, F3 7, F4 7, F5 5회/10회, 약 6분). [실행 기록](https://github.com/Titanglow/test-failure-triage/actions/runs/51456320569)
 
 각 케이스의 재실행 결과(예: F1은 10회 중 6회 실패)는 `dataset/labels.jsonl`의 `rerun`에 있습니다.
 
 ### 분류 정확도
-같은 13개 케이스, 분류기 입력은 실패 1회분 로그(junit.xml, console.log, system.log)입니다.
+분류기 입력은 실패 1회분 로그(junit.xml, console.log, system.log)입니다.
+
+#### 19개 기준 (규칙 기반, LLM은 다시 돌리는 중)
+| 분류기 | 전체 | 쉬움 | 애매함 | 결함 | 환경 | 플래키 |
+|---|---|---|---|---|---|---|
+| 규칙 기반 (정규식 8개) | 8/19 (42%) | 6/7 | 2/12 | 2/7 | 5/7 | 1/5 |
+
+- 규칙은 2차 시나리오에 맞춰 고치지 않았습니다(D-017). 새 6개 중 맞힌 건 V6(읽기 전용 디스크, `Read-only file system`) 1개입니다.
+- D6(폴더 미생성)·D7(설정 순환)·V7(프로세스 수 제한)은 어느 규칙에도 걸리지 않아 판정 불가, F4·F5(순서만 다름)는 `AssertionError`만 보고 결함으로 잘못 분류했습니다.
+- 정규식 목록에 없는 실패 유형이 들어오면 규칙 기반은 바로 판정 불가가 됩니다. 1차 13개에서 54%였던 정확도가 42%로 내려간 이유입니다.
+
+#### 1차 13개 기준 (규칙 기반 vs LLM 5종)
 
 | 분류기 | 전체 | 쉬움 | 애매함 | 결함 | 환경 | 플래키 |
 |---|---|---|---|---|---|---|
@@ -142,7 +151,7 @@ python -m harness.run_scenarios --only D1,V1    # 일부만
 - 결과가 라벨 정의와 맞는지 자동으로 검사하고(`=== 라벨 검증 ===`), 첫 번째 실패한 실행을 `dataset/cases/`에, 정답을 `dataset/labels.jsonl`에 남깁니다.
 - 컨테이너가 시작되지 않거나 멈추는 등 인프라 오류는 테스트 실패로 세지 않고 `INVALID`로 표시합니다. Docker 자체 출력은 `dataset/runs/<시나리오>/<회차>.docker.log`에 남습니다.
 - V1의 기준 실행은 외부 DNS(pypi.org)가 되어야 통과합니다.
-- 전체 13개는 약 4분 걸립니다. D3의 기준 실행은 메모리 제한 없이 약 1.3GB를 씁니다.
+- 전체 19개는 약 6분 걸립니다. D3의 기준 실행은 메모리 제한 없이 약 1.3GB를 씁니다.
 
 ### 2) 분류·평가
 ```bash
@@ -194,7 +203,7 @@ pip install -e ".[dev,report]"
 python -m pytest evals -p no:randomly --alluredir allure-results
 npx allure generate allure-results      # allure-report/index.html (파일 하나, Node.js 필요)
 ```
-- 규칙 기반 13개는 지금 코드로 다시 분류하고, LLM 5종은 GPU가 필요해 `reports/`에 저장된 결과를 읽습니다. 보고서의 "실패"는 분류기가 틀린 케이스이고, 통과 수(41/78)는 위 정확도 표의 합과 같습니다.
+- 규칙 기반 19개는 지금 코드로 다시 분류하고, LLM 5종은 GPU가 필요해 `reports/`에 저장된 결과(지금은 13개)를 읽습니다. 보고서의 "실패"는 분류기가 틀린 케이스이고, 통과 수(42/84)는 위 정확도 표의 합(규칙 8/19 + LLM 34/65)과 같습니다.
 - 각 케이스에는 입력 로그, 예측, 정답 라벨과 만든 방법, 결함 리포트 초안이 첨부됩니다.
 - GitHub Actions의 `CI` 실행마다 `allure-report` 아티팩트로 내려받을 수 있습니다.
 
@@ -225,9 +234,9 @@ python -m triage.evaluate --classifier llm --mode ollama --model gemma4:12b --co
   - [x] 집 PC에서 재실행 기록 + 분류 → 수치 (규칙 + LLM 5종 × 2단계)
 - [x] **3단계**: Docker 패키징, GitHub Actions, Allure Report
   - [x] GitHub Actions `CI`: push마다 단위 테스트, 저장된 규칙 기반 수치 재현 확인, 분류 → 리포트 흐름(Mock) (D-030)
-  - [x] GitHub Actions `Scenarios`: 실패 시나리오 13개를 GitHub 서버 Docker에서 다시 만들어 라벨 검증
+  - [x] GitHub Actions `Scenarios`: 실패 시나리오 19개를 GitHub 서버 Docker에서 다시 만들어 라벨 검증 (19/19 OK)
   - [x] Docker 패키징: 이미지 하나로 화면 띄우기, CI에서 이미지 빌드·기동 확인
-  - [x] Allure Report: 케이스 × 분류기 78개를 테스트 하나씩으로 펼친 보고서 (CI 아티팩트, D-032)
+  - [x] Allure Report: 케이스 × 분류기 84개(규칙 19 + LLM 저장 결과 65)를 테스트 하나씩으로 펼친 보고서 (CI 아티팩트, D-032)
 
 ## 문서
 - [설계](docs/design.md): 라벨 정의, 실패 시나리오 목록, 라벨 형식, 폴더 구조
