@@ -99,6 +99,17 @@ Linux 테스트 실패 로그를 **실제 결함 / 환경 문제 / 플래키**�
 - 표본 19개, 재실행 1회 기록이라 수치는 이 데이터 기준의 관찰입니다.
 - 케이스별 결과: `reports/*_results_ctx1.md`, `reports/*_results_ctx2.md`
 
+### 테스트가 틀린 경우 (`test_defect`)
+
+다른 도구에서 넘긴 케이스에 테스트 정보가 있으면 "테스트 문제"도 가려냅니다. 케이스 폴더에 아래 두 파일을 함께 넣으면 켜지고, 없으면 위 표와 똑같이 세 가지로만 분류합니다.
+
+| 파일 | 내용 |
+|---|---|
+| `spec.txt` | 요구사항과 테스트케이스 |
+| `test_source.txt` | 실행한 테스트 코드 |
+
+LLM이 만든 테스트를 분류하는 [qa-pipeline](https://github.com/Titanglow/qa-pipeline)에서 필요해 넣었습니다. LLM 정확도는 아직 재지 않았습니다. ([결정 기록 D-035](docs/decisions.md))
+
 ## 실행 흐름
 
 ```mermaid

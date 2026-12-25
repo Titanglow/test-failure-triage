@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
 from triage.loader import DATASET, load_case, load_labels  # noqa: E402
 
 REPORTS = ROOT / "reports"
-NAMES = {"product_defect": "결함", "environment": "환경", "flaky": "플래키",
+NAMES = {"product_defect": "결함", "environment": "환경", "flaky": "플래키", "test_defect": "테스트 문제",
          "unknown": "판정 불가", "llm_error": "LLM 실패"}
 CLASSES = ["product_defect", "environment", "flaky"]
 

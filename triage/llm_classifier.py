@@ -13,13 +13,14 @@ import json
 import os
 import time
 from dataclasses import asdict, dataclass, field
+from functools import partial
 from pathlib import Path
 from typing import Callable
 
 import yaml
 
 from triage.loader import ROOT, Case
-from triage.rule_classifier import LABELS
+from triage.rule_classifier import LABELS, TEST_DEFECT, labels_for
 from triage.truncate import Truncation, head_tail
 
 SYSTEM_PROMPT = """너는 Linux 테스트 실패를 트리아지하는 시니어 QA 엔지니어다.
@@ -48,6 +49,38 @@ RESPONSE_SCHEMA = {
     "required": ["label", "reason", "evidence"],
 }
 
+# 요구사항과 테스트 코드가 함께 있는 케이스용 (D-035). 위 프롬프트와 수치는 그대로 둔다.
+TEST_INFO_PROMPT = """너는 자동화 테스트 실패를 트리아지하는 시니어 QA 엔지니어다.
+실패한 테스트 1회분의 로그, 요구사항과 테스트케이스, 실행한 테스트 코드를 보고 원인을 아래 넷 중 하나로 분류한다.
+테스트케이스와 테스트 코드는 자동으로 만든 것이라 틀렸을 수 있다. 기준은 요구사항이다.
+
+- product_defect: 제품의 결함. 테스트가 요구사항에 맞는 입력과 순서로 확인했는데 제품이 요구사항과 다르게 동작했다. 고칠 곳은 제품 코드다.
+- test_defect: 테스트의 문제. 제품은 요구사항대로 동작했는데 테스트가 틀려서 실패했다. 고칠 곳은 테스트케이스나 테스트 코드다.
+- environment: 실행 환경 문제. 메모리·디스크·네트워크 같은 환경 제약이나 설정 때문에 실패했다. 고칠 곳은 인프라·설정이다.
+- flaky: 같은 코드·같은 환경에서도 실행할 때마다 결과가 달라지는 실패. 타이밍이나 실행 순서 같은 비결정성의 근거가 있어야 한다.
+
+다음 순서로 판단한다.
+1. 테스트 코드가 실제로 무엇을 입력하고 눌렀는지 읽는다. 빠뜨린 입력, 형식이 틀린 값, 다른 사용자, 제품에 없는 선택지가 있는지 본다.
+2. 테스트의 기대결과가 요구사항과 맞는지 본다. 요구사항과 반대이거나 요구사항에 없는 것을 기대하면 test_defect다.
+3. 로그에서 실패한 순간 제품이 실제로 한 일(메시지, 화면 내용)을 찾는다. 그 입력에 대해 요구사항이 정한 동작이면 test_defect, 요구사항에 어긋나면 product_defect다.
+4. 확인하려던 것과 다른 이유로 거부됐거나, 확인할 단계까지 가지 못하고 테스트 코드에서 멈췄으면 보통 test_defect다.
+타임아웃이라는 이유만으로 flaky나 environment로 정하지 않는다. 기대값과 다르다는 이유만으로 product_defect로 정하지 않는다.
+
+반드시 JSON 객체 하나만 출력한다. 필드는 세 개다.
+- reason: 한두 문장 근거. 테스트가 한 일, 제품이 한 일, 요구사항을 비교한다
+- label: product_defect, test_defect, environment, flaky 중 정확히 하나의 문자열
+- evidence: 로그에서 그대로 인용한 핵심 줄 1~3개의 배열 (각 줄은 120자 이내로)"""
+
+TEST_INFO_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "reason": {"type": "string"},  # 근거를 먼저 쓰고 라벨을 정하게 한다
+        "label": {"type": "string", "enum": [*LABELS, TEST_DEFECT]},
+        "evidence": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
+    },
+    "required": ["reason", "label", "evidence"],
+}
+
 
 @dataclass
 class LLMConfig:
@@ -63,6 +96,7 @@ class LLMConfig:
     supports_thinking: bool = False # 실행 전에 /api/show 로 확인해 채운다
     console_max_chars: int = 12000
     system_max_chars: int = 4000
+    test_info_max_chars: int = 6000  # 요구사항·테스트케이스와 테스트 코드 각각
 
     @classmethod
     def load(cls, path: Path = ROOT / "config" / "settings.yaml", **overrides) -> "LLMConfig":
@@ -71,7 +105,7 @@ class LLMConfig:
         cfg = cls(mode=data.get("mode", "mock"),
                   **{k: llm[k] for k in ("base_url", "model", "num_ctx", "temperature",
                                          "timeout_sec", "retries", "num_predict", "think") if k in llm},
-                  **{k: tr[k] for k in ("console_max_chars", "system_max_chars") if k in tr})
+                  **{k: tr[k] for k in ("console_max_chars", "system_max_chars", "test_info_max_chars") if k in tr})
         # 컨테이너 안에서는 호스트의 Ollama 주소가 다르다 (예: http://host.docker.internal:11434)
         if os.environ.get("OLLAMA_BASE_URL"):
             cfg.base_url = os.environ["OLLAMA_BASE_URL"]
@@ -84,7 +118,7 @@ class LLMConfig:
 @dataclass
 class LLMPrediction:
     case_id: str
-    label: str                      # LABELS 중 하나 또는 "llm_error"
+    label: str                      # labels_for(case) 중 하나 또는 "llm_error"
     reason: str = ""
     evidence: list[str] = field(default_factory=list)
     error: str | None = None
@@ -116,10 +150,16 @@ def build_prompt(case: Case, cfg: LLMConfig, context: str | None = None) -> tupl
             f"## system.log\n```\n{system}\n```")
     if context:
         user += f"\n\n## 재실행 정보\n{context}"
-    return user, [t1, t2]
+    truncations = [t1, t2]
+    if case.has_test_info:
+        spec, t3 = head_tail(case.spec, cfg.test_info_max_chars, "spec.txt")
+        source, t4 = head_tail(case.test_source, cfg.test_info_max_chars, "test_source.txt")
+        user = f"## 요구사항과 테스트케이스\n{spec}\n\n## 테스트 코드\n```\n{source}\n```\n\n{user}"
+        truncations += [t3, t4]
+    return user, truncations
 
 
-def parse_response(content: str) -> tuple[str, str, list[str]]:
+def parse_response(content: str, labels: tuple[str, ...] = LABELS) -> tuple[str, str, list[str]]:
     """모델 응답(JSON 문자열)에서 (label, reason, evidence). 형식이 틀리면 ValueError."""
     try:
         data = json.loads(content)
@@ -128,7 +168,7 @@ def parse_response(content: str) -> tuple[str, str, list[str]]:
     if not isinstance(data, dict):
         raise ValueError("JSON 객체가 아님")
     label = str(data.get("label", "")).strip()
-    if label not in LABELS:
+    if label not in labels:
         raise ValueError(f"모르는 라벨: {label!r}")
     evidence = data.get("evidence") or []
     if not isinstance(evidence, list):
@@ -204,9 +244,13 @@ def mock_chat(system: str, user: str, cfg: LLMConfig) -> tuple[str, int | None]:
 
 def classify(case: Case, cfg: LLMConfig, chat: ChatFn | None = None,
              sleep: Callable[[float], None] = time.sleep, context: str | None = None) -> LLMPrediction:
-    chat = chat or (mock_chat if cfg.mode == "mock" else ollama_chat)
+    if chat is None:
+        chat = mock_chat
+        if cfg.mode != "mock":
+            schema = TEST_INFO_SCHEMA if case.has_test_info else RESPONSE_SCHEMA
+            chat = partial(ollama_chat, schema=schema)
     user, truncs = build_prompt(case, cfg, context)
-    system = SYSTEM_PROMPT + (CONTEXT_NOTE if context else "")
+    system = (TEST_INFO_PROMPT if case.has_test_info else SYSTEM_PROMPT) + (CONTEXT_NOTE if context else "")
     pred = LLMPrediction(case_id=case.case_id, label="llm_error",
                          model="mock" if cfg.mode == "mock" else cfg.model,
                          prompt_chars=len(system) + len(user),
@@ -221,7 +265,7 @@ def classify(case: Case, cfg: LLMConfig, chat: ChatFn | None = None,
             if tokens is not None and tokens >= cfg.num_ctx:
                 pred.warnings.append(
                     f"prompt_tokens({tokens}) >= num_ctx({cfg.num_ctx}): 모델이 프롬프트 앞부분을 잘랐을 수 있음")
-            pred.label, pred.reason, pred.evidence = parse_response(content)
+            pred.label, pred.reason, pred.evidence = parse_response(content, labels_for(case))
             pred.error = None
             break
         except Exception as e:  # 네트워크·타임아웃·형식 오류 모두 재시도 대상
