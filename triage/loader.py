@@ -1,5 +1,6 @@
 """데이터셋 케이스(junit.xml + console.log + system.log)를 읽어 Case로 만든다.
 
+테스트 정보(spec.txt = 요구사항과 테스트케이스, test_source.txt = 테스트 코드)는 있으면 읽는다 (D-035).
 정답(labels.jsonl)은 여기서 읽지 않는다. 분류기는 Case만 받는다 (docs/design.md 4절).
 """
 from __future__ import annotations
@@ -29,6 +30,13 @@ class Case:
     junit_present: bool
     failures: list[Failure] = field(default_factory=list)
     passed: list[str] = field(default_factory=list)
+    spec: str = ""         # 무엇을 확인하려는 테스트인가
+    test_source: str = ""  # 실행한 테스트 코드
+
+    @property
+    def has_test_info(self) -> bool:
+        """둘 다 있어야 테스트가 틀렸는지 판단할 수 있다."""
+        return bool(self.spec.strip() and self.test_source.strip())
 
 
 def _read(path: Path) -> str:
@@ -64,6 +72,8 @@ def load_case(case_dir: Path) -> Case:
         junit_present=(case_dir / "junit.xml").exists(),
         failures=failures,
         passed=passed,
+        spec=_read(case_dir / "spec.txt"),
+        test_source=_read(case_dir / "test_source.txt"),
     )
 
 

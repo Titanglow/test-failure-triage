@@ -14,6 +14,12 @@ from dataclasses import dataclass
 from triage.loader import Case
 
 LABELS = ("product_defect", "environment", "flaky")
+# 테스트 정보(요구사항, 테스트 코드)가 있는 케이스에만 쓰는 라벨 (D-035)
+TEST_DEFECT = "test_defect"
+
+
+def labels_for(case: Case) -> tuple[str, ...]:
+    return (*LABELS, TEST_DEFECT) if case.has_test_info else LABELS
 
 
 @dataclass(frozen=True)
@@ -57,10 +63,24 @@ RULES: list[Rule] = [
 ]
 
 
+# 테스트 정보가 있을 때만 RULES보다 먼저 본다. 브라우저 테스트처럼 앱이 다른 프로세스에서 도는 경우의 경험칙이다.
+TEST_RULES: list[Rule] = [
+    _r("TEST_API_MISUSE", TEST_DEFECT,
+       r"\A(?:TypeError|AttributeError|NameError|ValidationError): ",
+       "앱과 다른 프로세스인 테스트 코드에서 난 예외는 보통 테스트 도구를 잘못 쓴 것"),
+    _r("TEST_AMBIGUOUS_LOCATOR", TEST_DEFECT,
+       r"strict mode violation",
+       "요소 하나를 특정하지 못한 셀렉터"),
+    _r("TEST_MISSING_OPTION", TEST_DEFECT,
+       r"did not find some options",
+       "화면에 없는 선택지를 고름. 보통 테스트 데이터가 틀림"),
+]
+
+
 @dataclass
 class Prediction:
     case_id: str
-    label: str            # LABELS 중 하나 또는 "unknown"
+    label: str            # labels_for(case) 중 하나 또는 "unknown"
     rule_id: str | None
     evidence: str | None  # 맞은 텍스트
 
@@ -72,7 +92,7 @@ def _search_text(case: Case) -> str:
 
 def classify(case: Case) -> Prediction:
     text = _search_text(case)
-    for rule in RULES:
+    for rule in (*TEST_RULES, *RULES) if case.has_test_info else RULES:
         m = rule.pattern.search(text)
         if m:
             return Prediction(case.case_id, rule.label, rule.rule_id, m.group(0))

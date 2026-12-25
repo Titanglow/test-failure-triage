@@ -14,3 +14,4 @@ truncate:
   strategy: head_tail  # 앞부분 + 뒷부분 유지, 가운데 생략 (방식은 결과에 기록)
   console_max_chars: 12000
   system_max_chars: 4000
+  test_info_max_chars: 6000  # 테스트 정보가 있는 케이스의 spec.txt, test_source.txt 각각
