@@ -194,3 +194,4 @@
 - 결함 리포트는 그대로 `product_defect`에만 만든다.
 - 주의(정직하게 적을 것): 프롬프트와 규칙은 회의실 앱의 실패 기록을 본 뒤에 썼다. 같은 기록으로 잰 수치는 참고용이고, 처음 보는 앱으로 다시 재야 한다. LLM 정확도는 아직 재지 않았다.
 - 규칙 기반 결과(회의실 앱 실행 3번): 실행 오류 13건 중 11건을 `test_defect`로 옮겼다. FAIL 20건은 그대로 `product_defect`이고, 진짜 버그를 드러낸 FAIL 13건도 모두 `product_defect`로 남았다.
+- LLM 결과(qa-pipeline, `gemma4:12b`, 분류 기준을 바꾸지 않고 처음 보는 앱 3개): 버그 없는 앱에서 난 FAIL 37건 중 34건, 실행 오류 19건 중 18건을 `test_defect`로 가려냈다. 진짜 버그를 드러낸 FAIL 31건은 모두 `product_defect`로 남았다. 앱마다 1~2번 잰 값이다. ([측정 기록](https://github.com/Titanglow/qa-pipeline/blob/main/docs/measurements.md))
