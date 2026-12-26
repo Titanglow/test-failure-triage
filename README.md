@@ -254,7 +254,7 @@ python -m triage.evaluate --classifier llm --mode ollama --model gemma4:12b --co
 ## 문서
 - [설계](docs/design.md): 라벨 정의, 실패 시나리오 목록, 라벨 형식, 폴더 구조
 - [결정 기록](docs/decisions.md): 무엇을 왜 그렇게 정했는지
-- [발표 자료 (PPT)](docs/portfolio/test-failure-triage_발표.pptx) · [포트폴리오 문서 (Word)](docs/portfolio/test-failure-triage_포트폴리오.docx): 위 결과를 12장 슬라이드와 5쪽 문서로 정리
+- [발표 자료 (PPT)](docs/portfolio/test-failure-triage_발표.pptx) · [포트폴리오 문서 (Word)](docs/portfolio/test-failure-triage_포트폴리오.docx): 위 결과를 12장 슬라이드와 문서로 정리
 
 ## 기술 스택
 Python, pytest, Docker, Ollama, LangGraph, Streamlit(2단계)
