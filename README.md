@@ -108,7 +108,7 @@ Linux 테스트 실패 로그를 **실제 결함 / 환경 문제 / 플래키**�
 | `spec.txt` | 요구사항과 테스트케이스 |
 | `test_source.txt` | 실행한 테스트 코드 |
 
-LLM이 만든 테스트를 분류하는 [qa-pipeline](https://github.com/Titanglow/qa-pipeline)에서 필요해 넣었습니다. LLM 정확도는 아직 재지 않았습니다. ([결정 기록 D-035](docs/decisions.md))
+LLM이 만든 테스트를 분류하는 [qa-pipeline](https://github.com/Titanglow/qa-pipeline)에서 필요해 넣었습니다. 처음 보는 앱 세 개를 `gemma4:12b`로 재니, 버그 없는 앱에서 난 FAIL 37건 중 34건을 테스트 문제로 가려냈습니다. ([측정 기록](https://github.com/Titanglow/qa-pipeline/blob/main/docs/measurements.md)) ([결정 기록 D-035](docs/decisions.md))
 
 ## 실행 흐름
 
